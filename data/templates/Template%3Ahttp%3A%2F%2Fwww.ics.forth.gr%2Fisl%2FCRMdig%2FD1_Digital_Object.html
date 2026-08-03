@@ -1,0 +1,17 @@
+<div class="prov-layout">
+  <div class="prov-layout-sidebar">
+    <h1><mp-label iri="[[this]]"></mp-label></h1>
+    <div class="prov-do-type">Digital Object</div>
+  </div>
+  <div class="prov-layout-main">
+    <bs-tabs id="tabs" default-active-key="overview" unmount-on-exit=true>
+      <bs-tab event-key="overview" title="Overview">
+      </bs-tab>
+      [[#if (ask "ASK { ?result aaao:ZP11_has_classificatory_subject ?__this__ }")]]
+      <bs-tab event-key="provenance" title="AI data provenance">
+        [[> ardeah:ResourceProvenance]]
+      </bs-tab>
+      [[/if]]
+    </bs-tabs>
+  </div>
+</div>

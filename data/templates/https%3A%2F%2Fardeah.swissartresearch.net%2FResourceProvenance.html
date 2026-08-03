@@ -1,0 +1,146 @@
+<div class="prov-panel">
+  <semantic-query
+    query='SELECT ?result WHERE {
+      [[> ardeah:queryPipelineResultsForResource subject="??"]]
+    }'
+    template="{{> results}}"
+  >
+    <template id="results">
+      <div class="prov-pipeline-section">
+        <div class="prov-section-label">AI data provenance</div>
+        {{#each bindings}}
+          <semantic-context bindings='{"result": "{{result.value}}"}'>
+            <div class="prov-result">
+              [[> field-classification]]
+              [[> field-confidence]]
+              [[> field-pipeline]]
+              [[> field-description]]
+              [[> result-steps]]
+            </div>
+          </semantic-context>
+        {{/each}}
+      </div>
+    </template>
+  </semantic-query>
+</div>
+
+[[#*inline "field-classification"]]
+  <semantic-query
+    query='SELECT ?class WHERE {
+      ?result aaao:ZP12_ascribes_classification ?class .
+    }'
+    template="{{> template}}"
+  >
+    <template id="template">
+      {{#each bindings}}
+        <div class="prov-result-class"><mp-label iri="{{class.value}}"></mp-label></div>
+      {{/each}}
+    </template>
+  </semantic-query>
+[[/inline]]
+
+[[#*inline "field-confidence"]]
+  <semantic-query
+    query='SELECT ?conf WHERE {
+      ?result aaao:ZP122_has_ascribed_dimension/crm:P90_has_value ?confRaw .
+      BIND(FLOOR(xsd:decimal(?confRaw)*100)/100 AS ?conf)
+    }'
+    template="{{> template}}"
+  >
+    <template id="template">
+      {{#each bindings}}
+        <div class="prov-result-row">
+          <span class="prov-label">Confidence</span>
+          <span class="prov-value">{{conf.value}}</span>
+        </div>
+      {{/each}}
+    </template>
+  </semantic-query>
+[[/inline]]
+
+[[#*inline "field-pipeline"]]
+  <semantic-query
+    query='SELECT ?project WHERE {
+      ?result aaao:ZP42i_was_intentionally_initiated_by/crm:P9i_forms_part_of ?project .
+    }'
+    template="{{> template}}"
+  >
+    <template id="template">
+      {{#each bindings}}
+        <div class="prov-result-row">
+          <span class="prov-label">Pipeline</span>
+          <span class="prov-value"><semantic-link iri="{{project.value}}"></semantic-link></span>
+        </div>
+      {{/each}}
+    </template>
+  </semantic-query>
+[[/inline]]
+
+[[#*inline "field-description"]]
+  <semantic-query
+    query='SELECT ?desc WHERE {
+      ?result crm:P67i_is_referred_to_by/crm:P190_has_symbolic_content ?desc .
+    }'
+    template="{{> template}}"
+  >
+    <template id="template">
+      {{#each bindings}}
+        [[> ardeah:markdown-formatting text="{{desc.value}}"]]
+      {{/each}}
+    </template>
+  </semantic-query>
+[[/inline]]
+
+[[#*inline "result-steps"]]
+  <semantic-query
+    query='SELECT DISTINCT ?step ?ord WHERE {
+      {
+        ?result aaao:ZP42i_was_intentionally_initiated_by ?step .
+        BIND(1 AS ?ord)
+      }
+      UNION
+      {
+        ?result aaao:ZP42i_was_intentionally_initiated_by/crm:L10_had_input/^crm:L11_had_output ?step .
+        BIND(2 AS ?ord)
+      }
+    } ORDER BY ?ord'
+    template="{{> template}}"
+  >
+    <template id="template">
+      <div class="prov-steps">
+        <div class="prov-section-label">Pipeline steps</div>
+        {{#each bindings}}
+          <semantic-context bindings='{"step": "{{step.value}}"}'>
+            <div class="prov-step">
+              <div class="prov-step-head">
+                <div class="prov-step-title"><mp-label iri="{{step.value}}"></mp-label></div>
+                [[> step-description]]
+              </div>
+              <div class="prov-resources">
+                [[> ardeah:ResourceGroup predicate="crm:L10_had_input" label="Input"]]
+                [[> ardeah:ResourceGroup predicate="crm:L23_used_software_or_firmware" label="Software"]]
+                [[> ardeah:ResourceGroup predicate="crm:L11_had_output" label="Output"]]
+              </div>
+            </div>
+          </semantic-context>
+        {{/each}}
+      </div>
+    </template>
+  </semantic-query>
+[[/inline]]
+
+[[#*inline "step-description"]]
+  <semantic-query
+    query='SELECT ?desc WHERE {
+      ?step crm:P67i_is_referred_to_by/crm:P190_has_symbolic_content ?desc .
+    }'
+    template="{{> template}}"
+  >
+    <template id="template">
+      {{#each bindings}}
+        [[> ardeah:markdown-formatting text="{{desc.value}}"]]
+      {{/each}}
+    </template>
+  </semantic-query>
+[[/inline]]
+

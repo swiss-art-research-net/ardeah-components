@@ -1,0 +1,24 @@
+<semantic-query
+  query='SELECT ?descHtml WHERE {
+    BIND("""[[text]]""" AS ?desc) .
+    BIND(
+      REPLACE(
+        REPLACE(
+          REPLACE(
+            REPLACE(?desc, "\\n\\n", "<br/><br/>"),
+            "\\[([^\\]]+)\\]\\(([^)]+)\\)", "<a href=\"$2\" target=\"_blank\" rel=\"noopener\">$1</a>"
+          ),
+          "\\*\\*([^*]+)\\*\\*", "<strong>$1</strong>"
+        ),
+        "`([^`]+)`", "<code>$1</code>"
+      ) AS ?descHtml
+    )
+  }'
+  template="{{> description}}"
+>
+  <template id="description">
+    {{#each bindings}}
+      <div class="prov-description">{{{descHtml.value}}}</div>
+    {{/each}}
+  </template>
+</semantic-query>

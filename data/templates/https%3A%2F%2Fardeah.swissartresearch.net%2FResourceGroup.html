@@ -1,0 +1,22 @@
+<semantic-query
+  query='SELECT ?name ?kind ?desc WHERE {
+    ?step [[predicate]] ?resource .
+    OPTIONAL { ?resource crm:P1_is_identified_by ?appellation . ?appellation a crm:E33_E41_Linguistic_Appellation ; crm:P190_has_symbolic_content ?name }
+    OPTIONAL { ?resource crm:P67i_is_referred_to_by/crm:P190_has_symbolic_content ?desc }
+    OPTIONAL { ?resource a ?type . VALUES (?type ?kind) { (crmdig:D1_Digital_Object "File") (crmdig:D14_Software "Software") } }
+  }'
+  template="{{> template}}"
+>
+  <template id="template">
+    <div class="prov-resource-group">
+      <div class="prov-resource-role">[[label]]</div>
+      {{#each bindings}}
+        <div class="prov-resource">
+          {{#if kind.value}}<span class="prov-resource-kind">{{kind.value}}</span>{{/if}}
+          <span class="prov-resource-name">{{name.value}}</span>
+          {{#if desc.value}}[[> ardeah:markdown-formatting text="{{desc.value}}"]]{{/if}}
+        </div>
+      {{/each}}
+    </div>
+  </template>
+</semantic-query>

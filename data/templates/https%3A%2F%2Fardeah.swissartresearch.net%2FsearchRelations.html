@@ -1,0 +1,36 @@
+{
+  "<https://ardeah.swissartresearch.net/fieldDefinition/classification-class>":
+  [
+    {
+      "kind": "resource",
+      "queryPattern": "{
+        ?result aaao:ZP11_has_classificatory_subject ?subject ;
+          aaao:ZP12_ascribes_classification ?__value__ .
+      }"
+    }
+  ],
+  "<https://ardeah.swissartresearch.net/fieldDefinition/confidence>":
+  [
+    {
+      "kind": "numeric-range",
+      "queryPattern": "{
+        ?result aaao:ZP11_has_classificatory_subject ?subject ;
+          aaao:ZP122_has_ascribed_dimension/crm:P90_has_value ?rawConf .
+        BIND(xsd:decimal(?rawConf) * 100 AS ?value)
+        FILTER(?value >= ?__numericRangeBeginValue__)
+        FILTER(?value <= ?__numericRangeEndValue__)
+      }"
+    }
+  ],
+  "<https://ardeah.swissartresearch.net/fieldDefinition/pipeline>":
+  [
+    {
+      "kind": "resource",
+      "queryPattern": "{
+        ?result aaao:ZP11_has_classificatory_subject ?subject ;
+          aaao:ZP42i_was_intentionally_initiated_by/crm:P9i_forms_part_of ?__value__ .
+        ?__value__ a crmpe:PE35_Project .
+      }"
+    }
+  ]
+}

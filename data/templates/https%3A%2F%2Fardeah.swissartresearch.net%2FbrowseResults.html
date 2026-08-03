@@ -1,0 +1,118 @@
+<semantic-search
+    id="ardeah-browse-results"
+    categories='[[> ardeah:searchCategories]]'
+    search-profile='[[> ardeah:searchProfile]]'
+    relations='[[> ardeah:searchRelations]]'
+    limit="1000"
+  >
+    <div class="prov-layout">
+      <div class="prov-layout-sidebar">
+        <h1>AI pipeline results</h1>
+
+        <div class="prov-section">
+          <div class="prov-section-label">Pipelines</div>
+          <semantic-query
+            query='SELECT DISTINCT ?pipeline WHERE {
+              ?result aaao:ZP42i_was_intentionally_initiated_by ?step .
+              ?step crm:P9i_forms_part_of+ ?pipeline .
+              ?pipeline a crmpe:PE35_Project .
+            }'
+            template="{{> pipelines}}"
+          >
+            <template id="pipelines">
+              {{#each bindings}}
+                <div class="prov-pipeline">
+                  <div class="prov-pipeline-name"><mp-label iri="{{pipeline.value}}"></mp-label></div>
+                  <semantic-link iri="{{pipeline.value}}" class="prov-pipeline-link">Pipeline overview &#8594;</semantic-link>
+                </div>
+              {{/each}}
+            </template>
+          </semantic-query>
+        </div>
+
+        <div class="prov-section prov-facets">
+          <div class="prov-section-label">Filters</div>
+          <semantic-search-facet open-by-default="true" hide-toggle-button="true"></semantic-search-facet>
+        </div>
+      </div>
+
+      <div class="prov-layout-main">
+        <semantic-search-query-constant
+          domain="<http://www.ics.forth.gr/isl/CRMdig/D1_Digital_Object>"
+          query='SELECT DISTINCT ?subject WHERE {
+            [[> ardeah:queryPipelineResultsForResource subject="?subject"]]
+          } LIMIT 1000'
+        ></semantic-search-query-constant>
+
+        <semantic-search-result-holder>
+          <div>
+          <semantic-search-facet-breadcrumbs></semantic-search-facet-breadcrumbs>
+
+          <semantic-search-result>
+            <mp-sparql-result-counts id="ardeah-results-count" query="SELECT DISTINCT ?subject { }" template="{{> count}}">
+              <template id="count">
+                <div class="prov-results-count">
+                  {{numberOfResults}} results
+                </div>
+              </template>
+            </mp-sparql-result-counts>
+          </semantic-search-result>
+
+          <semantic-search-result>
+            <semantic-table
+              id="ardeah-results-table"
+              options='{"showFilter": true}'
+              query="SELECT DISTINCT ?subject WHERE {
+                OPTIONAL { ?subject rdfs:label ?sortLabel . }
+              } ORDER BY ?sortLabel"
+              tuple-template="{{> card}}"
+              number-of-displayed-rows="12"
+            >
+              <template id="card">
+                <div class="prov-results-card">
+                  <mp-resource-thumbnail iri="{{subject.value}}" class="prov-card-thumb">
+                    <mp-resource-thumbnail-fallback>
+                      <span class="prov-card-noimage">No image</span>
+                    </mp-resource-thumbnail-fallback>
+                  </mp-resource-thumbnail>
+                  <div class="prov-card-body">
+                    <semantic-query
+                      query="SELECT ?class ?conf WHERE {
+                        ?r aaao:ZP11_has_classificatory_subject <{{subject.value}}> ;
+                           aaao:ZP12_ascribes_classification ?class .
+                        OPTIONAL {
+                          ?r aaao:ZP122_has_ascribed_dimension/crm:P90_has_value ?raw .
+                          BIND(FLOOR(xsd:decimal(?raw)*100) AS ?conf)
+                        }
+                      }"
+                      template="{{> cardmeta}}"
+                    >
+                      <template id="cardmeta">
+                        {{#each bindings}}
+                          <div class="prov-card-badge-row">
+                            <span class="prov-badge">
+                              <mp-label iri="{{class.value}}"></mp-label>
+                            </span>
+                          </div>
+                          {{#if conf.value}}
+                            <div class="prov-card-conf-row">
+                              <span class="prov-conf-bar">
+                                <span class="prov-conf-fill" style="width: {{conf.value}}%"></span>
+                              </span>
+                              <span class="prov-card-conf">{{conf.value}}%</span>
+                            </div>
+                          {{/if}}
+                        {{/each}}
+                      </template>
+                    </semantic-query>
+                    <semantic-link iri="{{subject.value}}" class="prov-card-label"><mp-label iri="{{subject.value}}"></mp-label></semantic-link>
+                  </div>
+                </div>
+              </template>
+            </semantic-table>
+          </semantic-search-result>
+          </div>
+        </semantic-search-result-holder>
+      </div>
+    </div>
+</semantic-search>

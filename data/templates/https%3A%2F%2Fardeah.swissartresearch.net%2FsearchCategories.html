@@ -1,0 +1,31 @@
+{
+  "<http://www.w3.org/2001/XMLSchema#decimal>":
+  [
+    {
+      "kind": "numeric-range",
+      "queryPattern":
+      "{
+        $subject ?__relation__ ?value .
+        FILTER(?value >= ?__numericRangeBeginValue__ && ?value <= ?__numericRangeEndValue__)
+      }"
+    }
+  ],
+  "<http://www.cidoc-crm.org/cidoc-crm/E55_Type>":
+  [
+    {
+      "kind": "resource",
+      "queryPattern": "{
+        $subject ?__relation__ ?__value__ .
+      }"
+    }
+  ],
+  "<http://parthenos.d4science.org/CRMext/CRMpe.rdfs/PE35_Project>":
+  [
+    {
+      "kind": "resource",
+      "queryPattern": "{
+        $subject ?__relation__ ?__value__ .
+      }"
+    }
+  ]
+}
