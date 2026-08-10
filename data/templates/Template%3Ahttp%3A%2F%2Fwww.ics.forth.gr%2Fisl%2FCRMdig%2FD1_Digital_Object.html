@@ -1,17 +1,90 @@
 <div class="prov-layout">
   <div class="prov-layout-sidebar">
-    <h1><mp-label iri="[[this]]"></mp-label></h1>
-    <div class="prov-do-type">Digital Object</div>
+    <div>
+      <h1 class="prov-display"><mp-label iri="[[this]]"></mp-label></h1>
+      <div class="prov-type"><div class="prov-badge">Digital object</div></div>
+    </div>
+    [[> sidebar-result]]
   </div>
   <div class="prov-layout-main">
     <bs-tabs id="tabs" default-active-key="overview" unmount-on-exit=true>
       <bs-tab event-key="overview" title="Overview">
-      </bs-tab>
-      [[#if (ask "ASK { ?result aaao:ZP11_has_classificatory_subject ?__this__ }")]]
-      <bs-tab event-key="provenance" title="AI data provenance">
         [[> ardeah:ResourceProvenance]]
       </bs-tab>
-      [[/if]]
+      <bs-tab event-key="network" title="Network View">
+        <div class="prov-network">
+        <ontodia
+          hide-panels="true"
+          hide-navigation-confirmation="true"
+          settings="nostats"
+          collapse-navigator="true"
+          query="CONSTRUCT {
+            ?s ?p ?o
+          } WHERE {
+            BIND(<[[this]]> as ?s)
+            ?s ?p ?o .
+          }"
+        >
+        </ontodia>
+        </div>
+      </bs-tab>
+      <bs-tab event-key="statements" title="Statements">
+        <mp-page-loader iri="http://www.researchspace.org/resource/system/SourceStatements"></mp-page-loader>
+      </bs-tab>
     </bs-tabs>
   </div>
 </div>
+
+[[#*inline "sidebar-result"]]
+  <semantic-query
+    query='SELECT ?type ?class ?conf ?band ?dim ?step ?stepType ?project ?projectType WHERE {
+      [[> ardeah:queryPipelineResultsForResource subject="??"]]
+      ?result a ?type ;
+        aaao:ZP12_ascribes_classification ?class ;
+        aaao:ZP42i_was_intentionally_initiated_by ?step .
+      ?step a ?stepType ; crm:P9i_forms_part_of ?project .
+      ?project a ?projectType .
+      OPTIONAL {
+        ?result aaao:ZP122_has_ascribed_dimension ?dim .
+        ?dim crm:P90_has_value ?confRaw .
+      }
+      BIND(FLOOR(xsd:decimal(?confRaw)*1000)/10 AS ?conf)
+      BIND(IF(?conf >= 90, "high", IF(?conf >= 50, "mid", "low")) AS ?band)
+    }'
+    template="{{> template}}"
+  >
+    <template id="template">
+      {{#each bindings}}
+        <div class="prov-section">
+          <div class="prov-section-label"><mp-label iri="{{type.value}}"></mp-label></div>
+          <div class="prov-display"><mp-label iri="{{class.value}}"></mp-label></div>
+          <div class="prov-conf">
+            <span class="prov-conf-label"><mp-label iri="{{dim.value}}"></mp-label></span>
+            <span class="prov-conf-value prov-conf-value-{{band.value}}">{{conf.value}}%</span>
+            <span class="prov-bar"><span class="prov-bar-fill prov-bar-fill-{{band.value}}" style="width: {{conf.value}}%"></span></span>
+          </div>
+        </div>
+
+        <div class="prov-section">
+          <div class="prov-section-label"><mp-label iri="{{stepType.value}}"></mp-label></div>
+          <div class="prov-kv">
+            <span class="prov-kv-key">produced by</span>
+            <span class="prov-kv-value"><mp-label iri="{{step.value}}"></mp-label></span>
+          </div>
+        </div>
+
+        <div class="prov-section">
+          <div class="prov-section-label"><mp-label iri="{{projectType.value}}"></mp-label></div>
+          <semantic-link class="prov-navlink" iri="{{project.value}}">
+            <span><mp-label iri="{{project.value}}"></mp-label></span>
+            <span class="prov-navlink-arrow">&#8594;</span>
+          </semantic-link>
+          <semantic-link class="prov-navlink" iri="[[resolvePrefix 'ardeah:browseResults']]">
+            <span>Browse all results</span>
+            <span class="prov-navlink-arrow">&#8594;</span>
+          </semantic-link>
+        </div>
+      {{/each}}
+    </template>
+  </semantic-query>
+[[/inline]]
