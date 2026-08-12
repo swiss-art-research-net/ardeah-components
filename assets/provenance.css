@@ -31,12 +31,6 @@
   --prov-mono: Menlo, Monaco, Consolas, 'Courier New', monospace;
 }
 
-.rs-application {
-  max-width: 100vw;
-  overflow-x: hidden;
-  overscroll-behavior: none;
-}
-
 .prov-layout {
   display: grid;
   grid-template-columns: 372px 1fr;
@@ -295,6 +289,12 @@
 
 .prov-description-container a:hover {
   text-decoration: underline;
+}
+
+.prov-description-container code {
+  background-color: #87878729;
+  border-radius: 5px;
+  color: var(--prov-black);
 }
 
 .prov-link-row {
