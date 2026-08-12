@@ -5,6 +5,7 @@
       <div class="prov-type"><div class="prov-badge">Digital object</div></div>
     </div>
     [[> sidebar-result]]
+    [[> sidebar-pipelines]]
   </div>
   <div class="prov-layout-main">
     <bs-tabs id="tabs" default-active-key="overview" unmount-on-exit=true>
@@ -37,13 +38,10 @@
 
 [[#*inline "sidebar-result"]]
   <semantic-query
-    query='SELECT ?type ?class ?conf ?band ?dim ?step ?stepType ?project ?projectType WHERE {
+    query='SELECT ?type ?class ?conf ?band ?dim WHERE {
       [[> ardeah:queryPipelineResultsForResource subject="??"]]
       ?result a ?type ;
-        aaao:ZP12_ascribes_classification ?class ;
-        aaao:ZP42i_was_intentionally_initiated_by ?step .
-      ?step a ?stepType ; crm:P9i_forms_part_of ?project .
-      ?project a ?projectType .
+        aaao:ZP12_ascribes_classification ?class .
       OPTIONAL {
         ?result aaao:ZP122_has_ascribed_dimension ?dim .
         ?dim crm:P90_has_value ?confRaw .
@@ -65,16 +63,23 @@
           </div>
         </div>
 
-        <div class="prov-section">
-          <div class="prov-section-label"><mp-label iri="{{stepType.value}}"></mp-label></div>
-          <div class="prov-kv">
-            <span class="prov-kv-key">produced by</span>
-            <span class="prov-kv-value"><mp-label iri="{{step.value}}"></mp-label></span>
-          </div>
-        </div>
+      {{/each}}
+    </template>
+  </semantic-query>
+[[/inline]]
 
-        <div class="prov-section">
-          <div class="prov-section-label"><mp-label iri="{{projectType.value}}"></mp-label></div>
+[[#*inline "sidebar-pipelines"]]
+  <semantic-query
+    query='SELECT DISTINCT ?project WHERE {
+      [[> ardeah:queryPipelineResultsForResource subject="??"]]
+      ?step crm:P9i_forms_part_of ?project .
+    }'
+    template="{{> template}}"
+  >
+    <template id="template">
+      <div class="prov-section">
+        <div class="prov-section-label">Pipelines</div>
+        {{#each bindings}}
           <semantic-link class="prov-navlink" iri="{{project.value}}">
             <span><mp-label iri="{{project.value}}"></mp-label></span>
             <span class="prov-navlink-arrow">&#8594;</span>
@@ -83,8 +88,8 @@
             <span>Browse all results</span>
             <span class="prov-navlink-arrow">&#8594;</span>
           </semantic-link>
-        </div>
-      {{/each}}
+        {{/each}}
+      </div>
     </template>
   </semantic-query>
 [[/inline]]

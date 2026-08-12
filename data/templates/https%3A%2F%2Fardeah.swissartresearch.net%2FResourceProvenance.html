@@ -14,7 +14,9 @@
       <div class="prov-pipeline-section">
         {{#each bindings}}
           <div class="prov-label-rule">
-            <span class="prov-section-label"><mp-label iri="{{type.value}}"></mp-label></span>
+            <span class="prov-section-label"><mp-label iri="{{project.value}}"></mp-label></span>
+            <span class="prov-rule"></span>
+            <span class="prov-annotation"><mp-label iri="{{type.value}}"></mp-label></span>
           </div>
           <div class="prov-card">
             <div class="prov-result-head">
@@ -26,6 +28,9 @@
                 <semantic-link class="prov-btn" iri="{{project.value}}">Pipeline provenance &#8594;</semantic-link>
               </div>
             </div>
+            <semantic-context bindings='{"result": "{{result.value}}"}'>
+              [[> result-meta]]
+            </semantic-context>
             <div class="prov-card-inset">
               <semantic-context bindings='{"result": "{{result.value}}"}'>
                 [[> class-list]]
@@ -49,6 +54,56 @@
       {{#each bindings}}
         <div class="prov-description-container">
           [[> ardeah:markdown-formatting text="{{desc.value}}"]]
+        </div>
+      {{/each}}
+    </template>
+  </semantic-query>
+[[/inline]]
+
+[[#*inline "result-meta"]]
+  <semantic-query
+    query='SELECT ?class ?conf ?step ?project ?actorName (GROUP_CONCAT(DISTINCT ?inputName; separator=", ") AS ?inputs) WHERE {
+      ?result aaao:ZP12_ascribes_classification ?class ;
+        aaao:ZP42i_was_intentionally_initiated_by ?step .
+      ?step crm:P9i_forms_part_of ?project .
+      OPTIONAL { ?result aaao:ZP122_has_ascribed_dimension/crm:P90_has_value ?confRaw }
+      OPTIONAL {
+        ?step crm:L10_had_input ?input .
+        ?input crm:P1_is_identified_by ?app .
+        ?app a crm:E33_E41_Linguistic_Appellation ; crm:P190_has_symbolic_content ?inputName .
+      }
+      OPTIONAL { ?project crm:P01i_is_domain_of/crm:P02_has_range/crm:P1_is_identified_by/crm:P190_has_symbolic_content ?actorName }
+      BIND(FLOOR(xsd:decimal(?confRaw)*1000)/10 AS ?conf)
+    } GROUP BY ?class ?conf ?step ?project ?actorName'
+    template="{{> template}}"
+  >
+    <template id="template">
+      {{#each bindings}}
+        <div class="prov-meta">
+          <div class="prov-meta-row">
+            <span class="prov-meta-key">Classification</span>
+            <span class="prov-meta-value"><mp-label iri="{{class.value}}"></mp-label></span>
+          </div>
+          <div class="prov-meta-row">
+            <span class="prov-meta-key">Confidence</span>
+            <span class="prov-meta-value prov-meta-value-mono">{{conf.value}}%</span>
+          </div>
+          <div class="prov-meta-row">
+            <span class="prov-meta-key">Input</span>
+            <span class="prov-meta-value prov-meta-value-mono">{{inputs.value}}</span>
+          </div>
+          <div class="prov-meta-row">
+            <span class="prov-meta-key">Pipeline</span>
+            <span class="prov-meta-value">
+              <semantic-link iri="{{project.value}}"><mp-label iri="{{project.value}}"></mp-label> <span class="prov-navlink-arrow">&#8594;</span></semantic-link>
+            </span>
+          </div>
+          {{#if actorName.value}}
+            <div class="prov-meta-row">
+              <span class="prov-meta-key">Responsible</span>
+              <span class="prov-meta-value">{{actorName.value}}</span>
+            </div>
+          {{/if}}
         </div>
       {{/each}}
     </template>
