@@ -1,0 +1,12 @@
+<semantic-query
+  query='SELECT ?type WHERE {
+    ?? a ?type .
+  }'
+  template="{{> template}}"
+>
+  <template id="template">
+      {{#each bindings}}
+        <div class="prov-badge"><mp-label iri="{{type.value}}"></mp-label></div>
+      {{/each}}
+  </template>
+</semantic-query>

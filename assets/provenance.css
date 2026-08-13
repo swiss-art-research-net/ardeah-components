@@ -42,10 +42,6 @@
   letter-spacing: normal;
 }
 
-.prov-type {
-  margin-top: 1rem;
-}
-
 .prov-layout-sidebar {
   padding: var(--prov-space-5) var(--prov-space-5) var(--prov-space-6);
   border-right: 1px solid var(--prov-grey-border);
@@ -233,6 +229,12 @@
   color: var(--prov-white);
 }
 
+.prov-btn-block {
+  display: block;
+  margin-top: var(--prov-space-4);
+  text-align: center;
+}
+
 .prov-actions {
   display: flex;
   flex-wrap: wrap;
@@ -362,6 +364,7 @@
 }
 
 .prov-display {
+  color: var(--prov-black);
   font-size: var(--prov-size-2xl);
   font-weight: 400;
   letter-spacing: -0.02em;
@@ -387,6 +390,7 @@
 .prov-kv .prov-kv-value {
   text-align: right;
   overflow-wrap: anywhere;
+  font-weight: 700;
 }
 
 .prov-navlink {
@@ -404,24 +408,11 @@
   color: var(--prov-grey);
 }
 
-.prov-pipeline-title {
-  display: block;
+.prov-value-strong {
   font-size: var(--prov-size-lg);
   font-weight: 600;
   line-height: 1.35;
   color: var(--prov-black);
-  text-decoration: none;
-}
-
-.prov-pipeline-title:hover {
-  color: var(--prov-blue);
-  text-decoration: underline;
-}
-
-.prov-annotation-sub {
-  font-family: var(--prov-mono);
-  color: var(--prov-grey);
-  margin-top: var(--prov-space-1);
 }
 
 .prov-result,
@@ -494,6 +485,8 @@
 
 .prov-value-sub {
   display: block;
+  color: var(--prov-grey);
+  margin-top: var(--prov-space-1);
 }
 
 .prov-step-num {
@@ -539,8 +532,40 @@
 }
 
 .prov-step-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--prov-space-4);
   border: 1px solid lightgrey;
   padding: 20px 24px;
+}
+
+.prov-step-head-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.prov-step-toggle {
+  display: inline-flex;
+  flex: 0 0 28px;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--prov-grey-border);
+  border-radius: 6px;
+  background: var(--prov-white);
+  color: var(--prov-black);
+  font-size: var(--prov-size-lg);
+  line-height: 1;
+}
+
+.prov-step-trigger-expanded .prov-step-toggle::before {
+  content: "\2212";
+}
+
+.prov-step-trigger-collapsed .prov-step-toggle::before {
+  content: "+";
 }
 
 .prov-results-dashboard {
@@ -640,7 +665,7 @@
   color: grey;
 }
 
-.prov-card-body {
+.prov-results-card-body {
   padding: 20px 0;
 }
 

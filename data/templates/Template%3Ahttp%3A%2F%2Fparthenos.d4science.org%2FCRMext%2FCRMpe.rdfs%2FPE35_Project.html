@@ -1,17 +1,24 @@
 <div class="prov-layout">
     <div class="prov-layout-sidebar">
-      <h1><mp-label iri="[[this]]"></mp-label></h1>
-      [[> pipeline-description]]
+      <div>
+        [[> ardeah:ResourceType]]
+        <h1 class="prov-display"><mp-label iri="[[this]]"></mp-label></h1>
+      </div>
 
       <div class="prov-section">
-        <div class="prov-section-label">Metadata</div>
-        [[> pipeline-agent]]
-        [[> pipeline-step-count]]
+        <div class="prov-section-label">Description</div>
+        [[> pipeline-description]]
+      </div>
+
+      <div class="prov-section">
+        <div class="prov-section-label">Carried out by</div>
+        [[> pipeline-actor]]
       </div>
 
       <div class="prov-section">
         <div class="prov-section-label">Results</div>
         [[> pipeline-results-stats]]
+        <semantic-link class="prov-btn prov-btn-primary prov-btn-block" iri="[[resolvePrefix 'ardeah:browseResults']]">Browse all results &#8594;</semantic-link>
       </div>
     </div>
     <div class="prov-layout-main">
@@ -21,12 +28,11 @@
       <div class="prov-results-dashboard">
         <div class="prov-section-label">Results</div>
         [[> pipeline-results]]
-        <semantic-link class="prov-browse-link" iri="https://ardeah.swissartresearch.net/browseResults">Browse all results &#8594;</semantic-link>
       </div>
     </div>
 </div>
 
-[[#*inline "pipeline-agent"]]
+[[#*inline "pipeline-actor"]]
   <semantic-query
     query='SELECT ?actor ?actorName ?roleName WHERE {
       ?? crm:P01i_is_domain_of ?part .
@@ -38,31 +44,8 @@
   >
     <template id="template">
       {{#each bindings}}
-        <div class="prov-result-row">
-          <span class="prov-label">Carried out by</span>
-          <span class="prov-value">
-            {{actorName.value}}
-            {{#if roleName.value}}<span class="prov-value-sub">{{roleName.value}}</span>{{/if}}
-          </span>
-        </div>
-      {{/each}}
-    </template>
-  </semantic-query>
-[[/inline]]
-
-[[#*inline "pipeline-step-count"]]
-  <semantic-query
-    query='SELECT (COUNT(DISTINCT ?step) AS ?count) WHERE {
-      ?step crm:P9i_forms_part_of ?? ; a aaao:ZE17_Digital_Reading .
-    }'
-    template="{{> template}}"
-  >
-    <template id="template">
-      {{#each bindings}}
-        <div class="prov-result-row">
-          <span class="prov-label">Steps</span>
-          <span class="prov-value">{{count.value}}</span>
-        </div>
+        <div class="prov-value-strong">{{actorName.value}}</div>
+        {{#if roleName.value}}<div class="prov-value-sub">{{roleName.value}}</div>{{/if}}
       {{/each}}
     </template>
   </semantic-query>
@@ -89,11 +72,11 @@
   >
     <template id="template">
       {{#each bindings}}
-        <div class="prov-result-row"><span class="prov-label">Total</span><span class="prov-value">{{total.value}}</span></div>
-        <div class="prov-result-row"><span class="prov-label">Avg confidence</span><span class="prov-value">{{avg.value}}</span></div>
-        <div class="prov-result-row"><span class="prov-label">Max confidence</span><span class="prov-value">{{max.value}}</span></div>
-        <div class="prov-result-row"><span class="prov-label">Min confidence</span><span class="prov-value">{{min.value}}</span></div>
-        <div class="prov-result-row"><span class="prov-label">Types identified</span><span class="prov-value">{{types.value}}</span></div>
+        <div class="prov-kv"><span class="prov-kv-key">Total</span><span class="prov-kv-value">{{total.value}}</span></div>
+        <div class="prov-kv"><span class="prov-kv-key">Avg confidence</span><span class="prov-kv-value">{{avg.value}}</span></div>
+        <div class="prov-kv"><span class="prov-kv-key">Max confidence</span><span class="prov-kv-value">{{max.value}}</span></div>
+        <div class="prov-kv"><span class="prov-kv-key">Min confidence</span><span class="prov-kv-value">{{min.value}}</span></div>
+        <div class="prov-kv"><span class="prov-kv-key">Classes identified</span><span class="prov-kv-value">{{types.value}}</span></div>
       {{/each}}
     </template>
   </semantic-query>
@@ -101,7 +84,7 @@
 
 [[#*inline "pipeline-steps"]]
   <semantic-query
-    query='SELECT ?step (COUNT(?prev) + 1 AS ?num) WHERE {
+    query='SELECT ?step (COUNT(DISTINCT ?prev) + 1 AS ?num) WHERE {
       ?step crm:P9i_forms_part_of ?? ; a aaao:ZE17_Digital_Reading .
       OPTIONAL { ?prev crm:P20_had_specific_purpose+ ?step }
     } GROUP BY ?step ORDER BY ?num'
@@ -111,18 +94,31 @@
       <div class="prov-steps">
         {{#each bindings}}
           <semantic-context bindings='{"step": "{{step.value}}"}'>
-            <div class="prov-step">
-              <div class="prov-step-head">
-                <div class="prov-step-num">Step {{num.value}}</div>
-                <div class="prov-step-title"><mp-label iri="{{step.value}}"></mp-label></div>
-                [[> pipeline-step-desc]]
-              </div>
-              <div class="prov-resources">
-                [[> ardeah:ResourceGroup predicate="crm:L10_had_input" label="Input"]]
-                [[> ardeah:ResourceGroup predicate="crm:L23_used_software_or_firmware" label="Software"]]
-                [[> ardeah:ResourceGroup predicate="crm:L11_had_output" label="Output"]]
-              </div>
-            </div>
+            <mp-collapsible-div
+              class-name="prov-step"
+              expanded="{{#if @first}}true{{else}}false{{/if}}"
+              render-hidden="false"
+            >
+              <mp-collapsible-div-trigger
+                expanded-class="prov-step-trigger-expanded"
+                collapsed-class="prov-step-trigger-collapsed"
+              >
+                <div class="prov-step-head">
+                  <div class="prov-step-head-main">
+                    <div class="prov-step-title"><mp-label iri="{{step.value}}"></mp-label></div>
+                    [[> pipeline-step-desc]]
+                  </div>
+                  <span class="prov-step-toggle" aria-hidden="true"></span>
+                </div>
+              </mp-collapsible-div-trigger>
+              <mp-collapsible-div-content class-name="prov-step-content">
+                <div class="prov-resources">
+                  [[> ardeah:ResourceGroup predicate="crm:L10_had_input" label="Input"]]
+                  [[> ardeah:ResourceGroup predicate="crm:L23_used_software_or_firmware" label="Software"]]
+                  [[> ardeah:ResourceGroup predicate="crm:L11_had_output" label="Output"]]
+                </div>
+              </mp-collapsible-div-content>
+            </>
           </semantic-context>
         {{/each}}
       </div>
@@ -175,7 +171,9 @@
   >
     <template id="template">
       {{#each bindings}}
-        [[> ardeah:markdown-formatting text="{{desc.value}}"]]
+        <div class="prov-description-container">
+          [[> ardeah:markdown-formatting text="{{desc.value}}"]]
+        </div>
       {{/each}}
     </template>
   </semantic-query>
