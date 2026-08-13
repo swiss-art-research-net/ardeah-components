@@ -14,7 +14,7 @@
       <div class="prov-pipeline-section">
         {{#each bindings}}
           <div class="prov-label-rule">
-            <span class="prov-section-label"><mp-label iri="{{project.value}}"></mp-label></span>
+            <h2 class="prov-section-title"><mp-label iri="{{project.value}}"></mp-label></h2>
             <span class="prov-rule"></span>
             <span class="prov-annotation"><mp-label iri="{{type.value}}"></mp-label></span>
           </div>
@@ -134,7 +134,7 @@
   >
     <template id="template">
       <div class="prov-inset-head">
-        <span class="prov-section-label">Classification types</span>
+        <span class="prov-overline">Classification types</span>
         <span class="prov-inset-note">{{bindings.0.total.value}} results | {{bindings.0.nClasses.value}} classes</span>
       </div>
       {{#each bindings}}

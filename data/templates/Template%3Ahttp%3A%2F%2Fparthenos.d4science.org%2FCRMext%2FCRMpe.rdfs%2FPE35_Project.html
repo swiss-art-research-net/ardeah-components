@@ -6,29 +6,58 @@
       </div>
 
       <div class="prov-section">
-        <div class="prov-section-label">Description</div>
+        <div class="prov-overline">Description</div>
         [[> pipeline-description]]
       </div>
 
       <div class="prov-section">
-        <div class="prov-section-label">Carried out by</div>
+        <div class="prov-overline">Carried out by</div>
         [[> pipeline-actor]]
       </div>
 
       <div class="prov-section">
-        <div class="prov-section-label">Results</div>
+        <div class="prov-overline">Results</div>
         [[> pipeline-results-stats]]
         <semantic-link class="prov-btn prov-btn-primary prov-btn-block" iri="[[resolvePrefix 'ardeah:browseResults']]">Browse all results &#8594;</semantic-link>
       </div>
     </div>
     <div class="prov-layout-main">
-      <div class="prov-section-label">Steps</div>
-      [[> pipeline-steps]]
+      <bs-tabs id="tabs" default-active-key="overview" unmount-on-exit=true>
+        <bs-tab event-key="overview" title="Overview">
+          <div class="prov-label-rule">
+            <h2 class="prov-section-title">Pipeline steps</h2>
+            <span class="prov-rule"></span>
+          </div>
+          [[> pipeline-steps]]
 
-      <div class="prov-results-dashboard">
-        <div class="prov-section-label">Results</div>
-        [[> pipeline-results]]
-      </div>
+          <div class="prov-results-dashboard">
+            <div class="prov-label-rule">
+              <h2 class="prov-section-title">Results</h2>
+              <span class="prov-rule"></span>
+            </div>
+            [[> pipeline-results]]
+          </div>
+        </bs-tab>
+        <bs-tab event-key="network" title="Network View">
+          <div class="prov-network">
+            <ontodia
+              hide-panels="true"
+              hide-navigation-confirmation="true"
+              settings="nostats"
+              collapse-navigator="true"
+              query="CONSTRUCT {
+                ?s ?p ?o
+              } WHERE {
+                BIND(<[[this]]> as ?s)
+                ?s ?p ?o .
+              }"
+            ></ontodia>
+          </div>
+        </bs-tab>
+        <bs-tab event-key="statements" title="Statements">
+          <mp-page-loader iri="http://www.researchspace.org/resource/system/SourceStatements"></mp-page-loader>
+        </bs-tab>
+      </bs-tabs>
     </div>
 </div>
 
@@ -84,10 +113,11 @@
 
 [[#*inline "pipeline-steps"]]
   <semantic-query
-    query='SELECT ?step (COUNT(DISTINCT ?prev) + 1 AS ?num) WHERE {
-      ?step crm:P9i_forms_part_of ?? ; a aaao:ZE17_Digital_Reading .
+    query='SELECT ?step ?type (COUNT(DISTINCT ?prev) + 1 AS ?num) WHERE {
+      ?step crm:P9i_forms_part_of ?? ; a ?type .
+      FILTER(?type = aaao:ZE17_Digital_Reading)
       OPTIONAL { ?prev crm:P20_had_specific_purpose+ ?step }
-    } GROUP BY ?step ORDER BY ?num'
+    } GROUP BY ?step ?type ORDER BY ?num'
     template="{{> template}}"
   >
     <template id="template">
@@ -95,7 +125,7 @@
         {{#each bindings}}
           <semantic-context bindings='{"step": "{{step.value}}"}'>
             <mp-collapsible-div
-              class-name="prov-step"
+              class-name="prov-card prov-step"
               expanded="{{#if @first}}true{{else}}false{{/if}}"
               render-hidden="false"
             >
@@ -105,6 +135,7 @@
               >
                 <div class="prov-step-head">
                   <div class="prov-step-head-main">
+                    <div class="prov-step-type"><span class="prov-badge"><mp-label iri="{{type.value}}"></mp-label></span></div>
                     <div class="prov-step-title"><mp-label iri="{{step.value}}"></mp-label></div>
                     [[> pipeline-step-desc]]
                   </div>
@@ -113,13 +144,48 @@
               </mp-collapsible-div-trigger>
               <mp-collapsible-div-content class-name="prov-step-content">
                 <div class="prov-resources">
-                  [[> ardeah:ResourceGroup predicate="crm:L10_had_input" label="Input"]]
-                  [[> ardeah:ResourceGroup predicate="crm:L23_used_software_or_firmware" label="Software"]]
-                  [[> ardeah:ResourceGroup predicate="crm:L11_had_output" label="Output"]]
+                  [[> pipeline-resource-group predicate="crm:L10_had_input" label="Input"]]
+                  [[> pipeline-resource-group predicate="crm:L23_used_software_or_firmware" label="Software"]]
+                  [[> pipeline-resource-group predicate="crm:L11_had_output" label="Output"]]
                 </div>
               </mp-collapsible-div-content>
-            </>
+            </mp-collapsible-div>
           </semantic-context>
+        {{/each}}
+      </div>
+    </template>
+  </semantic-query>
+[[/inline]]
+
+[[#*inline "pipeline-resource-group"]]
+  <semantic-query
+    query='SELECT ?name ?kind ?desc WHERE {
+      ?step [[predicate]] ?resource .
+      OPTIONAL {
+        ?resource crm:P1_is_identified_by ?appellation .
+        ?appellation a crm:E33_E41_Linguistic_Appellation ;
+          crm:P190_has_symbolic_content ?name .
+      }
+      OPTIONAL { ?resource crm:P67i_is_referred_to_by/crm:P190_has_symbolic_content ?desc }
+      OPTIONAL {
+        ?resource a ?type .
+        VALUES (?type ?kind) {
+          (crmdig:D1_Digital_Object "File")
+          (crmdig:D14_Software "Software")
+        }
+      }
+    }'
+    template="{{> template}}"
+  >
+    <template id="template">
+      <div class="prov-resource-group">
+        <div class="prov-overline">[[label]]</div>
+        {{#each bindings}}
+          <div class="prov-resource">
+            {{#if kind.value}}<span class="prov-badge">{{kind.value}}</span>{{/if}}
+            <span class="prov-resource-name">{{name.value}}</span>
+            {{#if desc.value}}[[> ardeah:markdown-formatting text="{{desc.value}}"]]{{/if}}
+          </div>
         {{/each}}
       </div>
     </template>

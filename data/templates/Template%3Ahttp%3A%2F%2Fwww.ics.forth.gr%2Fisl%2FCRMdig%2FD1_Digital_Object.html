@@ -54,7 +54,7 @@
     <template id="template">
       {{#each bindings}}
         <div class="prov-section">
-          <div class="prov-section-label"><mp-label iri="{{type.value}}"></mp-label></div>
+          <div class="prov-overline"><mp-label iri="{{type.value}}"></mp-label></div>
           <div class="prov-display"><mp-label iri="{{class.value}}"></mp-label></div>
           <div class="prov-conf">
             <span class="prov-conf-label"><mp-label iri="{{dim.value}}"></mp-label></span>
@@ -78,7 +78,7 @@
   >
     <template id="template">
       <div class="prov-section">
-        <div class="prov-section-label">Pipelines</div>
+        <div class="prov-overline">Pipelines</div>
         {{#each bindings}}
           <semantic-link class="prov-navlink" iri="{{project.value}}">
             <span><mp-label iri="{{project.value}}"></mp-label></span>
