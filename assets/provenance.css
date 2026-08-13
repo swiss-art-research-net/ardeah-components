@@ -29,12 +29,14 @@
   --prov-shadow: 0 1px 1px rgba(31, 35, 40, 0.04), 0 2px 6px rgba(31, 35, 40, 0.04);
 
   --prov-mono: Menlo, Monaco, Consolas, 'Courier New', monospace;
+
+  --prov-header-height: 63px;
 }
 
 .prov-layout {
   display: grid;
   grid-template-columns: 372px 1fr;
-  min-height: 100vh;
+  height: calc(100vh - var(--prov-header-height));
   color: var(--prov-black);
   font-size: var(--prov-size-base);
   letter-spacing: normal;
@@ -50,12 +52,14 @@
   display: flex;
   flex-direction: column;
   gap: var(--prov-space-5);
+  overflow-y: auto;
 }
 
 .prov-layout-main {
   padding: 0 var(--prov-space-6) var(--prov-space-7);
   background: var(--prov-grey-light);
   min-width: 0;
+  overflow-y: auto;
 }
 
 @media (max-width: 1100px) {
