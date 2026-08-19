@@ -113,11 +113,12 @@
 
 [[#*inline "pipeline-steps"]]
   <semantic-query
-    query='SELECT ?step ?type (COUNT(DISTINCT ?prev) + 1 AS ?num) WHERE {
+    query='SELECT ?step ?type ?kind (COUNT(DISTINCT ?prev) + 1 AS ?num) WHERE {
       ?step crm:P9i_forms_part_of ?? ; a ?type .
       FILTER(?type = aaao:ZE17_Digital_Reading)
+      OPTIONAL { ?step aaao:ZP12_ascribes_classification ?kind }
       OPTIONAL { ?prev crm:P20_had_specific_purpose+ ?step }
-    } GROUP BY ?step ?type ORDER BY ?num'
+    } GROUP BY ?step ?type ?kind ORDER BY ?num'
     template="{{> template}}"
   >
     <template id="template">
@@ -135,7 +136,7 @@
               >
                 <div class="prov-step-head">
                   <div class="prov-step-head-main">
-                    <div class="prov-step-type"><span class="prov-badge"><mp-label iri="{{type.value}}"></mp-label></span></div>
+                    <div class="prov-step-type"><span class="prov-badge"><mp-label iri="{{#if kind.value}}{{kind.value}}{{else}}{{type.value}}{{/if}}"></mp-label></span></div>
                     <div class="prov-step-title"><mp-label iri="{{step.value}}"></mp-label></div>
                     [[> pipeline-step-desc]]
                   </div>
@@ -209,23 +210,93 @@
 
 [[#*inline "pipeline-results"]]
   <semantic-query
-    query='SELECT ?class (COUNT(?result) AS ?count) WHERE {
-      ?result aaao:ZP42i_was_intentionally_initiated_by/crm:P9i_forms_part_of ?? ;
-        aaao:ZP12_ascribes_classification ?class .
-    } GROUP BY ?class ORDER BY DESC(?count)'
+    query='[[> ardeah:queryClassificationDistributionForProject project="??"]]'
     template="{{> template}}"
   >
     <template id="template">
-      <div class="prov-class-list">
-        {{#each bindings}}
-          <div class="prov-class-row">
-            <span class="prov-class-name"><mp-label iri="{{class.value}}"></mp-label></span>
-            <span class="prov-class-count">{{count.value}}</span>
+      <div class="prov-card">
+        <div class="prov-results-summary">
+          <div class="prov-results-summary-item">
+            <span class="prov-results-summary-value">{{bindings.0.total.value}}</span>
+            <span class="prov-results-summary-label">statements</span>
           </div>
-        {{/each}}
+          <div class="prov-results-summary-item">
+            <span class="prov-results-summary-value">{{bindings.0.overallAvg.value}}%</span>
+            <span class="prov-results-summary-label">avg confidence</span>
+          </div>
+          <div class="prov-results-summary-item">
+            <span class="prov-results-summary-value">{{bindings.0.nClasses.value}}</span>
+            <span class="prov-results-summary-label">classes</span>
+          </div>
+        </div>
+        <semantic-query
+          query='[[> query-confidence-distribution]]'
+          template="{{> confidence-template}}"
+        >
+          <template id="confidence-template">
+            <div class="prov-confidence-distribution">
+              <div class="prov-inset-head">
+                <span class="prov-overline">Confidence</span>
+                <span class="prov-inset-note">{{bindings.0.total.value}} statements</span>
+              </div>
+              <div class="prov-confidence-distribution-bar">
+                {{#each bindings}}
+                  <span
+                    class="prov-confidence-segment prov-confidence-segment-{{band.value}}"
+                    style="width: {{percentage.value}}%"
+                  ></span>
+                {{/each}}
+              </div>
+              <div class="prov-confidence-legend">
+                {{#each bindings}}
+                  <div class="prov-confidence-legend-item">
+                    <span class="prov-confidence-swatch prov-confidence-swatch-{{band.value}}"></span>
+                    <span class="prov-confidence-band-label">
+                      {{#ifCond band.value '==' 'high'}}&ge; 90%{{/ifCond}}
+                      {{#ifCond band.value '==' 'mid'}}50&ndash;90%{{/ifCond}}
+                      {{#ifCond band.value '==' 'low'}}&lt; 50%{{/ifCond}}
+                    </span>
+                    <span class="prov-confidence-band-count">{{count.value}}</span>
+                    <span class="prov-confidence-band-percentage">{{percentage.value}}%</span>
+                  </div>
+                {{/each}}
+              </div>
+            </div>
+          </template>
+        </semantic-query>
+        <div class="prov-card-inset">
+          <div class="prov-overline">Classification</div>
+          [[> ardeah:ClassificationDistribution showAverage="true"]]
+        </div>
       </div>
     </template>
   </semantic-query>
+[[/inline]]
+
+[[#*inline "query-confidence-distribution"]]
+  SELECT ?band ?order ?count ?percentage ?total WHERE {
+    {
+      SELECT (COUNT(DISTINCT ?countedResult) AS ?total) WHERE {
+        ?countedResult aaao:ZP42i_was_intentionally_initiated_by ?countedStep ;
+          aaao:ZP122_has_ascribed_dimension/crm:P90_has_value ?countedConfidence .
+        ?countedStep crm:P9i_forms_part_of ?? .
+      }
+    }
+    {
+      SELECT ?band ?order (COUNT(DISTINCT ?result) AS ?count) WHERE {
+        ?result aaao:ZP42i_was_intentionally_initiated_by ?step ;
+          aaao:ZP122_has_ascribed_dimension/crm:P90_has_value ?confidence .
+        ?step crm:P9i_forms_part_of ?? .
+        BIND(
+          IF(xsd:decimal(?confidence) >= 0.9, "high",
+            IF(xsd:decimal(?confidence) >= 0.5, "mid", "low")
+          ) AS ?band
+        )
+        BIND(IF(?band = "high", 1, IF(?band = "mid", 2, 3)) AS ?order)
+      } GROUP BY ?band ?order
+    }
+    BIND(ROUND(?count * 1000 / ?total) / 10 AS ?percentage)
+  } ORDER BY ?order
 [[/inline]]
 
 [[#*inline "pipeline-description"]]

@@ -1,0 +1,14 @@
+<div class="prov-classification-distribution [[#if showAverage]]prov-classification-distribution-with-average[[/if]]">
+  {{#each bindings}}
+    <div class="prov-classification-row {{#ifCond isCurrent.value '==' 'true'}}prov-classification-row-current{{/ifCond}}">
+      <span class="prov-classification-name"><mp-label iri="{{class.value}}"></mp-label></span>
+      <span class="prov-bar prov-bar-dark">
+        <span class="prov-bar-fill" style="width: {{w.value}}%"></span>
+      </span>
+      <span class="prov-classification-count">{{count.value}}</span>
+      [[#if showAverage]]
+        <span class="prov-classification-average">{{avg.value}}%</span>
+      [[/if]]
+    </div>
+  {{/each}}
+</div>

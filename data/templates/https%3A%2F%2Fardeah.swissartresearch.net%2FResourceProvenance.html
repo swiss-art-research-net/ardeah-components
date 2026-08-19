@@ -32,9 +32,7 @@
               [[> result-meta]]
             </semantic-context>
             <div class="prov-card-inset">
-              <semantic-context bindings='{"result": "{{result.value}}"}'>
-                [[> class-list]]
-              </semantic-context>
+              [[> class-list]]
             </div>
           </div>
         {{/each}}
@@ -112,41 +110,15 @@
 
 [[#*inline "class-list"]]
   <semantic-query
-    query='SELECT ?class ?count ?w ?total ?nClasses WHERE {
-      ?result aaao:ZP42i_was_intentionally_initiated_by ?step .
-      {
-        SELECT ?step ?class (COUNT(?r) AS ?count) WHERE {
-          ?r aaao:ZP42i_was_intentionally_initiated_by ?step ;
-            aaao:ZP12_ascribes_classification ?class .
-        } GROUP BY ?step ?class
-      }
-      {
-        SELECT ?step (MAX(?cnt) AS ?maxCount) (SUM(?cnt) AS ?total) (COUNT(?c3) AS ?nClasses) WHERE {
-          SELECT ?step ?c3 (COUNT(?r3) AS ?cnt) WHERE {
-            ?r3 aaao:ZP42i_was_intentionally_initiated_by ?step ;
-              aaao:ZP12_ascribes_classification ?c3 .
-          } GROUP BY ?step ?c3
-        } GROUP BY ?step
-      }
-      BIND(ROUND(?count*1000/?maxCount)/10 AS ?w)
-    } ORDER BY DESC(?count)'
+    query='[[> ardeah:queryClassificationDistributionForProject project="<{{project.value}}>" currentClass="<{{class.value}}>"]]'
     template="{{> template}}"
   >
     <template id="template">
       <div class="prov-inset-head">
-        <span class="prov-overline">Classification types</span>
+        <span class="prov-overline">Classification</span>
         <span class="prov-inset-note">{{bindings.0.total.value}} results | {{bindings.0.nClasses.value}} classes</span>
       </div>
-      {{#each bindings}}
-        <semantic-link class="prov-link-row" iri="[[resolvePrefix 'ardeah:browseResults']]">
-          <span class="prov-link-row-name">
-            <mp-label iri="{{class.value}}"></mp-label>
-          </span>
-          <span class="prov-bar prov-bar-dark"><span class="prov-bar-fill" style="width: {{w.value}}%"></span></span>
-          <span class="prov-link-row-count">{{count.value}}</span>
-          <span class="prov-link-row-arrow">&#8594;</span>
-        </semantic-link>
-      {{/each}}
+      [[> ardeah:ClassificationDistribution]]
     </template>
   </semantic-query>
 [[/inline]]
