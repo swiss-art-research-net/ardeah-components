@@ -7,7 +7,9 @@
   >
     <div class="prov-layout">
       <div class="prov-layout-sidebar">
-        <h1>AI pipeline results</h1>
+        <div>
+          <h1 class="prov-display">AI pipeline results</h1>
+        </div>
 
         <div class="prov-section">
           <div class="prov-overline">Pipelines</div>
@@ -21,10 +23,10 @@
           >
             <template id="pipelines">
               {{#each bindings}}
-                <div class="prov-pipeline">
-                  <div class="prov-pipeline-name"><mp-label iri="{{pipeline.value}}"></mp-label></div>
-                  <semantic-link iri="{{pipeline.value}}" class="prov-pipeline-link">Pipeline overview &#8594;</semantic-link>
-                </div>
+                <semantic-link iri="{{pipeline.value}}" class="prov-navlink">
+                  <mp-label iri="{{pipeline.value}}"></mp-label>
+                  <span class="prov-navlink-arrow">&#8594;</span>
+                </semantic-link>
               {{/each}}
             </template>
           </semantic-query>
@@ -46,17 +48,20 @@
 
         <semantic-search-result-holder>
           <div>
-          <semantic-search-facet-breadcrumbs></semantic-search-facet-breadcrumbs>
+          <div class="prov-results-header">
+            <semantic-search-result>
+              <mp-sparql-result-counts id="ardeah-results-count" query="SELECT DISTINCT ?subject { }" template="{{> count}}">
+                <template id="count">
+                  <div class="prov-results-count">
+                    <span class="prov-results-count-value">{{numberOfResults}}</span>
+                    <span class="prov-results-count-label">results</span>
+                  </div>
+                </template>
+              </mp-sparql-result-counts>
+            </semantic-search-result>
 
-          <semantic-search-result>
-            <mp-sparql-result-counts id="ardeah-results-count" query="SELECT DISTINCT ?subject { }" template="{{> count}}">
-              <template id="count">
-                <div class="prov-results-count">
-                  {{numberOfResults}} results
-                </div>
-              </template>
-            </mp-sparql-result-counts>
-          </semantic-search-result>
+            <semantic-search-facet-breadcrumbs></semantic-search-facet-breadcrumbs>
+          </div>
 
           <semantic-search-result>
             <semantic-table
@@ -69,43 +74,40 @@
               number-of-displayed-rows="12"
             >
               <template id="card">
-                <div class="prov-results-card">
-                  <mp-resource-thumbnail iri="{{subject.value}}" class="prov-card-thumb">
-                    <mp-resource-thumbnail-fallback>
-                      <span class="prov-card-noimage">No image</span>
-                    </mp-resource-thumbnail-fallback>
-                  </mp-resource-thumbnail>
+                <div class="prov-card prov-results-card">
+                  <mp-resource-thumbnail iri="{{subject.value}}" class="prov-card-media"></mp-resource-thumbnail>
                   <div class="prov-results-card-body">
+                    <semantic-link iri="{{subject.value}}" class="prov-card-title"><mp-label iri="{{subject.value}}"></mp-label></semantic-link>
                     <semantic-query
-                      query="SELECT ?class ?conf WHERE {
+                      query="SELECT ?class ?conf ?band WHERE {
                         ?r aaao:ZP11_has_classificatory_subject <{{subject.value}}> ;
                            aaao:ZP12_ascribes_classification ?class .
                         OPTIONAL {
-                          ?r aaao:ZP122_has_ascribed_dimension/crm:P90_has_value ?raw .
-                          BIND(FLOOR(xsd:decimal(?raw)*100) AS ?conf)
+                          ?r aaao:ZP122_has_ascribed_dimension/crm:P90_has_value ?confRaw .
                         }
+                        BIND(FLOOR(xsd:decimal(?confRaw)*1000)/10 AS ?conf)
+                        BIND(IF(?conf >= 90, 'high', IF(?conf >= 50, 'mid', 'low')) AS ?band)
                       }"
                       template="{{> cardmeta}}"
                     >
                       <template id="cardmeta">
                         {{#each bindings}}
-                          <div class="prov-card-badge-row">
-                            <span class="prov-badge">
-                              <mp-label iri="{{class.value}}"></mp-label>
-                            </span>
+                          <div class="prov-meta-row">
+                            <span class="prov-meta-key">Classification</span>
+                            <span class="prov-meta-value"><mp-label iri="{{class.value}}"></mp-label></span>
                           </div>
                           {{#if conf.value}}
-                            <div class="prov-card-conf-row">
-                              <span class="prov-conf-bar">
-                                <span class="prov-conf-fill" style="width: {{conf.value}}%"></span>
+                            <div class="prov-meta-row">
+                              <span class="prov-meta-key">Confidence</span>
+                              <span class="prov-meta-value prov-meta-value-conf">
+                                <span class="prov-bar"><span class="prov-bar-fill prov-bar-fill-{{band.value}}" style="width: {{conf.value}}%"></span></span>
+                                <span class="prov-conf-value prov-conf-value-{{band.value}}">{{conf.value}}%</span>
                               </span>
-                              <span class="prov-card-conf">{{conf.value}}%</span>
                             </div>
                           {{/if}}
                         {{/each}}
                       </template>
                     </semantic-query>
-                    <semantic-link iri="{{subject.value}}" class="prov-card-label"><mp-label iri="{{subject.value}}"></mp-label></semantic-link>
                   </div>
                 </div>
               </template>
