@@ -1,4 +1,4 @@
-<div class="prov-panel">
+<div>
   <semantic-query
     query='SELECT ?result ?type ?class ?conf ?project WHERE {
       [[> ardeah:queryPipelineResultsForResource subject="??"]]
@@ -11,7 +11,7 @@
     template="{{> results}}"
   >
     <template id="results">
-      <div class="prov-pipeline-section">
+      <div>
         {{#each bindings}}
           <div class="prov-label-rule">
             <h2 class="prov-section-title"><mp-label iri="{{project.value}}"></mp-label></h2>

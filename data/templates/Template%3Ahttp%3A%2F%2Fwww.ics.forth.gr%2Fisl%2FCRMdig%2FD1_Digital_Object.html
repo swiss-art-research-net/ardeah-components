@@ -56,10 +56,10 @@
         <div class="prov-section">
           <div class="prov-overline"><mp-label iri="{{type.value}}"></mp-label></div>
           <div class="prov-display"><mp-label iri="{{class.value}}"></mp-label></div>
-          <div class="prov-conf">
+          <div class="prov-conf prov-band-{{band.value}}">
             <span class="prov-conf-label"><mp-label iri="{{dim.value}}"></mp-label></span>
-            <span class="prov-conf-value prov-conf-value-{{band.value}}">{{conf.value}}%</span>
-            <span class="prov-bar"><span class="prov-bar-fill prov-bar-fill-{{band.value}}" style="width: {{conf.value}}%"></span></span>
+            <span class="prov-conf-value">{{conf.value}}%</span>
+            <span class="prov-bar"><span class="prov-bar-fill" style="width: {{conf.value}}%"></span></span>
           </div>
         </div>
 

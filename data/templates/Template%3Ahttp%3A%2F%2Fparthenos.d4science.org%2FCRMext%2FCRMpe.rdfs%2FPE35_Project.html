@@ -101,11 +101,11 @@
   >
     <template id="template">
       {{#each bindings}}
-        <div class="prov-kv"><span class="prov-kv-key">Total</span><span class="prov-kv-value">{{total.value}}</span></div>
-        <div class="prov-kv"><span class="prov-kv-key">Avg confidence</span><span class="prov-kv-value">{{avg.value}}</span></div>
-        <div class="prov-kv"><span class="prov-kv-key">Max confidence</span><span class="prov-kv-value">{{max.value}}</span></div>
-        <div class="prov-kv"><span class="prov-kv-key">Min confidence</span><span class="prov-kv-value">{{min.value}}</span></div>
-        <div class="prov-kv"><span class="prov-kv-key">Classes identified</span><span class="prov-kv-value">{{types.value}}</span></div>
+        <div class="prov-meta-row"><span class="prov-meta-key">Total</span><span class="prov-meta-value">{{total.value}}</span></div>
+        <div class="prov-meta-row"><span class="prov-meta-key">Avg confidence</span><span class="prov-meta-value">{{avg.value}}</span></div>
+        <div class="prov-meta-row"><span class="prov-meta-key">Max confidence</span><span class="prov-meta-value">{{max.value}}</span></div>
+        <div class="prov-meta-row"><span class="prov-meta-key">Min confidence</span><span class="prov-meta-value">{{min.value}}</span></div>
+        <div class="prov-meta-row"><span class="prov-meta-key">Classes identified</span><span class="prov-meta-value">{{types.value}}</span></div>
       {{/each}}
     </template>
   </semantic-query>
@@ -126,7 +126,6 @@
         {{#each bindings}}
           <semantic-context bindings='{"step": "{{step.value}}"}'>
             <mp-collapsible-div
-              class-name="prov-card prov-step"
               expanded="{{#if @first}}true{{else}}false{{/if}}"
               render-hidden="false"
             >
@@ -143,7 +142,7 @@
                   <span class="prov-step-toggle" aria-hidden="true"></span>
                 </div>
               </mp-collapsible-div-trigger>
-              <mp-collapsible-div-content class-name="prov-step-content">
+              <mp-collapsible-div-content>
                 <div class="prov-resources">
                   [[> pipeline-resource-group predicate="crm:L10_had_input" label="Input"]]
                   [[> pipeline-resource-group predicate="crm:L23_used_software_or_firmware" label="Software"]]
@@ -235,29 +234,26 @@
         >
           <template id="confidence-template">
             <div class="prov-confidence-distribution">
-              <div class="prov-inset-head">
-                <span class="prov-overline">Confidence</span>
-                <span class="prov-inset-note">{{bindings.0.total.value}} statements</span>
-              </div>
+              <div class="prov-overline">Confidence</div>
               <div class="prov-confidence-distribution-bar">
                 {{#each bindings}}
                   <span
-                    class="prov-confidence-segment prov-confidence-segment-{{band.value}}"
+                    class="prov-confidence-segment prov-band-{{band.value}}"
                     style="width: {{percentage.value}}%"
                   ></span>
                 {{/each}}
               </div>
               <div class="prov-confidence-legend">
                 {{#each bindings}}
-                  <div class="prov-confidence-legend-item">
-                    <span class="prov-confidence-swatch prov-confidence-swatch-{{band.value}}"></span>
+                  <div class="prov-confidence-legend-item prov-band-{{band.value}}">
+                    <span class="prov-confidence-swatch"></span>
                     <span class="prov-confidence-band-label">
-                      {{#ifCond band.value '==' 'high'}}&ge; 90%{{/ifCond}}
-                      {{#ifCond band.value '==' 'mid'}}50&ndash;90%{{/ifCond}}
-                      {{#ifCond band.value '==' 'low'}}&lt; 50%{{/ifCond}}
+                      {{#ifCond band.value '==' 'high'}}&ge; 90%:{{/ifCond}}
+                      {{#ifCond band.value '==' 'mid'}}50&ndash;90%:{{/ifCond}}
+                      {{#ifCond band.value '==' 'low'}}&lt; 50%:{{/ifCond}}
                     </span>
                     <span class="prov-confidence-band-count">{{count.value}}</span>
-                    <span class="prov-confidence-band-percentage">{{percentage.value}}%</span>
+                    <span class="prov-confidence-band-percentage">| {{percentage.value}}%</span>
                   </div>
                 {{/each}}
               </div>

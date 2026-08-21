@@ -53,7 +53,7 @@
               <mp-sparql-result-counts id="ardeah-results-count" query="SELECT DISTINCT ?subject { }" template="{{> count}}">
                 <template id="count">
                   <div class="prov-results-count">
-                    <span class="prov-results-count-value">{{numberOfResults}}</span>
+                    <span class="prov-display">{{numberOfResults}}</span>
                     <span class="prov-results-count-label">results</span>
                   </div>
                 </template>
@@ -99,9 +99,9 @@
                           {{#if conf.value}}
                             <div class="prov-meta-row">
                               <span class="prov-meta-key">Confidence</span>
-                              <span class="prov-meta-value prov-meta-value-conf">
-                                <span class="prov-bar"><span class="prov-bar-fill prov-bar-fill-{{band.value}}" style="width: {{conf.value}}%"></span></span>
-                                <span class="prov-conf-value prov-conf-value-{{band.value}}">{{conf.value}}%</span>
+                              <span class="prov-meta-value prov-meta-value-conf prov-band-{{band.value}}">
+                                <span class="prov-bar"><span class="prov-bar-fill" style="width: {{conf.value}}%"></span></span>
+                                <span class="prov-conf-value">{{conf.value}}%</span>
                               </span>
                             </div>
                           {{/if}}
