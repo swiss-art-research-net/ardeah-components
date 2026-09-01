@@ -391,14 +391,6 @@
   border-bottom: 1px solid var(--prov-grey-border);
 }
 
-.prov-confidence-distribution .prov-inset-head {
-  margin-bottom: var(--prov-space-3);
-}
-
-.prov-confidence-distribution .prov-overline {
-  margin-bottom: 0;
-}
-
 .prov-confidence-distribution-bar {
   display: flex;
   gap: 2px;
