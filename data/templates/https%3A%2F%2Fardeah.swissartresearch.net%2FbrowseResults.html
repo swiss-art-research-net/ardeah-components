@@ -40,7 +40,7 @@
 
       <div class="prov-layout-main">
         <semantic-search-query-constant
-          domain="<http://www.ics.forth.gr/isl/CRMdig/D1_Digital_Object>"
+          domain="<http://www.cidoc-crm.org/cidoc-crm/E1_CRM_Entity>"
           query='SELECT DISTINCT ?subject WHERE {
             [[> ardeah:queryPipelineResultsForResource subject="?subject"]]
           } LIMIT 1000'
@@ -80,8 +80,9 @@
                     <semantic-link iri="{{subject.value}}" class="prov-card-title"><mp-label iri="{{subject.value}}"></mp-label></semantic-link>
                     <semantic-query
                       query="SELECT ?class ?conf ?band WHERE {
-                        ?r aaao:ZP11_has_classificatory_subject <{{subject.value}}> ;
-                           aaao:ZP12_ascribes_classification ?class .
+                        ?r ?targetRel <{{subject.value}}> .
+                        ?targetRel rdfs:subPropertyOf* aaao:ZP1_has_intentional_subject .
+                        ?r aaao:ZP12_ascribes_classification ?class .
                         OPTIONAL {
                           ?r aaao:ZP122_has_ascribed_dimension/crm:P90_has_value ?confRaw .
                         }
