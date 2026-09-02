@@ -51,8 +51,8 @@
             <span><mp-label iri="{{project.value}}"></mp-label></span>
             <span class="prov-navlink-arrow">&#8594;</span>
           </semantic-link>
-          <semantic-link class="prov-navlink" iri="[[resolvePrefix 'ardeah:browseResults']]">
-            <span>Browse all results</span>
+          <semantic-link class="prov-navlink" iri="[[resolvePrefix 'ardeah:browseResults']]" urlqueryparam-pipeline="{{project.value}}">
+            <span>Browse results</span>
             <span class="prov-navlink-arrow">&#8594;</span>
           </semantic-link>
         {{/each}}

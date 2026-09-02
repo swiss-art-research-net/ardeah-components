@@ -338,6 +338,20 @@
   background: var(--prov-green-light);
 }
 
+a.prov-classification-row,
+a.prov-classification-row:hover {
+  color: inherit;
+  text-decoration: none;
+}
+
+.prov-classification-row:hover {
+  background: var(--prov-grey-lightest);
+}
+
+.prov-classification-row:hover .prov-classification-name {
+  color: var(--prov-blue);
+}
+
 .prov-classification-name {
   min-width: 0;
   overflow: hidden;

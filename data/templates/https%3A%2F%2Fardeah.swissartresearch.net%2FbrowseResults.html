@@ -4,6 +4,14 @@
     search-profile='[[> ardeah:searchProfile]]'
     relations='[[> ardeah:searchRelations]]'
     limit="1000"
+    preset-facets='[
+      [[#if (urlParam "pipeline")]]
+        {"relation": "http://www.cidoc-crm.org/cidoc-crm/P9i_forms_part_of", "values": ["[[urlParam "pipeline"]]"]}[[#if (urlParam "rel")]],[[/if]]
+      [[/if]]
+      [[#if (urlParam "rel")]]
+        {"relation": "[[urlParam "rel"]]", "values": ["[[urlParam "value"]]"]}
+      [[/if]]
+    ]'
   >
     <div class="prov-layout">
       <div class="prov-layout-sidebar">

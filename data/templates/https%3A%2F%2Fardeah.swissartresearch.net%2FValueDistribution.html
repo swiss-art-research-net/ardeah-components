@@ -1,6 +1,6 @@
 <div class="prov-classification-distribution [[#if showAverage]]prov-classification-distribution-with-average[[/if]]">
   {{#each bindings}}
-    <div class="prov-classification-row {{#ifCond isCurrent.value '==' 'true'}}prov-classification-row-current{{/ifCond}}">
+    <semantic-link class="prov-classification-row {{#ifCond isCurrent.value '==' 'true'}}prov-classification-row-current{{/ifCond}}" iri="[[resolvePrefix 'ardeah:browseResults']]" urlqueryparam-pipeline="{{project.value}}" urlqueryparam-rel="{{valueRel.value}}" urlqueryparam-value="{{value.value}}">
       <span class="prov-classification-name"><mp-label iri="{{value.value}}"></mp-label></span>
       <span class="prov-bar prov-bar-dark">
         <span class="prov-bar-fill" style="width: {{w.value}}%"></span>
@@ -9,9 +9,9 @@
       [[#if showAverage]]
         <span class="prov-classification-average">{{avg.value}}%</span>
       [[/if]]
-    </div>
+    </semantic-link>
   {{/each}}
   {{#ifCond bindings.0.hasMore.value '==' 'true'}}
-    <div class="prov-inset-note">{{bindings.0.more.value}} more values</div>
+    <semantic-link class="prov-inset-note" iri="[[resolvePrefix 'ardeah:browseResults']]" urlqueryparam-pipeline="{{bindings.0.project.value}}">{{bindings.0.more.value}} more values &#8594;</semantic-link>
   {{/ifCond}}
 </div>

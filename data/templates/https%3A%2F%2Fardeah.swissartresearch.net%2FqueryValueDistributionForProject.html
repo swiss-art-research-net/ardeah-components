@@ -1,4 +1,4 @@
-SELECT ?valueRel ?value ?count ?avg ?w ?total ?nValues ?hasMore ?more [[#if currentValue]]?isCurrent[[/if]] WHERE {
+SELECT ?project ?valueRel ?value ?count ?avg ?w ?total ?nValues ?hasMore ?more [[#if currentValue]]?isCurrent[[/if]] WHERE {
   {
     SELECT
       ?valueRel
@@ -31,6 +31,7 @@ SELECT ?valueRel ?value ?count ?avg ?w ?total ?nValues ?hasMore ?more [[#if curr
       }
     }
   }
+  BIND([[project]] AS ?project)
   BIND(ROUND(?count * 1000 / ?maxCount) / 10 AS ?w)
   BIND(?nValues > 10 AS ?hasMore)
   BIND(?nValues - 10 AS ?more)
