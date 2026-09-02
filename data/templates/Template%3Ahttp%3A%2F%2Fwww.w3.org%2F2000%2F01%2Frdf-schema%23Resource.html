@@ -1,0 +1,50 @@
+[[#if (ask "ASK { ?result aaao:ZP42i_was_intentionally_initiated_by ?step . ?result ?targetRel ?__this__ . ?targetRel rdfs:subPropertyOf* aaao:ZP1_has_intentional_subject }")]]
+<div class="prov-layout">
+  <div class="prov-layout-sidebar">
+    [[> ardeah:ResourceSidebar]]
+  </div>
+  <div class="prov-layout-main">
+    <bs-tabs id="tabs" default-active-key="overview" unmount-on-exit=true>
+      <bs-tab event-key="overview" title="Overview">
+        [[> ardeah:ResourceProvenance]]
+      </bs-tab>
+      <bs-tab event-key="network" title="Network View">
+        <div class="prov-network">
+        <ontodia
+          hide-panels="true"
+          hide-navigation-confirmation="true"
+          settings="nostats"
+          collapse-navigator="true"
+          query="CONSTRUCT {
+            ?s ?p ?o
+          } WHERE {
+            BIND(<[[this]]> as ?s)
+            ?s ?p ?o .
+          }"
+        >
+        </ontodia>
+        </div>
+      </bs-tab>
+      <bs-tab event-key="statements" title="Statements">
+        <mp-page-loader iri="http://www.researchspace.org/resource/system/SourceStatements"></mp-page-loader>
+      </bs-tab>
+    </bs-tabs>
+  </div>
+</div>
+[[else]]
+<div class="page__section-container">
+  <div>
+    [[> Platform:DefaultResourceHeader]]
+  </div>
+  <bs-tabs id="tabs" unmount-on-exit=true>
+    <bs-tab event-key="0" title="Knowledge Graph">
+      <div class="prov-network">
+        <ontodia id="ontodia" hide-toolbar=true hide-panels=true hide-scroll-bars=true hide-navigation-confirmation=true auto-zoom=true settings=nostats iri="[[this]]"></ontodia>
+      </div>
+    </bs-tab>
+    <bs-tab event-key="1" title="Source">
+      [[> Platform:SourceStatements]]
+    </bs-tab>
+  </bs-tabs>
+</div>
+[[/if]]

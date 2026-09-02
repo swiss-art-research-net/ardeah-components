@@ -45,6 +45,10 @@
 .prov-layout-sidebar {
   padding: var(--prov-space-5) var(--prov-space-5) var(--prov-space-6);
   border-right: 1px solid var(--prov-grey-border);
+}
+
+.prov-layout-sidebar,
+.prov-sidebar {
   display: flex;
   flex-direction: column;
   gap: var(--prov-space-5);
