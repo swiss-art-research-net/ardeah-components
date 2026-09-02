@@ -116,7 +116,7 @@
   <semantic-query
     query='SELECT ?step ?type ?kind (COUNT(DISTINCT ?prev) + 1 AS ?num) WHERE {
       ?step crm:P9i_forms_part_of ?? ; a ?type .
-      FILTER(?type = aaao:ZE17_Digital_Reading)
+      ?type rdfs:subClassOf* crmdig:D7_Digital_Machine_Event .
       OPTIONAL { ?step aaao:ZP12_ascribes_classification ?kind }
       OPTIONAL { ?prev crm:P20_had_specific_purpose+ ?step }
     } GROUP BY ?step ?type ?kind ORDER BY ?num'
