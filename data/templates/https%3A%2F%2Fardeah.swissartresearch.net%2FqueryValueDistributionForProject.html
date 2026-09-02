@@ -1,0 +1,40 @@
+SELECT ?valueRel ?value ?count ?avg ?w ?total ?nValues ?hasMore ?more [[#if currentValue]]?isCurrent[[/if]] WHERE {
+  {
+    SELECT
+      ?valueRel
+      ?value
+      (COUNT(DISTINCT ?result) AS ?count)
+      (FLOOR(AVG(xsd:decimal(?confidence)) * 1000) / 10 AS ?avg)
+    WHERE {
+      ?result aaao:ZP42i_was_intentionally_initiated_by ?step ;
+        ?valueRel ?value .
+      ?valueRel rdfs:subPropertyOf* aaao:ZP2_ascribes_intentional_target .
+      ?step crm:P9i_forms_part_of [[project]] .
+      OPTIONAL {
+        ?result aaao:ZP122_has_ascribed_dimension/crm:P90_has_value ?confidence .
+      }
+    } GROUP BY ?valueRel ?value
+  }
+  {
+    SELECT
+      (MAX(?valueCount) AS ?maxCount)
+      (SUM(?valueCount) AS ?total)
+      (COUNT(?countedValue) AS ?nValues)
+    WHERE {
+      {
+        SELECT ?countedValue (COUNT(DISTINCT ?countedResult) AS ?valueCount) WHERE {
+          ?countedResult aaao:ZP42i_was_intentionally_initiated_by ?countedStep ;
+            ?countedRel ?countedValue .
+          ?countedRel rdfs:subPropertyOf* aaao:ZP2_ascribes_intentional_target .
+          ?countedStep crm:P9i_forms_part_of [[project]] .
+        } GROUP BY ?countedValue
+      }
+    }
+  }
+  BIND(ROUND(?count * 1000 / ?maxCount) / 10 AS ?w)
+  BIND(?nValues > 10 AS ?hasMore)
+  BIND(?nValues - 10 AS ?more)
+  [[#if currentValue]]
+    BIND(?value = [[currentValue]] AS ?isCurrent)
+  [[/if]]
+} ORDER BY DESC(?count) LIMIT 10

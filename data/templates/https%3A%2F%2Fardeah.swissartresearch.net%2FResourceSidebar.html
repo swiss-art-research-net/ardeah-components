@@ -4,10 +4,11 @@
     <h1 class="prov-display"><mp-label iri="[[this]]"></mp-label></h1>
   </div>
   <semantic-query
-    query='SELECT ?type ?class ?conf ?band ?dim WHERE {
+    query='SELECT ?type ?value ?conf ?band ?dim WHERE {
       [[> ardeah:queryPipelineResultsForResource subject="??"]]
       ?result a ?type ;
-        aaao:ZP12_ascribes_classification ?class .
+        ?valueRel ?value .
+      ?valueRel rdfs:subPropertyOf* aaao:ZP2_ascribes_intentional_target .
       OPTIONAL {
         ?result aaao:ZP122_has_ascribed_dimension ?dim .
         ?dim crm:P90_has_value ?confRaw .
@@ -21,12 +22,14 @@
       {{#each bindings}}
         <div class="prov-section">
           <div class="prov-overline"><mp-label iri="{{type.value}}"></mp-label></div>
-          <div class="prov-display"><mp-label iri="{{class.value}}"></mp-label></div>
-          <div class="prov-conf prov-band-{{band.value}}">
-            <span class="prov-conf-label"><mp-label iri="{{dim.value}}"></mp-label></span>
-            <span class="prov-conf-value">{{conf.value}}%</span>
-            <span class="prov-bar"><span class="prov-bar-fill" style="width: {{conf.value}}%"></span></span>
-          </div>
+          <div class="prov-display"><mp-label iri="{{value.value}}"></mp-label></div>
+          {{#if conf.value}}
+            <div class="prov-conf prov-band-{{band.value}}">
+              <span class="prov-conf-label"><mp-label iri="{{dim.value}}"></mp-label></span>
+              <span class="prov-conf-value">{{conf.value}}%</span>
+              <span class="prov-bar"><span class="prov-bar-fill" style="width: {{conf.value}}%"></span></span>
+            </div>
+          {{/if}}
         </div>
 
       {{/each}}

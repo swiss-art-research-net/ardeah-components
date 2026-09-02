@@ -89,10 +89,11 @@
           (FLOOR(AVG(?confidence)*100)/100 AS ?avg)
           (FLOOR(MIN(?confidence)*100)/100 AS ?min)
           (FLOOR(MAX(?confidence)*100)/100 AS ?max)
-          (COUNT(DISTINCT ?class) AS ?types)
+          (COUNT(DISTINCT ?value) AS ?types)
         WHERE {
           ?result aaao:ZP42i_was_intentionally_initiated_by/crm:P9i_forms_part_of ?? ;
-            aaao:ZP12_ascribes_classification ?class .
+            ?valueRel ?value .
+          ?valueRel rdfs:subPropertyOf* aaao:ZP2_ascribes_intentional_target .
           OPTIONAL { ?result aaao:ZP122_has_ascribed_dimension/crm:P90_has_value ?confidence }
         }
       }
@@ -105,7 +106,7 @@
         <div class="prov-meta-row"><span class="prov-meta-key">Avg confidence</span><span class="prov-meta-value">{{avg.value}}</span></div>
         <div class="prov-meta-row"><span class="prov-meta-key">Max confidence</span><span class="prov-meta-value">{{max.value}}</span></div>
         <div class="prov-meta-row"><span class="prov-meta-key">Min confidence</span><span class="prov-meta-value">{{min.value}}</span></div>
-        <div class="prov-meta-row"><span class="prov-meta-key">Classes identified</span><span class="prov-meta-value">{{types.value}}</span></div>
+        <div class="prov-meta-row"><span class="prov-meta-key">Values identified</span><span class="prov-meta-value">{{types.value}}</span></div>
       {{/each}}
     </template>
   </semantic-query>
@@ -209,7 +210,21 @@
 
 [[#*inline "pipeline-results"]]
   <semantic-query
-    query='[[> ardeah:queryClassificationDistributionForProject project="??"]]'
+    query='SELECT ?total ?overallAvg WHERE {
+      {
+        SELECT (COUNT(DISTINCT ?result) AS ?total) WHERE {
+          ?result aaao:ZP42i_was_intentionally_initiated_by ?step .
+          ?step crm:P9i_forms_part_of ?? .
+        }
+      }
+      OPTIONAL {
+        SELECT (FLOOR(AVG(xsd:decimal(?confidence)) * 1000) / 10 AS ?overallAvg) WHERE {
+          ?result aaao:ZP42i_was_intentionally_initiated_by ?step ;
+            aaao:ZP122_has_ascribed_dimension/crm:P90_has_value ?confidence .
+          ?step crm:P9i_forms_part_of ?? .
+        }
+      }
+    }'
     template="{{> template}}"
   >
     <template id="template">
@@ -217,16 +232,14 @@
         <div class="prov-results-summary">
           <div class="prov-results-summary-item">
             <span class="prov-results-summary-value">{{bindings.0.total.value}}</span>
-            <span class="prov-results-summary-label">statements</span>
+            <span class="prov-results-summary-label">results</span>
           </div>
-          <div class="prov-results-summary-item">
-            <span class="prov-results-summary-value">{{bindings.0.overallAvg.value}}%</span>
-            <span class="prov-results-summary-label">avg confidence</span>
-          </div>
-          <div class="prov-results-summary-item">
-            <span class="prov-results-summary-value">{{bindings.0.nClasses.value}}</span>
-            <span class="prov-results-summary-label">classes</span>
-          </div>
+          {{#if bindings.0.overallAvg.value}}
+            <div class="prov-results-summary-item">
+              <span class="prov-results-summary-value">{{bindings.0.overallAvg.value}}%</span>
+              <span class="prov-results-summary-label">avg confidence</span>
+            </div>
+          {{/if}}
         </div>
         <semantic-query
           query='[[> query-confidence-distribution]]'
@@ -260,10 +273,20 @@
             </div>
           </template>
         </semantic-query>
-        <div class="prov-card-inset">
-          <div class="prov-overline">Classification</div>
-          [[> ardeah:ClassificationDistribution showAverage="true"]]
-        </div>
+        <semantic-query
+          query='[[> ardeah:queryValueDistributionForProject project="??"]]'
+          template="{{> values-template}}"
+        >
+          <template id="values-template">
+            <div class="prov-card-inset">
+              <div class="prov-inset-head">
+                <span class="prov-overline"><mp-label iri="{{bindings.0.valueRel.value}}"></mp-label></span>
+                <span class="prov-inset-note">{{bindings.0.nValues.value}} values</span>
+              </div>
+              [[> ardeah:ValueDistribution showAverage="true"]]
+            </div>
+          </template>
+        </semantic-query>
       </div>
     </template>
   </semantic-query>

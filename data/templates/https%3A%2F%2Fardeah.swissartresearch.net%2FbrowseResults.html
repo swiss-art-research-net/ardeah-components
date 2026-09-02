@@ -79,10 +79,11 @@
                   <div class="prov-results-card-body">
                     <semantic-link iri="{{subject.value}}" class="prov-card-title"><mp-label iri="{{subject.value}}"></mp-label></semantic-link>
                     <semantic-query
-                      query="SELECT ?class ?conf ?band WHERE {
+                      query="SELECT ?valueRel ?value ?conf ?band WHERE {
                         ?r ?targetRel <{{subject.value}}> .
                         ?targetRel rdfs:subPropertyOf* aaao:ZP1_has_intentional_subject .
-                        ?r aaao:ZP12_ascribes_classification ?class .
+                        ?r ?valueRel ?value .
+                        ?valueRel rdfs:subPropertyOf* aaao:ZP2_ascribes_intentional_target .
                         OPTIONAL {
                           ?r aaao:ZP122_has_ascribed_dimension/crm:P90_has_value ?confRaw .
                         }
@@ -94,8 +95,8 @@
                       <template id="cardmeta">
                         {{#each bindings}}
                           <div class="prov-meta-row">
-                            <span class="prov-meta-key">Classification</span>
-                            <span class="prov-meta-value"><mp-label iri="{{class.value}}"></mp-label></span>
+                            <span class="prov-meta-key"><mp-label iri="{{valueRel.value}}"></mp-label></span>
+                            <span class="prov-meta-value"><mp-label iri="{{value.value}}"></mp-label></span>
                           </div>
                           {{#if conf.value}}
                             <div class="prov-meta-row">

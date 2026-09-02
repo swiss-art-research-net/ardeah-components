@@ -1,10 +1,11 @@
 <div>
   <semantic-query
-    query='SELECT ?result ?type ?class ?conf ?project WHERE {
+    query='SELECT ?result ?type ?value ?conf ?project WHERE {
       [[> ardeah:queryPipelineResultsForResource subject="??"]]
       ?result a ?type ;
-        aaao:ZP12_ascribes_classification ?class ;
+        ?valueRel ?value ;
         aaao:ZP42i_was_intentionally_initiated_by/crm:P9i_forms_part_of ?project .
+      ?valueRel rdfs:subPropertyOf* aaao:ZP2_ascribes_intentional_target .
       OPTIONAL { ?result aaao:ZP122_has_ascribed_dimension/crm:P90_has_value ?confRaw }
       BIND(FLOOR(xsd:decimal(?confRaw)*1000)/10 AS ?conf)
     }'
@@ -32,7 +33,7 @@
               [[> result-meta]]
             </semantic-context>
             <div class="prov-card-inset">
-              [[> class-list]]
+              [[> value-list]]
             </div>
           </div>
         {{/each}}
@@ -60,9 +61,10 @@
 
 [[#*inline "result-meta"]]
   <semantic-query
-    query='SELECT ?class ?conf ?step ?project ?actorName (GROUP_CONCAT(DISTINCT ?inputName; separator=", ") AS ?inputs) WHERE {
-      ?result aaao:ZP12_ascribes_classification ?class ;
+    query='SELECT ?valueRel ?value ?conf ?step ?project ?actorName (GROUP_CONCAT(DISTINCT ?inputName; separator=", ") AS ?inputs) WHERE {
+      ?result ?valueRel ?value ;
         aaao:ZP42i_was_intentionally_initiated_by ?step .
+      ?valueRel rdfs:subPropertyOf* aaao:ZP2_ascribes_intentional_target .
       ?step crm:P9i_forms_part_of ?project .
       OPTIONAL { ?result aaao:ZP122_has_ascribed_dimension/crm:P90_has_value ?confRaw }
       OPTIONAL {
@@ -72,20 +74,22 @@
       }
       OPTIONAL { ?project crm:P01i_is_domain_of/crm:P02_has_range/crm:P1_is_identified_by/crm:P190_has_symbolic_content ?actorName }
       BIND(FLOOR(xsd:decimal(?confRaw)*1000)/10 AS ?conf)
-    } GROUP BY ?class ?conf ?step ?project ?actorName'
+    } GROUP BY ?valueRel ?value ?conf ?step ?project ?actorName'
     template="{{> template}}"
   >
     <template id="template">
       {{#each bindings}}
         <div class="prov-meta">
           <div class="prov-meta-row">
-            <span class="prov-meta-key">Classification</span>
-            <span class="prov-meta-value"><mp-label iri="{{class.value}}"></mp-label></span>
+            <span class="prov-meta-key"><mp-label iri="{{valueRel.value}}"></mp-label></span>
+            <span class="prov-meta-value"><mp-label iri="{{value.value}}"></mp-label></span>
           </div>
-          <div class="prov-meta-row">
-            <span class="prov-meta-key">Confidence</span>
-            <span class="prov-meta-value prov-meta-value-mono">{{conf.value}}%</span>
-          </div>
+          {{#if conf.value}}
+            <div class="prov-meta-row">
+              <span class="prov-meta-key">Confidence</span>
+              <span class="prov-meta-value prov-meta-value-mono">{{conf.value}}%</span>
+            </div>
+          {{/if}}
           <div class="prov-meta-row">
             <span class="prov-meta-key">Input</span>
             <span class="prov-meta-value prov-meta-value-mono">{{inputs.value}}</span>
@@ -108,17 +112,17 @@
   </semantic-query>
 [[/inline]]
 
-[[#*inline "class-list"]]
+[[#*inline "value-list"]]
   <semantic-query
-    query='[[> ardeah:queryClassificationDistributionForProject project="<{{project.value}}>" currentClass="<{{class.value}}>"]]'
+    query='[[> ardeah:queryValueDistributionForProject project="<{{project.value}}>" currentValue="<{{value.value}}>"]]'
     template="{{> template}}"
   >
     <template id="template">
       <div class="prov-inset-head">
-        <span class="prov-overline">Classification</span>
-        <span class="prov-inset-note">{{bindings.0.total.value}} results | {{bindings.0.nClasses.value}} classes</span>
+        <span class="prov-overline"><mp-label iri="{{bindings.0.valueRel.value}}"></mp-label></span>
+        <span class="prov-inset-note">{{bindings.0.total.value}} results | {{bindings.0.nValues.value}} values</span>
       </div>
-      [[> ardeah:ClassificationDistribution]]
+      [[> ardeah:ValueDistribution]]
     </template>
   </semantic-query>
 [[/inline]]
