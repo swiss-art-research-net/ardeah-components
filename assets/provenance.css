@@ -35,7 +35,7 @@
 
 .prov-layout {
   display: grid;
-  grid-template-columns: 372px 1fr;
+  grid-template-columns: min(372px, 32%) 1fr;
   min-height: calc(100vh - var(--prov-header-height));
   color: var(--prov-black);
   font-size: var(--prov-size-base);
@@ -58,6 +58,7 @@
   padding: 0 var(--prov-space-6) var(--prov-space-7);
   background: var(--prov-grey-light);
   min-width: 0;
+  container-type: inline-size;
 }
 
 .prov-network {
@@ -256,7 +257,7 @@
 .prov-result-head {
   display: flex;
   flex-direction: column;
-  gap: var(--prov-space-5);
+  gap: var(--prov-space-3);
   padding: var(--prov-space-5);
   border-left: 4px solid var(--prov-green);
   border-bottom: 1px solid var(--prov-grey-border);
@@ -309,6 +310,7 @@
   background-color: #87878729;
   border-radius: 5px;
   color: var(--prov-black);
+  overflow-wrap: anywhere;
 }
 
 .prov-inset-note {
@@ -317,7 +319,7 @@
 
 .prov-classification-row {
   display: grid;
-  grid-template-columns: minmax(0, 240px) minmax(0, 1fr) 76px;
+  grid-template-columns: minmax(0, 240px) minmax(80px, 1fr) 76px;
   gap: var(--prov-space-3);
   align-items: center;
   padding: var(--prov-space-2);
@@ -331,7 +333,7 @@
 }
 
 .prov-classification-distribution-with-average .prov-classification-row {
-  grid-template-columns: minmax(0, 1fr) minmax(0, 120px) 76px 66px;
+  grid-template-columns: minmax(0, 240px) minmax(80px, 1fr) 76px 66px;
 }
 
 .prov-classification-row-current {
@@ -462,12 +464,6 @@ a.prov-classification-row:hover {
   color: var(--prov-grey);
 }
 
-@media (max-width: 900px) {
-  .prov-classification-distribution {
-    grid-template-columns: 1fr;
-  }
-}
-
 .prov-badge {
   display: inline-block;
   font-weight: 600;
@@ -480,11 +476,11 @@ a.prov-classification-row:hover {
 
 .prov-display {
   color: var(--prov-black);
-  font-size: var(--prov-size-2xl);
+  font-size: var(--prov-size-xl);
   font-weight: 600;
   letter-spacing: -0.02em;
   line-height: 1.1;
-  margin: var(--prov-space-2) 0 0;
+  margin: var(--prov-space-3) 0 0;
 }
 
 .prov-navlink {
@@ -700,25 +696,6 @@ a.prov-classification-row:hover {
   min-width: 0;
 }
 
-@media (max-width: 1100px) {
-  .prov-layout {
-    grid-template-columns: 1fr;
-  }
-
-  .prov-layout-sidebar {
-    border-right: none;
-    border-bottom: 1px solid var(--prov-grey-border);
-  }
-
-  .prov-resources {
-    grid-template-columns: 1fr;
-  }
-
-  .prov-results-card {
-    flex-basis: calc((100% - var(--prov-space-5)) / 2);
-  }
-}
-
 .prov-facets .facet {
   width: 100%;
   border-right: none;
@@ -821,6 +798,7 @@ a.prov-classification-row:hover {
 }
 
 .prov-layout-main .pagination {
+  flex-wrap: wrap;
   justify-content: center;
   gap: var(--prov-space-2);
   margin-top: var(--prov-space-6);
@@ -892,4 +870,97 @@ a.prov-classification-row:hover {
   gap: var(--prov-space-3);
   flex: 1 1 auto;
   min-width: 0;
+}
+
+@container (width < 1100px) {
+  .prov-classification-distribution-with-average {
+    grid-template-columns: 1fr;
+  }
+}
+
+@container (width < 1000px) {
+  .prov-results-card {
+    flex-basis: calc((100% - var(--prov-space-5)) / 2);
+  }
+}
+
+@container (width < 800px) {
+  .prov-classification-distribution {
+    grid-template-columns: 1fr;
+  }
+}
+
+@container (width < 700px) {
+  .prov-resources,
+  .prov-meta {
+    grid-template-columns: 1fr;
+  }
+
+  .prov-results-card {
+    flex-basis: 100%;
+  }
+
+  .prov-layout-main .pagination {
+    gap: var(--prov-space-1);
+  }
+
+  .prov-layout-main .pagination > li > a,
+  .prov-layout-main .pagination > li > span {
+    font-size: 14px;
+    padding: var(--prov-space-2) var(--prov-space-3);
+  }
+
+  .prov-layout-main .pagination > li:first-child > a,
+  .prov-layout-main .pagination > li:last-child > a {
+    padding-left: var(--prov-space-2);
+    padding-right: var(--prov-space-2);
+  }
+}
+
+@container (width < 520px) {
+  .prov-label-rule {
+    flex-wrap: wrap;
+  }
+
+  .prov-section-title,
+  .prov-label-rule .prov-annotation {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
+
+@container (width < 440px) {
+  .prov-classification-row {
+    grid-template-columns: minmax(0, 1fr) 76px;
+  }
+
+  .prov-classification-distribution-with-average .prov-classification-row {
+    grid-template-columns: minmax(0, 1fr) 76px 66px;
+  }
+
+  .prov-classification-row .prov-bar {
+    display: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .prov-layout {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+  }
+
+  .prov-layout-sidebar {
+    border-right: none;
+    border-bottom: 1px solid var(--prov-grey-border);
+  }
+}
+
+@media (max-width: 600px) {
+  .prov-layout-sidebar {
+    padding: var(--prov-space-7) var(--prov-space-4) var(--prov-space-5);
+  }
+
+  .prov-layout-main {
+    padding: 0 var(--prov-space-4) var(--prov-space-6);
+  }
 }
