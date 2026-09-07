@@ -137,10 +137,6 @@
   font-size: 90%;
 }
 
-.prov-meta-value .prov-navlink-arrow {
-  margin-left: var(--prov-space-2);
-}
-
 .prov-band-high {
   --prov-band: var(--prov-green);
 }
@@ -193,6 +189,28 @@
   display: flex;
   flex-wrap: wrap;
   gap: var(--prov-space-3);
+}
+
+.prov-arrow-icon {
+  display: inline-block;
+  flex-shrink: 0;
+  vertical-align: middle;
+  margin-left: 6px;
+}
+
+a.btn:has(.prov-arrow-icon),
+.prov-meta-value a:has(.prov-arrow-icon),
+a.prov-inset-note:has(.prov-arrow-icon) {
+  display: inline-flex;
+  align-items: center;
+}
+
+a.btn:has(.prov-arrow-icon) {
+  justify-content: center;
+}
+
+.prov-navlink:has(.prov-arrow-icon) {
+  align-items: center;
 }
 
 .prov-description-container,

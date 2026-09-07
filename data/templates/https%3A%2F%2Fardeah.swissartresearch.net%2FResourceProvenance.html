@@ -24,8 +24,8 @@
                 [[> result-description]]
               </semantic-context>
               <div class="prov-actions">
-                <semantic-link class="btn btn-primary" iri="[[resolvePrefix 'ardeah:browseResults']]" urlqueryparam-pipeline="{{project.value}}">Browse results &#8594;</semantic-link>
-                <semantic-link class="btn btn-default" iri="{{project.value}}">Pipeline provenance &#8594;</semantic-link>
+                <semantic-link class="btn btn-primary" iri="[[resolvePrefix 'ardeah:browseResults']]" urlqueryparam-pipeline="{{project.value}}">Browse results [[> ardeah:Arrow]]</semantic-link>
+                <semantic-link class="btn btn-default" iri="{{project.value}}">Pipeline provenance [[> ardeah:Arrow]]</semantic-link>
               </div>
             </div>
             <semantic-context bindings='{"result": "{{result.value}}"}'>
@@ -96,7 +96,7 @@
           <div class="prov-meta-row">
             <span class="prov-meta-key color-secondary">Pipeline</span>
             <span class="prov-meta-value">
-              <semantic-link iri="{{project.value}}"><mp-label iri="{{project.value}}"></mp-label> <span class="prov-navlink-arrow color-secondary">&#8594;</span></semantic-link>
+              <semantic-link iri="{{project.value}}"><mp-label iri="{{project.value}}"></mp-label> [[> ardeah:Arrow]]</semantic-link>
             </span>
           </div>
           {{#if actorName.value}}

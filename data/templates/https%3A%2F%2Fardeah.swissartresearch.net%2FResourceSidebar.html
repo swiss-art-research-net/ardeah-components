@@ -49,11 +49,11 @@
         {{#each bindings}}
           <semantic-link class="prov-navlink" iri="{{project.value}}">
             <span><mp-label iri="{{project.value}}"></mp-label></span>
-            <span class="prov-navlink-arrow color-secondary">&#8594;</span>
+            [[> ardeah:Arrow]]
           </semantic-link>
           <semantic-link class="prov-navlink" iri="[[resolvePrefix 'ardeah:browseResults']]" urlqueryparam-pipeline="{{project.value}}">
             <span>Browse results</span>
-            <span class="prov-navlink-arrow color-secondary">&#8594;</span>
+            [[> ardeah:Arrow]]
           </semantic-link>
         {{/each}}
       </div>
