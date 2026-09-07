@@ -1,7 +1,7 @@
-<div class="prov-sidebar">
+<div class="prov-layout-sidebar">
   <div>
     [[> ardeah:ResourceType]]
-    <h1 class="prov-display"><mp-label iri="[[this]]"></mp-label></h1>
+    <h1><mp-label iri="[[this]]"></mp-label></h1>
   </div>
   <semantic-query
     query='SELECT ?type ?value ?conf ?band ?dim WHERE {
@@ -22,10 +22,10 @@
       {{#each bindings}}
         <div class="prov-section">
           <div class="prov-overline"><mp-label iri="{{type.value}}"></mp-label></div>
-          <div class="prov-display"><mp-label iri="{{value.value}}"></mp-label></div>
+          <div class="h3"><mp-label iri="{{value.value}}"></mp-label></div>
           {{#if conf.value}}
             <div class="prov-conf prov-band-{{band.value}}">
-              <span class="prov-conf-label"><mp-label iri="{{dim.value}}"></mp-label></span>
+              <span class="prov-conf-label color-secondary"><mp-label iri="{{dim.value}}"></mp-label></span>
               <span class="prov-conf-value">{{conf.value}}%</span>
               <span class="prov-bar"><span class="prov-bar-fill" style="width: {{conf.value}}%"></span></span>
             </div>
@@ -49,11 +49,11 @@
         {{#each bindings}}
           <semantic-link class="prov-navlink" iri="{{project.value}}">
             <span><mp-label iri="{{project.value}}"></mp-label></span>
-            <span class="prov-navlink-arrow">&#8594;</span>
+            <span class="prov-navlink-arrow color-secondary">&#8594;</span>
           </semantic-link>
           <semantic-link class="prov-navlink" iri="[[resolvePrefix 'ardeah:browseResults']]" urlqueryparam-pipeline="{{project.value}}">
             <span>Browse results</span>
-            <span class="prov-navlink-arrow">&#8594;</span>
+            <span class="prov-navlink-arrow color-secondary">&#8594;</span>
           </semantic-link>
         {{/each}}
       </div>

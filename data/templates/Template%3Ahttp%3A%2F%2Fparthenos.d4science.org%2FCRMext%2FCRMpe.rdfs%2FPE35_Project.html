@@ -2,7 +2,7 @@
     <div class="prov-layout-sidebar">
       <div>
         [[> ardeah:ResourceType]]
-        <h1 class="prov-display"><mp-label iri="[[this]]"></mp-label></h1>
+        <h1><mp-label iri="[[this]]"></mp-label></h1>
       </div>
 
       <div class="prov-section">
@@ -24,15 +24,11 @@
     <div class="prov-layout-main">
       <bs-tabs id="tabs" default-active-key="overview" unmount-on-exit=true>
         <bs-tab event-key="overview" title="Overview">
-          <div class="prov-label-rule">
-            <h2 class="prov-section-title">Pipeline steps</h2>
-          </div>
+          <h2>Pipeline steps</h2>
           [[> pipeline-steps]]
 
           <div class="prov-results-dashboard">
-            <div class="prov-label-rule">
-              <h2 class="prov-section-title">Results</h2>
-            </div>
+            <h2>Results</h2>
             [[> pipeline-results]]
           </div>
         </bs-tab>
@@ -71,8 +67,8 @@
   >
     <template id="template">
       {{#each bindings}}
-        <div class="prov-value-strong">{{actorName.value}}</div>
-        {{#if roleName.value}}<div class="prov-value-sub">{{roleName.value}}</div>{{/if}}
+        <div class="h5">{{actorName.value}}</div>
+        {{#if roleName.value}}<div class="prov-value-sub color-secondary">{{roleName.value}}</div>{{/if}}
       {{/each}}
     </template>
   </semantic-query>
@@ -100,11 +96,11 @@
   >
     <template id="template">
       {{#each bindings}}
-        <div class="prov-meta-row"><span class="prov-meta-key">Total</span><span class="prov-meta-value">{{total.value}}</span></div>
-        <div class="prov-meta-row"><span class="prov-meta-key">Avg confidence</span><span class="prov-meta-value">{{avg.value}}</span></div>
-        <div class="prov-meta-row"><span class="prov-meta-key">Max confidence</span><span class="prov-meta-value">{{max.value}}</span></div>
-        <div class="prov-meta-row"><span class="prov-meta-key">Min confidence</span><span class="prov-meta-value">{{min.value}}</span></div>
-        <div class="prov-meta-row"><span class="prov-meta-key">Values identified</span><span class="prov-meta-value">{{types.value}}</span></div>
+        <div class="prov-meta-row"><span class="prov-meta-key color-secondary">Total</span><span class="prov-meta-value">{{total.value}}</span></div>
+        <div class="prov-meta-row"><span class="prov-meta-key color-secondary">Avg confidence</span><span class="prov-meta-value">{{avg.value}}</span></div>
+        <div class="prov-meta-row"><span class="prov-meta-key color-secondary">Max confidence</span><span class="prov-meta-value">{{max.value}}</span></div>
+        <div class="prov-meta-row"><span class="prov-meta-key color-secondary">Min confidence</span><span class="prov-meta-value">{{min.value}}</span></div>
+        <div class="prov-meta-row"><span class="prov-meta-key color-secondary">Values identified</span><span class="prov-meta-value">{{types.value}}</span></div>
       {{/each}}
     </template>
   </semantic-query>
@@ -135,10 +131,10 @@
                 <div class="prov-step-head">
                   <div class="prov-step-head-main">
                     <div class="prov-step-type"><span class="badge badge--default"><mp-label iri="{{#if kind.value}}{{kind.value}}{{else}}{{type.value}}{{/if}}"></mp-label></span></div>
-                    <div class="prov-step-title"><mp-label iri="{{step.value}}"></mp-label></div>
+                    <div class="h4"><mp-label iri="{{step.value}}"></mp-label></div>
                     [[> pipeline-step-desc]]
                   </div>
-                  <span class="prov-step-toggle" aria-hidden="true"></span>
+                  <i class="material-icons prov-step-toggle" aria-hidden="true"></i>
                 </div>
               </mp-collapsible-div-trigger>
               <mp-collapsible-div-content>
@@ -229,13 +225,13 @@
       <div class="panel panel-default">
         <div class="prov-results-summary">
           <div class="prov-results-summary-item">
-            <span class="prov-results-summary-value">{{bindings.0.total.value}}</span>
-            <span class="prov-results-summary-label">results</span>
+            <span class="h4">{{bindings.0.total.value}}</span>
+            <span class="prov-results-summary-label color-secondary">results</span>
           </div>
           {{#if bindings.0.overallAvg.value}}
             <div class="prov-results-summary-item">
-              <span class="prov-results-summary-value">{{bindings.0.overallAvg.value}}%</span>
-              <span class="prov-results-summary-label">avg confidence</span>
+              <span class="h4">{{bindings.0.overallAvg.value}}%</span>
+              <span class="prov-results-summary-label color-secondary">avg confidence</span>
             </div>
           {{/if}}
         </div>
@@ -264,7 +260,7 @@
                       {{#ifCond band.value '==' 'low'}}&lt; 50%:{{/ifCond}}
                     </span>
                     <span class="prov-confidence-band-count">{{count.value}}</span>
-                    <span class="prov-confidence-band-percentage">| {{percentage.value}}%</span>
+                    <span class="prov-confidence-band-percentage color-secondary">| {{percentage.value}}%</span>
                   </div>
                 {{/each}}
               </div>
@@ -279,7 +275,7 @@
             <div class="prov-card-inset">
               <div class="prov-inset-head">
                 <span class="prov-overline"><mp-label iri="{{bindings.0.valueRel.value}}"></mp-label></span>
-                <span class="prov-inset-note">{{bindings.0.nValues.value}} values</span>
+                <span class="prov-inset-note color-secondary">{{bindings.0.nValues.value}} values</span>
               </div>
               [[> ardeah:ValueDistribution showAverage="true"]]
             </div>

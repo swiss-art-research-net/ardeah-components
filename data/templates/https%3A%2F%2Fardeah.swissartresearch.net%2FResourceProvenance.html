@@ -14,9 +14,9 @@
     <template id="results">
       <div>
         {{#each bindings}}
-          <div class="prov-label-rule">
-            <h2 class="prov-section-title"><mp-label iri="{{project.value}}"></mp-label></h2>
-            <span class="prov-annotation"><mp-label iri="{{type.value}}"></mp-label></span>
+          <div class="prov-heading-row">
+            <h2><mp-label iri="{{project.value}}"></mp-label></h2>
+            <span class="color-secondary text-s"><mp-label iri="{{type.value}}"></mp-label></span>
           </div>
           <div class="panel panel-default">
             <div class="prov-result-head">
@@ -80,28 +80,28 @@
       {{#each bindings}}
         <div class="prov-meta">
           <div class="prov-meta-row">
-            <span class="prov-meta-key"><mp-label iri="{{valueRel.value}}"></mp-label></span>
+            <span class="prov-meta-key color-secondary"><mp-label iri="{{valueRel.value}}"></mp-label></span>
             <span class="prov-meta-value"><mp-label iri="{{value.value}}"></mp-label></span>
           </div>
           {{#if conf.value}}
             <div class="prov-meta-row">
-              <span class="prov-meta-key">Confidence</span>
+              <span class="prov-meta-key color-secondary">Confidence</span>
               <span class="prov-meta-value prov-meta-value-mono">{{conf.value}}%</span>
             </div>
           {{/if}}
           <div class="prov-meta-row">
-            <span class="prov-meta-key">Input</span>
+            <span class="prov-meta-key color-secondary">Input</span>
             <span class="prov-meta-value prov-meta-value-mono">{{inputs.value}}</span>
           </div>
           <div class="prov-meta-row">
-            <span class="prov-meta-key">Pipeline</span>
+            <span class="prov-meta-key color-secondary">Pipeline</span>
             <span class="prov-meta-value">
-              <semantic-link iri="{{project.value}}"><mp-label iri="{{project.value}}"></mp-label> <span class="prov-navlink-arrow">&#8594;</span></semantic-link>
+              <semantic-link iri="{{project.value}}"><mp-label iri="{{project.value}}"></mp-label> <span class="prov-navlink-arrow color-secondary">&#8594;</span></semantic-link>
             </span>
           </div>
           {{#if actorName.value}}
             <div class="prov-meta-row">
-              <span class="prov-meta-key">Carried out by</span>
+              <span class="prov-meta-key color-secondary">Carried out by</span>
               <span class="prov-meta-value">{{actorName.value}}</span>
             </div>
           {{/if}}
@@ -119,7 +119,7 @@
     <template id="template">
       <div class="prov-inset-head">
         <span class="prov-overline"><mp-label iri="{{bindings.0.valueRel.value}}"></mp-label></span>
-        <span class="prov-inset-note">{{bindings.0.total.value}} results | {{bindings.0.nValues.value}} values</span>
+        <span class="prov-inset-note color-secondary">{{bindings.0.total.value}} results | {{bindings.0.nValues.value}} values</span>
       </div>
       [[> ardeah:ValueDistribution]]
     </template>

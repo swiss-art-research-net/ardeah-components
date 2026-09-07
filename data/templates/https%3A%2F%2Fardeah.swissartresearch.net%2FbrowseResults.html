@@ -16,7 +16,7 @@
     <div class="prov-layout">
       <div class="prov-layout-sidebar">
         <div>
-          <h1 class="prov-display">AI pipeline results</h1>
+          <h1>AI pipeline results</h1>
         </div>
 
         <div class="prov-section">
@@ -33,7 +33,7 @@
               {{#each bindings}}
                 <semantic-link iri="{{pipeline.value}}" class="prov-navlink">
                   <mp-label iri="{{pipeline.value}}"></mp-label>
-                  <span class="prov-navlink-arrow">&#8594;</span>
+                  <span class="prov-navlink-arrow color-secondary">&#8594;</span>
                 </semantic-link>
               {{/each}}
             </template>
@@ -61,8 +61,8 @@
               <mp-sparql-result-counts id="ardeah-results-count" query="SELECT DISTINCT ?subject { }" template="{{> count}}">
                 <template id="count">
                   <div class="prov-results-count">
-                    <span class="prov-display">{{numberOfResults}}</span>
-                    <span class="prov-results-count-label">results</span>
+                    <span class="h3">{{numberOfResults}}</span>
+                    <span class="prov-results-count-label color-secondary">results</span>
                   </div>
                 </template>
               </mp-sparql-result-counts>
@@ -85,7 +85,7 @@
                 <div class="panel panel-default prov-results-card">
                   <mp-resource-thumbnail iri="{{subject.value}}" class="prov-card-media"></mp-resource-thumbnail>
                   <div class="prov-results-card-body">
-                    <semantic-link iri="{{subject.value}}" class="prov-card-title"><mp-label iri="{{subject.value}}"></mp-label></semantic-link>
+                    <semantic-link iri="{{subject.value}}" class="h5 prov-card-title"><mp-label iri="{{subject.value}}"></mp-label></semantic-link>
                     <semantic-query
                       query="SELECT ?valueRel ?value ?conf ?band WHERE {
                         ?r ?targetRel <{{subject.value}}> .
@@ -103,12 +103,12 @@
                       <template id="cardmeta">
                         {{#each bindings}}
                           <div class="prov-meta-row">
-                            <span class="prov-meta-key"><mp-label iri="{{valueRel.value}}"></mp-label></span>
+                            <span class="prov-meta-key color-secondary"><mp-label iri="{{valueRel.value}}"></mp-label></span>
                             <span class="prov-meta-value"><mp-label iri="{{value.value}}"></mp-label></span>
                           </div>
                           {{#if conf.value}}
                             <div class="prov-meta-row">
-                              <span class="prov-meta-key">Confidence</span>
+                              <span class="prov-meta-key color-secondary">Confidence</span>
                               <span class="prov-meta-value prov-meta-value-conf prov-band-{{band.value}}">
                                 <span class="prov-bar"><span class="prov-bar-fill" style="width: {{conf.value}}%"></span></span>
                                 <span class="prov-conf-value">{{conf.value}}%</span>
