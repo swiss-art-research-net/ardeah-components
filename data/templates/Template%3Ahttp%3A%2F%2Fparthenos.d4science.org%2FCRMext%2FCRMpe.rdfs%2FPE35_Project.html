@@ -18,7 +18,7 @@
       <div class="prov-section">
         <div class="prov-overline">Results</div>
         [[> pipeline-results-stats]]
-        <semantic-link class="prov-btn prov-btn-primary prov-btn-block" iri="[[resolvePrefix 'ardeah:browseResults']]" urlqueryparam-pipeline="[[this]]">Browse results &#8594;</semantic-link>
+        <semantic-link class="btn btn-primary btn-block" iri="[[resolvePrefix 'ardeah:browseResults']]" urlqueryparam-pipeline="[[this]]">Browse results &#8594;</semantic-link>
       </div>
     </div>
     <div class="prov-layout-main">
@@ -26,14 +26,12 @@
         <bs-tab event-key="overview" title="Overview">
           <div class="prov-label-rule">
             <h2 class="prov-section-title">Pipeline steps</h2>
-            <span class="prov-rule"></span>
           </div>
           [[> pipeline-steps]]
 
           <div class="prov-results-dashboard">
             <div class="prov-label-rule">
               <h2 class="prov-section-title">Results</h2>
-              <span class="prov-rule"></span>
             </div>
             [[> pipeline-results]]
           </div>
@@ -136,7 +134,7 @@
               >
                 <div class="prov-step-head">
                   <div class="prov-step-head-main">
-                    <div class="prov-step-type"><span class="prov-badge"><mp-label iri="{{#if kind.value}}{{kind.value}}{{else}}{{type.value}}{{/if}}"></mp-label></span></div>
+                    <div class="prov-step-type"><span class="badge badge--default"><mp-label iri="{{#if kind.value}}{{kind.value}}{{else}}{{type.value}}{{/if}}"></mp-label></span></div>
                     <div class="prov-step-title"><mp-label iri="{{step.value}}"></mp-label></div>
                     [[> pipeline-step-desc]]
                   </div>
@@ -182,8 +180,8 @@
       <div class="prov-resource-group">
         <div class="prov-overline">[[label]]</div>
         {{#each bindings}}
-          <div class="prov-resource">
-            {{#if kind.value}}<span class="prov-badge">{{kind.value}}</span>{{/if}}
+          <div class="prov-resource panel panel-default">
+            {{#if kind.value}}<span class="badge badge--default">{{kind.value}}</span>{{/if}}
             <span class="prov-resource-name">{{name.value}}</span>
             {{#if desc.value}}[[> ardeah:markdown-formatting text="{{desc.value}}"]]{{/if}}
           </div>
@@ -228,7 +226,7 @@
     template="{{> template}}"
   >
     <template id="template">
-      <div class="prov-card">
+      <div class="panel panel-default">
         <div class="prov-results-summary">
           <div class="prov-results-summary-item">
             <span class="prov-results-summary-value">{{bindings.0.total.value}}</span>
@@ -260,7 +258,7 @@
                 {{#each bindings}}
                   <div class="prov-confidence-legend-item prov-band-{{band.value}}">
                     <span class="prov-confidence-swatch"></span>
-                    <span class="prov-confidence-band-label">
+                    <span>
                       {{#ifCond band.value '==' 'high'}}&ge; 90%:{{/ifCond}}
                       {{#ifCond band.value '==' 'mid'}}50&ndash;90%:{{/ifCond}}
                       {{#ifCond band.value '==' 'low'}}&lt; 50%:{{/ifCond}}

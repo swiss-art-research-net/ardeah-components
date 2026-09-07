@@ -16,17 +16,16 @@
         {{#each bindings}}
           <div class="prov-label-rule">
             <h2 class="prov-section-title"><mp-label iri="{{project.value}}"></mp-label></h2>
-            <span class="prov-rule"></span>
             <span class="prov-annotation"><mp-label iri="{{type.value}}"></mp-label></span>
           </div>
-          <div class="prov-card">
+          <div class="panel panel-default">
             <div class="prov-result-head">
               <semantic-context bindings='{"result": "{{result.value}}"}'>
                 [[> result-description]]
               </semantic-context>
               <div class="prov-actions">
-                <semantic-link class="prov-btn prov-btn-primary" iri="[[resolvePrefix 'ardeah:browseResults']]" urlqueryparam-pipeline="{{project.value}}">Browse results &#8594;</semantic-link>
-                <semantic-link class="prov-btn" iri="{{project.value}}">Pipeline provenance &#8594;</semantic-link>
+                <semantic-link class="btn btn-primary" iri="[[resolvePrefix 'ardeah:browseResults']]" urlqueryparam-pipeline="{{project.value}}">Browse results &#8594;</semantic-link>
+                <semantic-link class="btn btn-default" iri="{{project.value}}">Pipeline provenance &#8594;</semantic-link>
               </div>
             </div>
             <semantic-context bindings='{"result": "{{result.value}}"}'>
