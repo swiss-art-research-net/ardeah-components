@@ -1,0 +1,97 @@
+  <semantic-query
+    query='SELECT ?step ?type ?kind (COUNT(DISTINCT ?prev) + 1 AS ?num) WHERE {
+      ?step crm:P9i_forms_part_of ?? ; a ?type .
+      ?type rdfs:subClassOf* crmdig:D7_Digital_Machine_Event .
+      OPTIONAL { ?step aaao:ZP12_ascribes_classification ?kind }
+      OPTIONAL { ?prev crm:P20_had_specific_purpose+ ?step }
+    } GROUP BY ?step ?type ?kind ORDER BY ?num'
+    template="{{> template}}"
+  >
+    <template id="template">
+      <div class="prov-steps">
+        {{#each bindings}}
+          <semantic-context bindings='{"step": "{{step.value}}"}'>
+            <div class="prov-step">
+              <mp-collapsible-div
+                expanded="{{#if @first}}true{{else}}false{{/if}}"
+                render-hidden="false"
+              >
+                <mp-collapsible-div-trigger
+                  expanded-class="prov-step-trigger-expanded"
+                  collapsed-class="prov-step-trigger-collapsed"
+                >
+                  <div class="prov-step-head">
+                    <div class="prov-step-head-main">
+                      <div class="prov-step-type"><span class="prov-type-label badge badge--default"><mp-label iri="{{#if kind.value}}{{kind.value}}{{else}}{{type.value}}{{/if}}"></mp-label></span></div>
+                      <div class="h4 prov-step-title"><mp-label iri="{{step.value}}"></mp-label></div>
+                      [[> pipeline-step-desc]]
+                    </div>
+                    <i class="material-icons prov-step-toggle" aria-hidden="true"></i>
+                  </div>
+                </mp-collapsible-div-trigger>
+                <mp-collapsible-div-content>
+                  <div class="prov-step-content">
+                    <div class="prov-resources">
+                      [[> pipeline-resource-group predicate="crm:L10_had_input" label="Input"]]
+                      [[> pipeline-resource-group predicate="crm:L23_used_software_or_firmware" label="Software"]]
+                      [[> pipeline-resource-group predicate="crm:L11_had_output" label="Output"]]
+                    </div>
+                  </div>
+                </mp-collapsible-div-content>
+              </mp-collapsible-div>
+            </div>
+          </semantic-context>
+        {{/each}}
+      </div>
+    </template>
+  </semantic-query>
+
+[[#*inline "pipeline-step-desc"]]
+  <semantic-query
+    query='SELECT ?desc WHERE {
+      ?step crm:P67i_is_referred_to_by/crm:P190_has_symbolic_content ?desc .
+    }'
+    template="{{> template}}"
+  >
+    <template id="template">
+      {{#each bindings}}
+        [[> ardeah:markdown-formatting text="{{desc.value}}"]]
+      {{/each}}
+    </template>
+  </semantic-query>
+[[/inline]]
+
+[[#*inline "pipeline-resource-group"]]
+  <semantic-query
+    query='SELECT ?name ?kind ?desc WHERE {
+      ?step [[predicate]] ?resource .
+      OPTIONAL {
+        ?resource crm:P1_is_identified_by ?appellation .
+        ?appellation a crm:E33_E41_Linguistic_Appellation ;
+          crm:P190_has_symbolic_content ?name .
+      }
+      OPTIONAL { ?resource crm:P67i_is_referred_to_by/crm:P190_has_symbolic_content ?desc }
+      OPTIONAL {
+        ?resource a ?type .
+        VALUES (?type ?kind) {
+          (crmdig:D1_Digital_Object "File")
+          (crmdig:D14_Software "Software")
+        }
+      }
+    }'
+    template="{{> template}}"
+  >
+    <template id="template">
+      <div class="prov-resource-group">
+        <div class="prov-overline">[[label]]</div>
+        {{#each bindings}}
+          <div class="prov-card prov-resource panel panel-default">
+            {{#if kind.value}}<span class="prov-type-label badge badge--default">{{kind.value}}</span>{{/if}}
+            <span class="prov-resource-name">{{name.value}}</span>
+            {{#if desc.value}}[[> ardeah:markdown-formatting text="{{desc.value}}"]]{{/if}}
+          </div>
+        {{/each}}
+      </div>
+    </template>
+  </semantic-query>
+[[/inline]]

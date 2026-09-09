@@ -1,0 +1,107 @@
+  <semantic-query
+    query='SELECT ?total ?overallAvg WHERE {
+      {
+        SELECT (COUNT(DISTINCT ?result) AS ?total) WHERE {
+          ?result aaao:ZP42i_was_intentionally_initiated_by ?step .
+          ?step crm:P9i_forms_part_of ?? .
+        }
+      }
+      OPTIONAL {
+        SELECT (FLOOR(AVG(xsd:decimal(?confidence)) * 1000) / 10 AS ?overallAvg) WHERE {
+          ?result aaao:ZP42i_was_intentionally_initiated_by ?step ;
+            aaao:ZP122_has_ascribed_dimension/crm:P90_has_value ?confidence .
+          ?step crm:P9i_forms_part_of ?? .
+        }
+      }
+    }'
+    template="{{> template}}"
+  >
+    <template id="template">
+      <div class="prov-card panel panel-default">
+        <div class="prov-results-summary">
+          <div class="prov-results-summary-item">
+            <span class="h4 prov-summary-value">{{bindings.0.total.value}}</span>
+            <span class="prov-results-summary-label color-secondary">results</span>
+          </div>
+          {{#if bindings.0.overallAvg.value}}
+            <div class="prov-results-summary-item">
+              <span class="h4 prov-summary-value">{{bindings.0.overallAvg.value}}%</span>
+              <span class="prov-results-summary-label color-secondary">avg confidence</span>
+            </div>
+          {{/if}}
+        </div>
+        <semantic-query
+          query='[[> query-confidence-distribution]]'
+          template="{{> confidence-template}}"
+        >
+          <template id="confidence-template">
+            <div class="prov-confidence-distribution">
+              <div class="prov-overline">Confidence</div>
+              <div class="prov-confidence-distribution-bar">
+                {{#each bindings}}
+                  <span
+                    class="prov-confidence-segment prov-band-{{band.value}}"
+                    style="width: {{percentage.value}}%"
+                  ></span>
+                {{/each}}
+              </div>
+              <div class="prov-confidence-legend">
+                {{#each bindings}}
+                  <div class="prov-confidence-legend-item prov-band-{{band.value}}">
+                    <span class="prov-confidence-swatch"></span>
+                    <span>
+                      {{#ifCond band.value '==' 'high'}}&ge; 90%:{{/ifCond}}
+                      {{#ifCond band.value '==' 'mid'}}50&ndash;90%:{{/ifCond}}
+                      {{#ifCond band.value '==' 'low'}}&lt; 50%:{{/ifCond}}
+                    </span>
+                    <span class="prov-confidence-band-count">{{count.value}}</span>
+                    <span class="prov-confidence-band-percentage color-secondary">| {{percentage.value}}%</span>
+                  </div>
+                {{/each}}
+              </div>
+            </div>
+          </template>
+        </semantic-query>
+        <semantic-query
+          query='[[> ardeah:queryValueDistributionForProject project="??"]]'
+          template="{{> values-template}}"
+        >
+          <template id="values-template">
+            <div class="prov-card-inset">
+              <div class="prov-inset-head">
+                <span class="prov-overline"><mp-label iri="{{bindings.0.valueRel.value}}"></mp-label></span>
+                <span class="prov-inset-note color-secondary">{{bindings.0.nValues.value}} values</span>
+              </div>
+              [[> ardeah:ValueDistribution showAverage="true"]]
+            </div>
+          </template>
+        </semantic-query>
+      </div>
+    </template>
+  </semantic-query>
+
+[[#*inline "query-confidence-distribution"]]
+  SELECT ?band ?order ?count ?percentage ?total WHERE {
+    {
+      SELECT (COUNT(DISTINCT ?countedResult) AS ?total) WHERE {
+        ?countedResult aaao:ZP42i_was_intentionally_initiated_by ?countedStep ;
+          aaao:ZP122_has_ascribed_dimension/crm:P90_has_value ?countedConfidence .
+        ?countedStep crm:P9i_forms_part_of ?? .
+      }
+    }
+    {
+      SELECT ?band ?order (COUNT(DISTINCT ?result) AS ?count) WHERE {
+        ?result aaao:ZP42i_was_intentionally_initiated_by ?step ;
+          aaao:ZP122_has_ascribed_dimension/crm:P90_has_value ?confidence .
+        ?step crm:P9i_forms_part_of ?? .
+        BIND(
+          IF(xsd:decimal(?confidence) >= 0.9, "high",
+            IF(xsd:decimal(?confidence) >= 0.5, "mid", "low")
+          ) AS ?band
+        )
+        BIND(IF(?band = "high", 1, IF(?band = "mid", 2, 3)) AS ?order)
+      } GROUP BY ?band ?order
+    }
+    BIND(ROUND(?count * 1000 / ?total) / 10 AS ?percentage)
+  } ORDER BY ?order
+[[/inline]]
