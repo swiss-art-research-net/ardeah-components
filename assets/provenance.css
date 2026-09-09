@@ -1,6 +1,7 @@
 :root {
   --prov-grey: var(--color-secondary, #525156);
   --prov-grey-border: var(--color-border, #E0E0E4);
+  --prov-grey-light: var(--color-light, #e5e5ed);
   --prov-grey-lighter: var(--color-lighter, #f0f0f5);
   --prov-grey-lightest: var(--color-off-white, #f5f5f8);
   --prov-white: #fff;
@@ -118,7 +119,7 @@
 }
 
 .prov-meta-row {
-  padding: var(--prov-space-2) 0;
+  padding: var(--prov-space-2);
   border-bottom: 1px solid var(--prov-grey-border);
 }
 
@@ -245,7 +246,7 @@ a.btn:has(.prov-arrow-icon) {
 }
 
 .prov-value-row-current {
-  background: var(--prov-grey-lighter);
+  background: var(--prov-grey-light);
 }
 
 a.prov-value-row,
@@ -256,6 +257,10 @@ a.prov-value-row:hover {
 
 .prov-value-row:hover {
   background: var(--prov-grey-lightest);
+}
+
+.prov-value-row-current:hover {
+  background: var(--prov-grey-light);
 }
 
 .prov-value-name {
@@ -382,19 +387,25 @@ a.prov-value-row:hover {
 .prov-resources {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: auto repeat(2, auto);
   gap: var(--prov-space-4);
 }
 
 .prov-resource-group {
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-row: span 3;
+  row-gap: var(--prov-space-5);
   min-width: 0;
 }
 
-.prov-resource {
-  padding: var(--prov-space-3) var(--prov-space-4);
+.prov-resource-group .prov-overline {
+  margin-bottom: calc(var(--prov-space-2) - var(--prov-space-5));
 }
 
-.prov-resource + .prov-resource {
-  margin-top: var(--prov-space-3);
+.prov-resource {
+  padding: var(--prov-space-4);
+  margin-bottom: 0;
 }
 
 .prov-resource-name {
