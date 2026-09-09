@@ -4,14 +4,7 @@
     search-profile='[[> ardeah:searchProfile]]'
     relations='[[> ardeah:searchRelations]]'
     limit="1000"
-    preset-facets='[
-      [[#if (urlParam "pipeline")]]
-        {"relation": "http://www.cidoc-crm.org/cidoc-crm/P9i_forms_part_of", "values": ["[[urlParam "pipeline"]]"]}[[#if (urlParam "rel")]],[[/if]]
-      [[/if]]
-      [[#if (urlParam "rel")]]
-        {"relation": "[[urlParam "rel"]]", "values": ["[[urlParam "value"]]"]}
-      [[/if]]
-    ]'
+    preset-facets='[[> ardeah:presetFacets]]'
   >
     <div class="prov-view prov-view--browse prov-layout">
       <div class="prov-layout-sidebar">
@@ -82,44 +75,7 @@
               number-of-displayed-rows="12"
             >
               <template id="card">
-                <div class="prov-card panel panel-default prov-results-card">
-                  <mp-resource-thumbnail iri="{{subject.value}}" class="prov-card-media"></mp-resource-thumbnail>
-                  <div class="prov-results-card-body">
-                    <semantic-link iri="{{subject.value}}" class="h5 prov-card-title"><mp-label iri="{{subject.value}}"></mp-label></semantic-link>
-                    <semantic-query
-                      query="SELECT ?valueRel ?value ?conf ?band WHERE {
-                        ?r ?targetRel <{{subject.value}}> .
-                        ?targetRel rdfs:subPropertyOf* aaao:ZP1_has_intentional_subject .
-                        ?r ?valueRel ?value .
-                        ?valueRel rdfs:subPropertyOf* aaao:ZP2_ascribes_intentional_target .
-                        OPTIONAL {
-                          ?r aaao:ZP122_has_ascribed_dimension/crm:P90_has_value ?confRaw .
-                        }
-                        BIND(FLOOR(xsd:decimal(?confRaw)*1000)/10 AS ?conf)
-                        BIND(IF(?conf >= 90, 'high', IF(?conf >= 50, 'mid', 'low')) AS ?band)
-                      }"
-                      template="{{> cardmeta}}"
-                    >
-                      <template id="cardmeta">
-                        {{#each bindings}}
-                          <div class="prov-meta-row">
-                            <span class="prov-meta-key color-secondary"><mp-label iri="{{valueRel.value}}"></mp-label></span>
-                            <span class="prov-meta-value"><mp-label iri="{{value.value}}"></mp-label></span>
-                          </div>
-                          {{#if conf.value}}
-                            <div class="prov-meta-row">
-                              <span class="prov-meta-key color-secondary">Confidence</span>
-                              <span class="prov-meta-value prov-meta-value-conf prov-band-{{band.value}}">
-                                <span class="prov-bar"><span class="prov-bar-fill" style="width: {{conf.value}}%"></span></span>
-                                <span class="prov-conf-value">{{conf.value}}%</span>
-                              </span>
-                            </div>
-                          {{/if}}
-                        {{/each}}
-                      </template>
-                    </semantic-query>
-                  </div>
-                </div>
+                {{> ardeah:ResultCard iri=subject.value}}
               </template>
             </semantic-table>
           </semantic-search-result>

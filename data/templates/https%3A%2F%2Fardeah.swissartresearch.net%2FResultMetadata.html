@@ -1,0 +1,32 @@
+<semantic-query
+  query="SELECT ?valueRel ?value ?conf ?band WHERE {
+    ?r ?targetRel <{{iri}}> .
+    ?targetRel rdfs:subPropertyOf* aaao:ZP1_has_intentional_subject .
+    ?r ?valueRel ?value .
+    ?valueRel rdfs:subPropertyOf* aaao:ZP2_ascribes_intentional_target .
+    OPTIONAL {
+      ?r aaao:ZP122_has_ascribed_dimension/crm:P90_has_value ?confRaw .
+    }
+    BIND(FLOOR(xsd:decimal(?confRaw)*1000)/10 AS ?conf)
+    BIND(IF(?conf >= 90, 'high', IF(?conf >= 50, 'mid', 'low')) AS ?band)
+  }"
+  template="{{> cardmeta}}"
+>
+  <template id="cardmeta">
+    {{#each bindings}}
+      <div class="prov-meta-row [[#if classificationClass]][[classificationClass]][[/if]]">
+        <span class="prov-meta-key color-secondary"><mp-label iri="{{valueRel.value}}"></mp-label></span>
+        <span class="prov-meta-value"><mp-label iri="{{value.value}}"></mp-label></span>
+      </div>
+      {{#if conf.value}}
+        <div class="prov-meta-row">
+          <span class="prov-meta-key color-secondary">Confidence</span>
+          <span class="prov-meta-value prov-meta-value-conf prov-band-{{band.value}}">
+            <span class="prov-bar"><span class="prov-bar-fill" style="width: {{conf.value}}%"></span></span>
+            <span class="prov-conf-value">{{conf.value}}%</span>
+          </span>
+        </div>
+      {{/if}}
+    {{/each}}
+  </template>
+</semantic-query>
