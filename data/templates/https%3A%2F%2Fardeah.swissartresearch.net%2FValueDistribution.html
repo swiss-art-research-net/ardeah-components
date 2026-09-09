@@ -12,6 +12,6 @@
     </semantic-link>
   {{/each}}
   {{#ifCond bindings.0.hasMore.value '==' 'true'}}
-    <semantic-link class="prov-inset-note color-secondary" iri="[[resolvePrefix 'ardeah:browseResults']]" urlqueryparam-pipeline="{{bindings.0.project.value}}">{{bindings.0.more.value}} more values [[> ardeah:Arrow]]</semantic-link>
+    <semantic-link class="prov-action prov-inset-note color-secondary" iri="[[resolvePrefix 'ardeah:browseResults']]" urlqueryparam-pipeline="{{bindings.0.project.value}}">{{bindings.0.more.value}} more values [[> ardeah:Arrow]]</semantic-link>
   {{/ifCond}}
 </div>

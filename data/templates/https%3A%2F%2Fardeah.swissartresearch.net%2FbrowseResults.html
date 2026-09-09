@@ -13,10 +13,10 @@
       [[/if]]
     ]'
   >
-    <div class="prov-layout">
+    <div class="prov-view prov-view--browse prov-layout">
       <div class="prov-layout-sidebar">
         <div>
-          <h1>AI pipeline results</h1>
+          <h1 class="prov-page-title">AI pipeline results</h1>
         </div>
 
         <div class="prov-section">
@@ -31,7 +31,7 @@
           >
             <template id="pipelines">
               {{#each bindings}}
-                <semantic-link iri="{{pipeline.value}}" class="prov-navlink">
+                <semantic-link iri="{{pipeline.value}}" class="prov-action prov-navlink">
                   <mp-label iri="{{pipeline.value}}"></mp-label>
                   [[> ardeah:Arrow]]
                 </semantic-link>
@@ -61,7 +61,7 @@
               <mp-sparql-result-counts id="ardeah-results-count" query="SELECT DISTINCT ?subject { }" template="{{> count}}">
                 <template id="count">
                   <div class="prov-results-count">
-                    <span class="h3">{{numberOfResults}}</span>
+                    <span class="h3 prov-summary-value">{{numberOfResults}}</span>
                     <span class="prov-results-count-label color-secondary">results</span>
                   </div>
                 </template>
@@ -82,7 +82,7 @@
               number-of-displayed-rows="12"
             >
               <template id="card">
-                <div class="panel panel-default prov-results-card">
+                <div class="prov-card panel panel-default prov-results-card">
                   <mp-resource-thumbnail iri="{{subject.value}}" class="prov-card-media"></mp-resource-thumbnail>
                   <div class="prov-results-card-body">
                     <semantic-link iri="{{subject.value}}" class="h5 prov-card-title"><mp-label iri="{{subject.value}}"></mp-label></semantic-link>

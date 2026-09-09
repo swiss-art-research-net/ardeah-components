@@ -1,4 +1,4 @@
-<div>
+<div class="prov-view prov-view--resource">
   <semantic-query
     query='SELECT ?result ?type ?value ?conf ?project WHERE {
       [[> ardeah:queryPipelineResultsForResource subject="??"]]
@@ -15,17 +15,17 @@
       <div>
         {{#each bindings}}
           <div class="prov-heading-row">
-            <h2><mp-label iri="{{project.value}}"></mp-label></h2>
-            <span class="color-secondary text-s"><mp-label iri="{{type.value}}"></mp-label></span>
+            <h2 class="prov-section-title"><mp-label iri="{{project.value}}"></mp-label></h2>
+            <span class="prov-type-label color-secondary text-s"><mp-label iri="{{type.value}}"></mp-label></span>
           </div>
-          <div class="panel panel-default">
+          <div class="prov-card panel panel-default">
             <div class="prov-result-head">
               <semantic-context bindings='{"result": "{{result.value}}"}'>
                 [[> result-description]]
               </semantic-context>
               <div class="prov-actions">
-                <semantic-link class="btn btn-primary" iri="[[resolvePrefix 'ardeah:browseResults']]" urlqueryparam-pipeline="{{project.value}}">Browse results [[> ardeah:Arrow]]</semantic-link>
-                <semantic-link class="btn btn-default" iri="{{project.value}}">Pipeline provenance [[> ardeah:Arrow]]</semantic-link>
+                <semantic-link class="prov-action btn btn-primary" iri="[[resolvePrefix 'ardeah:browseResults']]" urlqueryparam-pipeline="{{project.value}}">Browse results [[> ardeah:Arrow]]</semantic-link>
+                <semantic-link class="prov-action btn btn-default" iri="{{project.value}}">Pipeline provenance [[> ardeah:Arrow]]</semantic-link>
               </div>
             </div>
             <semantic-context bindings='{"result": "{{result.value}}"}'>
@@ -96,7 +96,7 @@
           <div class="prov-meta-row">
             <span class="prov-meta-key color-secondary">Pipeline</span>
             <span class="prov-meta-value">
-              <semantic-link iri="{{project.value}}"><mp-label iri="{{project.value}}"></mp-label> [[> ardeah:Arrow]]</semantic-link>
+              <semantic-link class="prov-action" iri="{{project.value}}"><mp-label iri="{{project.value}}"></mp-label> [[> ardeah:Arrow]]</semantic-link>
             </span>
           </div>
           {{#if actorName.value}}

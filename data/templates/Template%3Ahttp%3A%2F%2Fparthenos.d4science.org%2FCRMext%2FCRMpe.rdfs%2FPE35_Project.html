@@ -1,8 +1,8 @@
-<div class="prov-layout">
+<div class="prov-view prov-view--pipeline prov-layout">
     <div class="prov-layout-sidebar">
       <div>
         [[> ardeah:ResourceType]]
-        <h1><mp-label iri="[[this]]"></mp-label></h1>
+        <h1 class="prov-page-title"><mp-label iri="[[this]]"></mp-label></h1>
       </div>
 
       <div class="prov-section">
@@ -18,17 +18,17 @@
       <div class="prov-section">
         <div class="prov-overline">Results</div>
         [[> pipeline-results-stats]]
-        <semantic-link class="btn btn-primary btn-block" iri="[[resolvePrefix 'ardeah:browseResults']]" urlqueryparam-pipeline="[[this]]">Browse results [[> ardeah:Arrow]]</semantic-link>
+        <semantic-link class="prov-action btn btn-primary btn-block" iri="[[resolvePrefix 'ardeah:browseResults']]" urlqueryparam-pipeline="[[this]]">Browse results [[> ardeah:Arrow]]</semantic-link>
       </div>
     </div>
     <div class="prov-layout-main">
       <bs-tabs id="tabs" default-active-key="overview" unmount-on-exit=true>
         <bs-tab event-key="overview" title="Overview">
-          <h2>Pipeline steps</h2>
+          <h2 class="prov-section-title">Pipeline steps</h2>
           [[> pipeline-steps]]
 
           <div class="prov-results-dashboard">
-            <h2>Results</h2>
+            <h2 class="prov-section-title">Results</h2>
             [[> pipeline-results]]
           </div>
         </bs-tab>
@@ -67,7 +67,7 @@
   >
     <template id="template">
       {{#each bindings}}
-        <div class="h5">{{actorName.value}}</div>
+        <div class="h5 prov-actor-name">{{actorName.value}}</div>
         {{#if roleName.value}}<div class="prov-value-sub color-secondary">{{roleName.value}}</div>{{/if}}
       {{/each}}
     </template>
@@ -120,31 +120,35 @@
       <div class="prov-steps">
         {{#each bindings}}
           <semantic-context bindings='{"step": "{{step.value}}"}'>
-            <mp-collapsible-div
-              expanded="{{#if @first}}true{{else}}false{{/if}}"
-              render-hidden="false"
-            >
-              <mp-collapsible-div-trigger
-                expanded-class="prov-step-trigger-expanded"
-                collapsed-class="prov-step-trigger-collapsed"
+            <div class="prov-step">
+              <mp-collapsible-div
+                expanded="{{#if @first}}true{{else}}false{{/if}}"
+                render-hidden="false"
               >
-                <div class="prov-step-head">
-                  <div class="prov-step-head-main">
-                    <div class="prov-step-type"><span class="badge badge--default"><mp-label iri="{{#if kind.value}}{{kind.value}}{{else}}{{type.value}}{{/if}}"></mp-label></span></div>
-                    <div class="h4"><mp-label iri="{{step.value}}"></mp-label></div>
-                    [[> pipeline-step-desc]]
+                <mp-collapsible-div-trigger
+                  expanded-class="prov-step-trigger-expanded"
+                  collapsed-class="prov-step-trigger-collapsed"
+                >
+                  <div class="prov-step-head">
+                    <div class="prov-step-head-main">
+                      <div class="prov-step-type"><span class="prov-type-label badge badge--default"><mp-label iri="{{#if kind.value}}{{kind.value}}{{else}}{{type.value}}{{/if}}"></mp-label></span></div>
+                      <div class="h4 prov-step-title"><mp-label iri="{{step.value}}"></mp-label></div>
+                      [[> pipeline-step-desc]]
+                    </div>
+                    <i class="material-icons prov-step-toggle" aria-hidden="true"></i>
                   </div>
-                  <i class="material-icons prov-step-toggle" aria-hidden="true"></i>
-                </div>
-              </mp-collapsible-div-trigger>
-              <mp-collapsible-div-content>
-                <div class="prov-resources">
-                  [[> pipeline-resource-group predicate="crm:L10_had_input" label="Input"]]
-                  [[> pipeline-resource-group predicate="crm:L23_used_software_or_firmware" label="Software"]]
-                  [[> pipeline-resource-group predicate="crm:L11_had_output" label="Output"]]
-                </div>
-              </mp-collapsible-div-content>
-            </mp-collapsible-div>
+                </mp-collapsible-div-trigger>
+                <mp-collapsible-div-content>
+                  <div class="prov-step-content">
+                    <div class="prov-resources">
+                      [[> pipeline-resource-group predicate="crm:L10_had_input" label="Input"]]
+                      [[> pipeline-resource-group predicate="crm:L23_used_software_or_firmware" label="Software"]]
+                      [[> pipeline-resource-group predicate="crm:L11_had_output" label="Output"]]
+                    </div>
+                  </div>
+                </mp-collapsible-div-content>
+              </mp-collapsible-div>
+            </div>
           </semantic-context>
         {{/each}}
       </div>
@@ -176,8 +180,8 @@
       <div class="prov-resource-group">
         <div class="prov-overline">[[label]]</div>
         {{#each bindings}}
-          <div class="prov-resource panel panel-default">
-            {{#if kind.value}}<span class="badge badge--default">{{kind.value}}</span>{{/if}}
+          <div class="prov-card prov-resource panel panel-default">
+            {{#if kind.value}}<span class="prov-type-label badge badge--default">{{kind.value}}</span>{{/if}}
             <span class="prov-resource-name">{{name.value}}</span>
             {{#if desc.value}}[[> ardeah:markdown-formatting text="{{desc.value}}"]]{{/if}}
           </div>
@@ -222,15 +226,15 @@
     template="{{> template}}"
   >
     <template id="template">
-      <div class="panel panel-default">
+      <div class="prov-card panel panel-default">
         <div class="prov-results-summary">
           <div class="prov-results-summary-item">
-            <span class="h4">{{bindings.0.total.value}}</span>
+            <span class="h4 prov-summary-value">{{bindings.0.total.value}}</span>
             <span class="prov-results-summary-label color-secondary">results</span>
           </div>
           {{#if bindings.0.overallAvg.value}}
             <div class="prov-results-summary-item">
-              <span class="h4">{{bindings.0.overallAvg.value}}%</span>
+              <span class="h4 prov-summary-value">{{bindings.0.overallAvg.value}}%</span>
               <span class="prov-results-summary-label color-secondary">avg confidence</span>
             </div>
           {{/if}}
