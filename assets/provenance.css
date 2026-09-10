@@ -572,6 +572,109 @@ a.prov-value-row:hover {
   min-width: 0;
 }
 
+.prov-view--start {
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+.prov-start-head {
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--prov-section-gap) 0 var(--prov-card-gap);
+  border-bottom: 1px solid var(--prov-border-color);
+}
+
+.prov-start-section-head {
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.prov-start-samples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--prov-card-gap);
+  align-items: stretch;
+}
+
+.prov-start-samples .prov-results-card {
+  flex-basis: calc((100% - 3 * var(--prov-card-gap)) / 4);
+}
+
+.prov-start-pipelines {
+  display: flex;
+  flex-direction: column;
+  gap: var(--prov-card-gap);
+}
+
+.prov-start-pipeline {
+  margin-bottom: 0;
+  overflow: hidden;
+}
+
+.prov-start-pipeline-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--prov-main-gutter);
+  padding: var(--prov-section-padding);
+}
+
+.prov-start-pipeline-main {
+  min-width: 0;
+}
+
+.prov-start-pipeline-desc {
+  max-width: 620px;
+  margin: 8px 0 0;
+  line-height: 1.4;
+}
+
+.prov-start-pipeline .prov-actions {
+  flex-shrink: 0;
+}
+
+.prov-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--prov-border-color);
+  border-top: 1px solid var(--prov-border-color);
+}
+
+.prov-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: var(--prov-card-padding) var(--prov-section-padding);
+  background: var(--prov-header-surface);
+}
+
+.prov-stat .prov-conf {
+  margin-top: 0;
+}
+
+@container (width < 900px) {
+  .prov-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .prov-start-pipeline-head {
+    flex-direction: column;
+  }
+}
+
+@container (width < 1000px) {
+  .prov-start-samples .prov-results-card {
+    flex-basis: calc((100% - var(--prov-card-gap)) / 2);
+  }
+}
+
+@container (width < 700px) {
+  .prov-start-samples .prov-results-card {
+    flex-basis: 100%;
+  }
+}
+
 @container (width < 1100px) {
   .prov-value-distribution-with-average {
     grid-template-columns: 1fr;
