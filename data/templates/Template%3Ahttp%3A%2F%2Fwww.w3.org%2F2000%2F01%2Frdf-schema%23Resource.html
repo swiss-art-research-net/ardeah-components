@@ -24,7 +24,9 @@
         </div>
       </bs-tab>
       <bs-tab event-key="statements" title="Statements">
-        <mp-page-loader iri="http://www.researchspace.org/resource/system/SourceStatements"></mp-page-loader>
+        <div class="prov-statements">
+          <mp-page-loader iri="http://www.researchspace.org/resource/system/SourceStatements"></mp-page-loader>
+        </div>
       </bs-tab>
     </bs-tabs>
   </div>
@@ -41,7 +43,9 @@
       </div>
     </bs-tab>
     <bs-tab event-key="1" title="Source">
-      [[> Platform:SourceStatements]]
+      <div class="prov-statements">
+        [[> Platform:SourceStatements]]
+      </div>
     </bs-tab>
   </bs-tabs>
 </div>
