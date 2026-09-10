@@ -14,7 +14,7 @@
 >
   <template id="cardmeta">
     {{#each bindings}}
-      <div class="prov-meta-row [[#if classificationClass]][[classificationClass]][[/if]]">
+      <div class="prov-meta-row prov-result-value">
         <span class="prov-meta-key color-secondary"><mp-label iri="{{valueRel.value}}"></mp-label></span>
         <span class="prov-meta-value"><mp-label iri="{{value.value}}"></mp-label></span>
       </div>

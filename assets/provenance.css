@@ -75,15 +75,18 @@
 }
 
 .prov-layout-main {
-  padding: 0 var(--prov-main-gutter) 40px;
+  padding: var(--prov-section-gap) var(--prov-main-gutter) 40px;
   min-width: 0;
   container-type: inline-size;
+}
+
+.prov-layout-main .nav-tabs {
+  margin-top: 0;
 }
 
 .prov-network {
   height: 70vh;
 }
-
 
 .prov-card-title {
   display: block;
@@ -532,7 +535,6 @@ a.prov-value-row:hover {
 }
 
 .prov-results-header {
-  padding-top: var(--prov-section-gap);
   margin-bottom: 16px;
 }
 
