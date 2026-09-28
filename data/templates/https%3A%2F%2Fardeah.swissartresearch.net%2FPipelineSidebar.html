@@ -1,0 +1,90 @@
+    <div class="[[#if sidebarClass]][[sidebarClass]][[else]]prov-layout-sidebar[[/if]]">
+      <div>
+        [[> ardeah:ResourceType]]
+        <h1 class="prov-page-title"><mp-label iri="[[this]]"></mp-label></h1>
+      </div>
+
+      <div class="prov-section">
+        <div class="prov-overline">Description</div>
+        [[> pipeline-description]]
+      </div>
+
+      <div class="prov-section">
+        <div class="prov-overline">Carried out by</div>
+        [[> pipeline-actor]]
+      </div>
+
+      <div class="prov-section">
+        <div class="prov-overline">Results</div>
+        [[> pipeline-results-stats]]
+        <semantic-link class="prov-action btn btn-primary btn-block" iri="[[resolvePrefix 'ardeah:browseResults']]" urlqueryparam-pipeline="[[this]]">Browse results [[> ardeah:Arrow]]</semantic-link>
+      </div>
+    </div>
+
+[[#*inline "pipeline-actor"]]
+  <semantic-query
+    query='SELECT ?actor ?actorName ?roleName WHERE {
+      ?? crm:P01i_is_domain_of ?part .
+      ?part crm:P02_has_range ?actor .
+      OPTIONAL { ?actor crm:P1_is_identified_by/crm:P190_has_symbolic_content ?actorName }
+      OPTIONAL { ?part crm:P14.1_in_the_role_of/(rdfs:label|crm:P190_has_symbolic_content) ?roleName }
+    }'
+    template="{{> template}}"
+  >
+    <template id="template">
+      {{#each bindings}}
+        <div class="h5 prov-actor-name">{{actorName.value}}</div>
+        {{#if roleName.value}}<div class="prov-value-sub color-secondary">{{roleName.value}}</div>{{/if}}
+      {{/each}}
+    </template>
+  </semantic-query>
+[[/inline]]
+
+[[#*inline "pipeline-results-stats"]]
+  <semantic-query
+    query='SELECT ?total ?avg ?min ?max ?types WHERE {
+      {
+        SELECT
+          (COUNT(DISTINCT ?result) AS ?total)
+          (FLOOR(AVG(?confidence)*100)/100 AS ?avg)
+          (FLOOR(MIN(?confidence)*100)/100 AS ?min)
+          (FLOOR(MAX(?confidence)*100)/100 AS ?max)
+          (COUNT(DISTINCT ?value) AS ?types)
+        WHERE {
+          ?result aaao:ZP42i_was_intentionally_initiated_by/crm:P9i_forms_part_of ?? ;
+            ?valueRel ?value .
+          ?valueRel rdfs:subPropertyOf* aaao:ZP2_ascribes_intentional_target .
+          OPTIONAL { ?result aaao:ZP122_has_ascribed_dimension/crm:P90_has_value ?confidence }
+        }
+      }
+    }'
+    template="{{> template}}"
+  >
+    <template id="template">
+      {{#each bindings}}
+        <div class="prov-meta-row"><span class="prov-meta-key color-secondary">Total</span><span class="prov-meta-value">{{total.value}}</span></div>
+        <div class="prov-meta-row"><span class="prov-meta-key color-secondary">Avg confidence</span><span class="prov-meta-value">{{avg.value}}</span></div>
+        <div class="prov-meta-row"><span class="prov-meta-key color-secondary">Max confidence</span><span class="prov-meta-value">{{max.value}}</span></div>
+        <div class="prov-meta-row"><span class="prov-meta-key color-secondary">Min confidence</span><span class="prov-meta-value">{{min.value}}</span></div>
+        <div class="prov-meta-row"><span class="prov-meta-key color-secondary">Values identified</span><span class="prov-meta-value">{{types.value}}</span></div>
+      {{/each}}
+    </template>
+  </semantic-query>
+[[/inline]]
+
+[[#*inline "pipeline-description"]]
+  <semantic-query
+    query='SELECT ?desc WHERE {
+      ?? crm:P67i_is_referred_to_by/crm:P190_has_symbolic_content ?desc .
+    }'
+    template="{{> template}}"
+  >
+    <template id="template">
+      {{#each bindings}}
+        <div class="prov-description-container">
+          [[> ardeah:markdown-formatting text="{{desc.value}}"]]
+        </div>
+      {{/each}}
+    </template>
+  </semantic-query>
+[[/inline]]
