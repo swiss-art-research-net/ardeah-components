@@ -60,11 +60,12 @@
 
 [[#*inline "result-meta"]]
   <semantic-query
-    query='SELECT ?valueRel ?value ?conf ?step ?project ?actorName (GROUP_CONCAT(DISTINCT ?inputName; separator=", ") AS ?inputs) WHERE {
+    query='SELECT ?valueRel ?value ?conf ?step ?project ?actorName ?timeSpan ?begin ?end (GROUP_CONCAT(DISTINCT ?inputName; separator=", ") AS ?inputs) WHERE {
       ?result ?valueRel ?value ;
         aaao:ZP42i_was_intentionally_initiated_by ?step .
       ?valueRel rdfs:subPropertyOf* aaao:ZP2_ascribes_intentional_target .
       ?step crm:P9i_forms_part_of ?project .
+      [[> ardeah:TimeSpan subject="?result"]]
       OPTIONAL { ?result aaao:ZP122_has_ascribed_dimension/crm:P90_has_value ?confRaw }
       OPTIONAL {
         ?step crmdig:L10_had_input ?input .
@@ -73,7 +74,7 @@
       }
       OPTIONAL { ?project crm:P01i_is_domain_of/crm:P02_has_range/crm:P1_is_identified_by/crm:P190_has_symbolic_content ?actorName }
       BIND(FLOOR(xsd:decimal(?confRaw)*1000)/10 AS ?conf)
-    } GROUP BY ?valueRel ?value ?conf ?step ?project ?actorName'
+    } GROUP BY ?valueRel ?value ?conf ?step ?project ?actorName ?timeSpan ?begin ?end'
     template="{{> template}}"
   >
     <template id="template">
@@ -105,6 +106,12 @@
               <span class="prov-meta-value">{{actorName.value}}</span>
             </div>
           {{/if}}
+          {{#ifCond begin.value "||" end.value}}
+            <div class="prov-meta-row">
+              <span class="prov-meta-key color-secondary">Time span</span>
+              <div class="prov-meta-value">[[> ardeah:TimeSpan]]</div>
+            </div>
+          {{/ifCond}}
         </div>
       {{/each}}
     </template>

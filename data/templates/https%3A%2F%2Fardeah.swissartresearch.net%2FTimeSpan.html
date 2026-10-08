@@ -1,0 +1,17 @@
+[[#if subject]]
+OPTIONAL {
+  [[subject]] crm:P4_has_time-span ?timeSpan .
+  OPTIONAL { ?timeSpan crm:P82a_begin_of_the_begin ?begin . }
+  OPTIONAL { ?timeSpan crm:P82b_end_of_the_end ?end . }
+}
+[[else]]
+{{#ifCond begin.value "||" end.value}}
+  <div class="prov-time-span">
+    <div class="prov-time-span-value">
+      {{#if begin.value}}<time datetime="{{begin.value}}">{{begin.value}}</time>{{/if}}
+      {{#ifCond begin.value "&&" end.value}}<span>→</span>{{/ifCond}}
+      {{#if end.value}}<time datetime="{{end.value}}">{{end.value}}</time>{{/if}}
+    </div>
+  </div>
+{{/ifCond}}
+[[/if]]

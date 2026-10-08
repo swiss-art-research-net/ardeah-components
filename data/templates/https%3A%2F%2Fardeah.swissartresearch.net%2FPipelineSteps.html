@@ -1,10 +1,11 @@
   <semantic-query
-    query='SELECT ?step ?type ?kind (COUNT(DISTINCT ?prev) + 1 AS ?num) WHERE {
+    query='SELECT ?step ?type ?kind ?timeSpan ?begin ?end (COUNT(DISTINCT ?prev) + 1 AS ?num) WHERE {
       ?step crm:P9i_forms_part_of ?? ; a ?type .
       ?type rdfs:subClassOf* crmdig:D7_Digital_Machine_Event .
       OPTIONAL { ?step crm:P2_has_type ?kind }
+      [[> ardeah:TimeSpan subject="?step"]]
       OPTIONAL { ?prev crm:P20_had_specific_purpose+ ?step }
-    } GROUP BY ?step ?type ?kind ORDER BY ?num'
+    } GROUP BY ?step ?type ?kind ?timeSpan ?begin ?end ORDER BY ?num'
     template="{{> template}}"
   >
     <template id="template">
@@ -25,6 +26,7 @@
                       <div class="prov-step-type"><span class="prov-type-label badge badge--default"><mp-label iri="{{#if kind.value}}{{kind.value}}{{else}}{{type.value}}{{/if}}"></mp-label></span></div>
                       <div class="h4 prov-step-title"><mp-label iri="{{step.value}}"></mp-label></div>
                       [[> pipeline-step-desc]]
+                      <div class="prov-step-time">[[> ardeah:TimeSpan]]</div>
                     </div>
                     <i class="material-icons prov-step-toggle" aria-hidden="true"></i>
                   </div>

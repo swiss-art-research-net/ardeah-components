@@ -524,6 +524,31 @@ a.prov-value-row:hover {
   color: var(--prov-secondary-color);
 }
 
+.prov-time-span {
+  margin-top: 8px;
+}
+
+.prov-meta-value .prov-time-span {
+  margin-top: 0;
+}
+
+.prov-meta-value .prov-time-span-value {
+  justify-content: flex-end;
+}
+
+.prov-step-time .prov-time-span {
+  margin-top: 16px;
+}
+
+.prov-time-span-value {
+  font-size: 90%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 6px;
+  font-family: var(--prov-mono);
+}
+
 .prov-step-toggle {
   flex: 0 0 auto;
 }
