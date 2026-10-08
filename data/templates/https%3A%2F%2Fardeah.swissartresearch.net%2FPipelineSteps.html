@@ -2,7 +2,7 @@
     query='SELECT ?step ?type ?kind (COUNT(DISTINCT ?prev) + 1 AS ?num) WHERE {
       ?step crm:P9i_forms_part_of ?? ; a ?type .
       ?type rdfs:subClassOf* crmdig:D7_Digital_Machine_Event .
-      OPTIONAL { ?step aaao:ZP12_ascribes_classification ?kind }
+      OPTIONAL { ?step crm:P2_has_type ?kind }
       OPTIONAL { ?prev crm:P20_had_specific_purpose+ ?step }
     } GROUP BY ?step ?type ?kind ORDER BY ?num'
     template="{{> template}}"
@@ -63,7 +63,7 @@
 
 [[#*inline "pipeline-resource-group"]]
   <semantic-query
-    query='SELECT ?name ?kind ?desc WHERE {
+    query='SELECT ?name ?kind ?desc ?url WHERE {
       ?step [[predicate]] ?resource .
       OPTIONAL {
         ?resource crm:P1_is_identified_by ?appellation .
@@ -71,6 +71,13 @@
           crm:P190_has_symbolic_content ?name .
       }
       OPTIONAL { ?resource crm:P67i_is_referred_to_by/crm:P190_has_symbolic_content ?desc }
+      OPTIONAL {
+        ?resource crm:P1_is_identified_by ?urlIdentifier .
+        ?urlIdentifier a crm:E42_Identifier ;
+          crm:P2_has_type <https://vocab.getty.edu/aat/300404630> ;
+          crm:P190_has_symbolic_content ?url .
+        FILTER(REGEX(STR(?url), "^https?://", "i"))
+      }
       OPTIONAL {
         ?resource a ?type .
         VALUES (?type ?kind) {
@@ -87,7 +94,10 @@
         {{#each bindings}}
           <div class="prov-card prov-resource panel panel-default">
             {{#if kind.value}}<span class="prov-type-label badge badge--default">{{kind.value}}</span>{{/if}}
-            <span class="prov-resource-name">{{name.value}}</span>
+            <div class="prov-resource-name">
+              <span>{{name.value}}</span>
+              {{#if url.value}}<a class="prov-resource-link" href="{{url.value}}" target="_blank" rel="noopener noreferrer" aria-label="Open {{name.value}} in a new tab" title="Open resource in a new tab">[[> ardeah:Arrow]]</a>{{/if}}
+            </div>
             {{#if desc.value}}[[> ardeah:markdown-formatting text="{{desc.value}}"]]{{/if}}
           </div>
         {{/each}}
