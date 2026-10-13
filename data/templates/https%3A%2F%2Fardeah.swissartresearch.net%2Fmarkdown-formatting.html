@@ -5,8 +5,17 @@
       REPLACE(
         REPLACE(
           REPLACE(
-            CONCAT("<p>", REPLACE(?desc, "\\n\\n", "</p><p>"), "</p>"),
-            "\\[([^\\]]+)\\]\\(([^)]+)\\)", "<a href=\"$2\" target=\"_blank\" rel=\"noopener\">$1</a>"
+            CONCAT("<p>", REPLACE(
+              REPLACE(
+                REPLACE(
+                  REPLACE(?desc, "&amp;", "&amp;amp;"),
+                  "&lt;", "&amp;lt;"
+                ),
+                "&gt;", "&amp;gt;"
+              ),
+              "\\n\\n", "</p><p>"
+            ), "</p>"),
+            "\\[([^\\]]+)\\]\\((https?://[^)\\s]+)\\)", "<a href=\"$2\" target=\"_blank\" rel=\"noopener\">$1</a>"
           ),
           "\\*\\*([^*]+)\\*\\*", "<strong>$1</strong>"
         ),
