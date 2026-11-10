@@ -1,7 +1,15 @@
 <semantic-query
   query='SELECT ?total ?overallAvg ?nValues WHERE {
     {
-      SELECT (COUNT(DISTINCT ?result) AS ?total) (COUNT(DISTINCT ?value) AS ?nValues) WHERE {
+      SELECT (COUNT(DISTINCT ?assertion) AS ?total) WHERE {
+        ?step crm:P9i_forms_part_of [[> project-ref]] .
+        ?assertion a ?assertionType ;
+          aaao:ZP42i_was_intentionally_initiated_by ?step .
+        ?assertionType rdfs:subClassOf* aaao:ZE1_Institutional_Fact .
+      }
+    }
+    {
+      SELECT (COUNT(DISTINCT ?value) AS ?nValues) WHERE {
         ?result aaao:ZP42i_was_intentionally_initiated_by ?step ;
           ?valueRel ?value .
         ?valueRel rdfs:subPropertyOf* aaao:ZP2_ascribes_intentional_target .
@@ -22,7 +30,7 @@
     <div class="prov-results-summary">
       <div class="prov-results-summary-item">
         <span class="h4 prov-summary-value">{{bindings.0.total.value}}</span>
-        <span class="prov-results-summary-label color-secondary">results</span>
+        <span class="prov-results-summary-label color-secondary">assertions</span>
       </div>
       <div class="prov-results-summary-item">
         <span class="h4 prov-summary-value">{{bindings.0.nValues.value}}</span>
