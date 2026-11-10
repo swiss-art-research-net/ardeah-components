@@ -47,8 +47,8 @@
                 {{/if}}
               </div>
               <div class="prov-actions">
-                <semantic-link class="prov-action btn btn-primary" iri="[[resolvePrefix 'ardeah:browseResults']]" urlqueryparam-pipeline="{{project.value}}">Browse results [[> ardeah:Arrow]]</semantic-link>
-                <semantic-link class="prov-action btn btn-default" iri="{{project.value}}">Pipeline provenance [[> ardeah:Arrow]]</semantic-link>
+                <semantic-link class="prov-action btn btn-default" iri="[[resolvePrefix 'ardeah:browseResults']]" urlqueryparam-pipeline="{{project.value}}">Browse results [[> ardeah:Arrow]]</semantic-link>
+                <semantic-link class="prov-action btn btn-primary" iri="{{project.value}}">Pipeline provenance [[> ardeah:Arrow]]</semantic-link>
               </div>
             </div>
             {{> ardeah:PipelineSummary project=project.value}}
