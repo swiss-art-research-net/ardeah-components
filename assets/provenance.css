@@ -442,23 +442,22 @@ a.prov-value-row:hover {
   margin-bottom: 0;
 }
 
-.prov-resource-name {
+.prov-resource-header {
   display: flex;
-  align-items: baseline;
+  align-items: flex-start;
   gap: 8px;
+}
+
+.prov-resource-name {
   margin-top: 8px;
   font-family: var(--prov-mono);
   font-weight: var(--prov-strong-weight);
   overflow-wrap: anywhere;
 }
 
-.prov-resource-name > span {
-  flex: 1;
-  min-width: 0;
-}
-
 .prov-resource-link {
   flex-shrink: 0;
+  margin-inline-start: auto;
   font-family: inherit;
   font-weight: normal;
   text-decoration: none;

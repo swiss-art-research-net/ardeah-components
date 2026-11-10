@@ -132,11 +132,11 @@
         <div class="prov-overline">[[label]]</div>
         {{#each bindings}}
           <div class="prov-card prov-resource panel panel-default">
-            {{#if kind.value}}<span class="prov-type-label badge badge--default">{{kind.value}}</span>{{/if}}
-            <div class="prov-resource-name">
-              <span>{{name.value}}</span>
+            <div class="prov-resource-header">
+              {{#if kind.value}}<span class="prov-type-label badge badge--default">{{kind.value}}</span>{{/if}}
               {{#if url.value}}<a class="prov-resource-link" href="{{url.value}}" target="_blank" rel="noopener noreferrer" aria-label="Open {{name.value}} in a new tab" title="Open resource in a new tab">[[> ardeah:Arrow]]</a>{{/if}}
             </div>
+            <div class="prov-resource-name">{{name.value}}</div>
             {{#if desc.value}}[[> ardeah:markdown-formatting text="{{desc.value}}"]]{{/if}}
           </div>
         {{/each}}
