@@ -1,11 +1,9 @@
   <semantic-query
-    query='SELECT ?step ?type ?kind ?timeSpan ?begin ?end (COUNT(DISTINCT ?prev) + 1 AS ?num) WHERE {
+    query='SELECT ?step (COUNT(DISTINCT ?prev) + 1 AS ?num) WHERE {
       ?step crm:P9i_forms_part_of ?? ; a ?type .
       ?type rdfs:subClassOf* crmdig:D7_Digital_Machine_Event .
-      OPTIONAL { ?step crm:P2_has_type ?kind }
-      [[> ardeah:TimeSpan subject="?step"]]
       OPTIONAL { ?prev crm:P20_had_specific_purpose+ ?step }
-    } GROUP BY ?step ?type ?kind ?timeSpan ?begin ?end ORDER BY ?num'
+    } GROUP BY ?step ORDER BY ?num'
     template="{{> template}}"
   >
     <template id="template">
@@ -23,10 +21,10 @@
                 >
                   <div class="prov-step-head">
                     <div class="prov-step-head-main">
-                      <div class="prov-step-type"><span class="prov-type-label badge badge--default"><mp-label iri="{{#if kind.value}}{{kind.value}}{{else}}{{type.value}}{{/if}}"></mp-label></span></div>
+                      [[> pipeline-step-types]]
                       <div class="h4 prov-step-title"><mp-label iri="{{step.value}}"></mp-label></div>
                       [[> pipeline-step-desc]]
-                      <div class="prov-step-time">[[> ardeah:TimeSpan]]</div>
+                      [[> pipeline-step-time]]
                     </div>
                     <i class="material-icons prov-step-toggle" aria-hidden="true"></i>
                   </div>
@@ -47,6 +45,45 @@
       </div>
     </template>
   </semantic-query>
+
+[[#*inline "pipeline-step-types"]]
+  <semantic-query
+    query='SELECT DISTINCT ?kind WHERE {
+      { ?step crm:P2_has_type ?kind }
+      UNION {
+        ?step a ?kind .
+        ?kind rdfs:subClassOf* crmdig:D7_Digital_Machine_Event .
+        FILTER NOT EXISTS { ?step crm:P2_has_type ?recordedKind }
+      }
+    } ORDER BY ?kind'
+    template="{{> template}}"
+  >
+    <template id="template">
+      <div class="prov-step-type">
+        {{#each bindings}}
+          <span class="prov-type-label badge badge--default"><mp-label iri="{{kind.value}}"></mp-label></span>
+        {{/each}}
+      </div>
+    </template>
+  </semantic-query>
+[[/inline]]
+
+[[#*inline "pipeline-step-time"]]
+  <semantic-query
+    query='SELECT DISTINCT ?begin ?end WHERE {
+      [[> ardeah:TimeSpan subject="?step"]]
+    }'
+    template="{{> template}}"
+  >
+    <template id="template">
+      <div class="prov-step-time">
+        {{#each bindings}}
+          [[> ardeah:TimeSpan]]
+        {{/each}}
+      </div>
+    </template>
+  </semantic-query>
+[[/inline]]
 
 [[#*inline "pipeline-step-desc"]]
   <semantic-query
