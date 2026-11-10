@@ -113,7 +113,7 @@
       OPTIONAL {
         ?resource crm:P1_is_identified_by ?urlIdentifier .
         ?urlIdentifier a crm:E42_Identifier ;
-          crm:P2_has_type <https://vocab.getty.edu/aat/300404630> ;
+          crm:P2_has_type aat:300404630 ;
           crm:P190_has_symbolic_content ?url .
         FILTER(REGEX(STR(?url), "^https?://", "i"))
       }
