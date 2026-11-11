@@ -1,6 +1,6 @@
 <semantic-query
   query='SELECT ?type WHERE {
-    ?? a ?type .
+    [[#if subject]][[subject]][[else]]??[[/if]] a ?type .
   }'
   template="{{> template}}"
 >

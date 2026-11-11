@@ -612,6 +612,11 @@ a.prov-value-row:hover {
   padding: var(--prov-card-padding);
 }
 
+.prov-results-card-body .prov-type-label {
+  margin-inline-end: 6px;
+  margin-bottom: 8px;
+}
+
 .prov-results-card-body .prov-meta-row:last-child {
   border-bottom: none;
   padding-bottom: 0;
