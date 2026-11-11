@@ -512,10 +512,15 @@ a.prov-value-row:hover {
   min-width: 0;
 }
 
-.prov-step-type {
+.prov-step-type,
+.prov-pipeline-task-badges {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
+}
+
+.prov-step-type,
+.prov-start-pipeline-head .prov-pipeline-task-badges {
   margin-bottom: 8px;
 }
 
@@ -661,13 +666,14 @@ a.prov-value-row:hover {
 
 .prov-start-pipeline-head {
   display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: var(--prov-main-gutter);
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 8px var(--prov-main-gutter);
   padding: var(--prov-section-padding);
 }
 
 .prov-start-pipeline-main {
+  flex: 1 1 20rem;
   min-width: 0;
 }
 
@@ -677,8 +683,9 @@ a.prov-value-row:hover {
   line-height: 1.4;
 }
 
-.prov-start-pipeline .prov-actions {
-  flex-shrink: 0;
+.prov-start-pipeline-actions {
+  justify-content: flex-end;
+  margin-inline-start: auto;
 }
 
 .prov-stats {
@@ -704,10 +711,6 @@ a.prov-value-row:hover {
 @container (width < 900px) {
   .prov-stats {
     grid-template-columns: 1fr;
-  }
-
-  .prov-start-pipeline-head {
-    flex-direction: column;
   }
 }
 

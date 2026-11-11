@@ -41,12 +41,13 @@
           <div class="prov-card panel panel-default prov-start-pipeline">
             <div class="prov-start-pipeline-head">
               <div class="prov-start-pipeline-main">
+                {{> ardeah:PipelineTask project=project.value}}
                 <semantic-link class="h5 prov-card-title" iri="{{project.value}}"><mp-label iri="{{project.value}}"></mp-label></semantic-link>
                 {{#if desc.value}}
                   <p class="prov-start-pipeline-desc color-secondary">{{desc.value}}</p>
                 {{/if}}
               </div>
-              <div class="prov-actions">
+              <div class="prov-actions prov-start-pipeline-actions">
                 <semantic-link class="prov-action btn btn-default" iri="[[resolvePrefix 'ardeah:browseResults']]" urlqueryparam-pipeline="{{project.value}}">Browse results [[> ardeah:Arrow]]</semantic-link>
                 <semantic-link class="prov-action btn btn-primary" iri="{{project.value}}">Pipeline provenance [[> ardeah:Arrow]]</semantic-link>
               </div>
