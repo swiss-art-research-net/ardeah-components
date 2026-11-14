@@ -9,10 +9,8 @@
         [[> pipeline-description]]
       </div>
 
-      <div class="prov-section">
-        <div class="prov-overline">Carried out by</div>
-        [[> pipeline-actor]]
-      </div>
+      [[> pipeline-participants]]
+      [[> pipeline-documentation]]
 
       <div class="prov-section">
         <div class="prov-overline">Results</div>
@@ -21,21 +19,52 @@
       </div>
     </div>
 
-[[#*inline "pipeline-actor"]]
+[[#*inline "pipeline-participants"]]
   <semantic-query
-    query='SELECT ?actor ?actorName ?roleName WHERE {
+    query='SELECT DISTINCT ?actor ?actorName ?roleName WHERE {
       ?? crm:P01i_is_domain_of ?part .
-      ?part crm:P02_has_range ?actor .
+      ?part a crm:PC14_carried_out_by ;
+        crm:P02_has_range ?actor .
       OPTIONAL { ?actor crm:P1_is_identified_by/crm:P190_has_symbolic_content ?actorName }
       OPTIONAL { ?part crm:P14.1_in_the_role_of/(rdfs:label|crm:P190_has_symbolic_content) ?roleName }
     }'
     template="{{> template}}"
   >
     <template id="template">
-      {{#each bindings}}
-        <div class="h5 prov-actor-name">{{actorName.value}}</div>
-        {{#if roleName.value}}<div class="prov-value-sub color-secondary">{{roleName.value}}</div>{{/if}}
-      {{/each}}
+      <div class="prov-section">
+        <div class="prov-overline">Project participants</div>
+        {{#each bindings}}
+          <div class="h5 prov-actor-name">
+            {{#if actorName.value}}{{actorName.value}}{{else}}<mp-label iri="{{actor.value}}"></mp-label>{{/if}}
+          </div>
+          {{#if roleName.value}}<div class="prov-value-sub color-secondary">{{roleName.value}}</div>{{/if}}
+        {{/each}}
+      </div>
+    </template>
+  </semantic-query>
+[[/inline]]
+
+[[#*inline "pipeline-documentation"]]
+  <semantic-query
+    query='SELECT DISTINCT ?url WHERE {
+      ?? crm:P02i_is_range_of ?reference .
+      ?reference a crm:PC67_refers_to ;
+        crm:P01_has_domain ?url .
+      ?url a crmdig:D1_Digital_Object .
+      FILTER(ISIRI(?url) && REGEX(STR(?url), "^https?://", "i"))
+    } ORDER BY ?url'
+    template="{{> template}}"
+  >
+    <template id="template">
+      <div class="prov-section prov-pipeline-documentation">
+        <div class="prov-overline">Digital Reference</div>
+        {{#each bindings}}
+          <a class="prov-action prov-navlink" href="{{url.value}}" target="_blank" rel="noopener noreferrer">
+            <span>{{url.value}}</span>
+            [[> ardeah:Arrow]]
+          </a>
+        {{/each}}
+      </div>
     </template>
   </semantic-query>
 [[/inline]]

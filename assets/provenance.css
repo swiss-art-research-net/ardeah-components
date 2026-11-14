@@ -386,6 +386,10 @@ a.prov-value-row:hover {
   border-bottom: none;
 }
 
+.prov-pipeline-documentation .prov-navlink span {
+  overflow-wrap: anywhere;
+}
+
 .prov-layout-sidebar .prov-page-title {
   margin-top: 8px;
 }
