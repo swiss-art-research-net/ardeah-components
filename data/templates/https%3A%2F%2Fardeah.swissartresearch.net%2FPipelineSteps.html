@@ -1,7 +1,8 @@
   <semantic-query
     query='SELECT ?step (COUNT(DISTINCT ?prev) + 1 AS ?num) WHERE {
       ?step crm:P9i_forms_part_of ?? ; a ?type .
-      ?type rdfs:subClassOf* crmdig:D7_Digital_Machine_Event .
+      VALUES ?stepClass { crmdig:D7_Digital_Machine_Event aaao:ZE62_Digital_Analysis }
+      ?type rdfs:subClassOf* ?stepClass .
       OPTIONAL { ?prev crm:P20_had_specific_purpose+ ?step }
     } GROUP BY ?step ORDER BY ?num'
     template="{{> template}}"
