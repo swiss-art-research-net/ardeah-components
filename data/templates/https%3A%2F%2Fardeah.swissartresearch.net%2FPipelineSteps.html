@@ -25,7 +25,10 @@
                       [[> pipeline-step-types]]
                       <div class="h4 prov-step-title"><mp-label iri="{{step.value}}"></mp-label></div>
                       [[> pipeline-step-desc]]
-                      [[> pipeline-step-time]]
+                      <div class="prov-step-meta">
+                        [[> pipeline-step-time]]
+                        [[> pipeline-step-actors]]
+                      </div>
                     </div>
                     <i class="material-icons prov-step-toggle" aria-hidden="true"></i>
                   </div>
@@ -97,6 +100,19 @@
       {{#each bindings}}
         [[> ardeah:markdown-formatting text="{{desc.value}}"]]
       {{/each}}
+    </template>
+  </semantic-query>
+[[/inline]]
+
+[[#*inline "pipeline-step-actors"]]
+  <semantic-query
+    query='SELECT DISTINCT ?actor WHERE {
+      ?step crm:P14_carried_out_by ?actor .
+    }'
+    template="{{> template}}"
+  >
+    <template id="template">
+      <div class="prov-step-actors">Carried out by:&nbsp;{{#each bindings}}{{#unless @first}}, {{/unless}}<mp-label iri="{{actor.value}}"></mp-label>{{/each}}</div>
     </template>
   </semantic-query>
 [[/inline]]

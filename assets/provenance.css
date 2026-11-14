@@ -547,8 +547,25 @@ a.prov-value-row:hover {
   justify-content: flex-end;
 }
 
-.prov-step-time .prov-time-span {
+.prov-step-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  color: var(--prov-secondary-color);
+}
+
+.prov-step-meta:has(.prov-time-span, .prov-step-actors) {
   margin-top: 16px;
+}
+
+.prov-step-time .prov-time-span {
+  margin-top: 0;
+}
+
+.prov-step-meta:has(.prov-time-span) .prov-step-actors::before {
+  content: "|";
+  margin-inline-end: 12px;
 }
 
 .prov-time-span-value {
