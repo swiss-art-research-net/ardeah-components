@@ -1,6 +1,6 @@
     <div class="[[#if sidebarClass]][[sidebarClass]][[else]]prov-layout-sidebar[[/if]]">
       <div>
-        [[> ardeah:PipelineTask projectIri="??" showResourceTypeFallback=true]]
+        [[> ardeah:PipelineTask projectIri="??"]]
         <h1 class="prov-page-title"><mp-label iri="[[this]]"></mp-label></h1>
       </div>
 
@@ -46,12 +46,12 @@
 
 [[#*inline "pipeline-documentation"]]
   <semantic-query
-    query='SELECT DISTINCT ?url WHERE {
+    query='SELECT DISTINCT ?url ?isWebUrl WHERE {
       ?? crm:P02i_is_range_of ?reference .
       ?reference a crm:PC67_refers_to ;
         crm:P01_has_domain ?url .
       ?url a crmdig:D1_Digital_Object .
-      FILTER(ISIRI(?url) && REGEX(STR(?url), "^https?://", "i"))
+      BIND(REGEX(STR(?url), "^https?://", "i") AS ?isWebUrl)
     } ORDER BY ?url'
     template="{{> template}}"
   >
@@ -59,10 +59,14 @@
       <div class="prov-section prov-pipeline-documentation">
         <div class="prov-overline">Digital Reference</div>
         {{#each bindings}}
-          <a class="prov-action prov-navlink" href="{{url.value}}" target="_blank" rel="noopener noreferrer">
-            <span>{{url.value}}</span>
-            [[> ardeah:Arrow]]
-          </a>
+          {{#ifCond isWebUrl.value "==" "true"}}
+            <a class="prov-action prov-navlink" href="{{url.value}}" target="_blank" rel="noopener noreferrer">
+              <span>{{url.value}}</span>
+              [[> ardeah:Arrow]]
+            </a>
+          {{else}}
+            <div class="prov-navlink"><span>{{url.value}}</span></div>
+          {{/ifCond}}
         {{/each}}
       </div>
     </template>

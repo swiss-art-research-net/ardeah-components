@@ -10,13 +10,11 @@
   <template id="template">
     {{#each bindings}}
       <div class="prov-meta-row prov-result-value">
-        <span class="prov-meta-key color-secondary">
-          {{#if measurementType.value}}
+        {{#if measurementType.value}}
+          <span class="prov-meta-key color-secondary">
             <mp-label iri="{{measurementType.value}}"></mp-label>
-          {{else}}
-            Measurement
-          {{/if}}
-        </span>
+          </span>
+        {{/if}}
         <span class="prov-meta-value">
           {{value.value}}
           {{#if unit.value}}<mp-label iri="{{unit.value}}"></mp-label>{{/if}}
