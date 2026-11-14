@@ -1,0 +1,27 @@
+<semantic-query
+  query='SELECT DISTINCT ?measurement ?measurementType ?value ?unit WHERE {
+    [[> ardeah:queryPipelineMeasurementsForResource subject="<{{iri}}>"]]
+    OPTIONAL { ?measurement crm:P2_has_type ?measurementType }
+    OPTIONAL { ?measurement crm:P90_has_value ?value }
+    OPTIONAL { ?measurement crm:P91_has_unit ?unit }
+  } ORDER BY ?measurement ?measurementType ?value ?unit'
+  template="{{> template}}"
+>
+  <template id="template">
+    {{#each bindings}}
+      <div class="prov-meta-row prov-result-value">
+        <span class="prov-meta-key color-secondary">
+          {{#if measurementType.value}}
+            <mp-label iri="{{measurementType.value}}"></mp-label>
+          {{else}}
+            Measurement
+          {{/if}}
+        </span>
+        <span class="prov-meta-value">
+          {{value.value}}
+          {{#if unit.value}}<mp-label iri="{{unit.value}}"></mp-label>{{/if}}
+        </span>
+      </div>
+    {{/each}}
+  </template>
+</semantic-query>

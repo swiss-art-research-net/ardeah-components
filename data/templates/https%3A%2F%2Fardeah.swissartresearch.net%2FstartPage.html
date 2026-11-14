@@ -13,7 +13,9 @@
   </div>
   <semantic-query
     query='SELECT DISTINCT ?subject WHERE {
-      [[> ardeah:queryPipelineResultsForResource subject="?subject"]]
+      { [[> ardeah:queryPipelineResultsForResource subject="?subject"]] }
+      UNION
+      { [[> ardeah:queryPipelineMeasurementsForResource subject="?subject"]] }
     } LIMIT 4'
     template="{{> samples}}"
   >
