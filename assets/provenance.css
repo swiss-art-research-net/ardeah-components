@@ -516,15 +516,15 @@ a.prov-value-row:hover {
   min-width: 0;
 }
 
-.prov-step-type,
-.prov-pipeline-task-badges {
+.prov-type-badges {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
 }
 
 .prov-step-type,
-.prov-start-pipeline-head .prov-pipeline-task-badges {
+.prov-start-pipeline-head .prov-type-badges,
+.prov-results-card-body .prov-type-badges {
   margin-bottom: 8px;
 }
 
@@ -631,11 +631,6 @@ a.prov-value-row:hover {
 
 .prov-results-card-body {
   padding: var(--prov-card-padding);
-}
-
-.prov-results-card-body .prov-type-label {
-  margin-inline-end: 6px;
-  margin-bottom: 8px;
 }
 
 .prov-results-card-body .prov-meta-row:last-child {

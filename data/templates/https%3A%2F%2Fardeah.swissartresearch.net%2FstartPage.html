@@ -43,7 +43,7 @@
           <div class="prov-card panel panel-default prov-start-pipeline">
             <div class="prov-start-pipeline-head">
               <div class="prov-start-pipeline-main">
-                {{> ardeah:PipelineTask project=project.value}}
+                [[> ardeah:ResourceType subject="<{{project.value}}>"]]
                 <semantic-link class="h5 prov-card-title" iri="{{project.value}}"><mp-label iri="{{project.value}}"></mp-label></semantic-link>
                 {{#if desc.value}}
                   <p class="prov-start-pipeline-desc color-secondary">{{desc.value}}</p>

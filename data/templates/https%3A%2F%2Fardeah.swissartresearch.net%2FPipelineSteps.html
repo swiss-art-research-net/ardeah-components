@@ -22,7 +22,7 @@
                 >
                   <div class="prov-step-head">
                     <div class="prov-step-head-main">
-                      [[> pipeline-step-types]]
+                      [[> ardeah:ResourceType subject="<{{step.value}}>" badgeClass="prov-step-type"]]
                       <div class="h4 prov-step-title"><mp-label iri="{{step.value}}"></mp-label></div>
                       [[> pipeline-step-desc]]
                       <div class="prov-step-meta">
@@ -49,28 +49,6 @@
       </div>
     </template>
   </semantic-query>
-
-[[#*inline "pipeline-step-types"]]
-  <semantic-query
-    query='SELECT DISTINCT ?kind WHERE {
-      { ?step crm:P2_has_type ?kind }
-      UNION {
-        ?step a ?kind .
-        ?kind rdfs:subClassOf* crmdig:D7_Digital_Machine_Event .
-        FILTER NOT EXISTS { ?step crm:P2_has_type ?recordedKind }
-      }
-    } ORDER BY ?kind'
-    template="{{> template}}"
-  >
-    <template id="template">
-      <div class="prov-step-type">
-        {{#each bindings}}
-          <span class="prov-type-label badge badge--default"><mp-label iri="{{kind.value}}"></mp-label></span>
-        {{/each}}
-      </div>
-    </template>
-  </semantic-query>
-[[/inline]]
 
 [[#*inline "pipeline-step-time"]]
   <semantic-query
@@ -119,13 +97,15 @@
 
 [[#*inline "pipeline-resource-group"]]
   <semantic-query
-    query='SELECT ?name ?kind ?desc ?url WHERE {
+    query='SELECT DISTINCT ?resource ?name ?desc ?url WHERE {
       ?step [[predicate]] ?resource .
       OPTIONAL {
         ?resource crm:P1_is_identified_by ?appellation .
         ?appellation a crm:E33_E41_Linguistic_Appellation ;
-          crm:P190_has_symbolic_content ?name .
+          crm:P190_has_symbolic_content ?appellationName .
       }
+      OPTIONAL { ?resource rdfs:label ?label }
+      BIND(COALESCE(?appellationName, ?label, STR(?resource)) AS ?name)
       OPTIONAL { ?resource crm:P67i_is_referred_to_by/crm:P190_has_symbolic_content ?desc }
       OPTIONAL {
         ?resource crm:P1_is_identified_by ?urlIdentifier .
@@ -133,13 +113,6 @@
           crm:P2_has_type aat:300404630 ;
           crm:P190_has_symbolic_content ?url .
         FILTER(REGEX(STR(?url), "^https?://", "i"))
-      }
-      OPTIONAL {
-        ?resource a ?type .
-        VALUES (?type ?kind) {
-          (crmdig:D1_Digital_Object "File")
-          (crmdig:D14_Software "Software")
-        }
       }
     }'
     template="{{> template}}"
@@ -150,7 +123,7 @@
         {{#each bindings}}
           <div class="prov-card prov-resource panel panel-default">
             <div class="prov-resource-header">
-              {{#if kind.value}}<span class="prov-type-label badge badge--default">{{kind.value}}</span>{{/if}}
+              [[> ardeah:ResourceType subject="<{{resource.value}}>"]]
               {{#if url.value}}<a class="prov-resource-link" href="{{url.value}}" target="_blank" rel="noopener noreferrer" aria-label="Open {{name.value}} in a new tab" title="Open resource in a new tab">[[> ardeah:Arrow]]</a>{{/if}}
             </div>
             <div class="prov-resource-name">{{name.value}}</div>

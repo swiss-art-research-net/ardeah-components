@@ -1,12 +1,19 @@
 <semantic-query
-  query='SELECT ?type WHERE {
-    [[#if subject]][[subject]][[else]]??[[/if]] a ?type .
-  }'
+  query='SELECT DISTINCT ?type WHERE {
+    BIND([[#if subject]][[subject]][[else]]??[[/if]] AS ?resource)
+    { ?resource crm:P2_has_type ?type }
+    UNION {
+      ?resource a ?type .
+      FILTER NOT EXISTS { ?resource crm:P2_has_type ?recordedType }
+    }
+  } ORDER BY ?type'
   template="{{> template}}"
 >
   <template id="template">
+    <div class="prov-type-badges[[#if badgeClass]] [[badgeClass]][[/if]]">
       {{#each bindings}}
-        <div class="prov-type-label badge badge--default"><mp-label iri="{{type.value}}"></mp-label></div>
+        <span class="prov-type-label badge badge--default"><mp-label iri="{{type.value}}"></mp-label></span>
       {{/each}}
+    </div>
   </template>
 </semantic-query>
