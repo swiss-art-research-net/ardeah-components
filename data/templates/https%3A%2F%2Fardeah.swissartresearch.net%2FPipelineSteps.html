@@ -9,48 +9,31 @@
   >
     <template id="template">
       <div class="prov-steps">
+        <h2 class="prov-section-title">Pipeline steps</h2>
         {{#each bindings}}
           <semantic-context bindings='{"step": "{{step.value}}"}'>
             <div class="prov-step">
-              <mp-collapsible-div
-                expanded="{{#if @first}}true{{else}}false{{/if}}"
-                render-hidden="false"
-              >
-                <mp-collapsible-div-trigger
-                  expanded-class="prov-step-trigger-expanded"
-                  collapsed-class="prov-step-trigger-collapsed"
-                >
-                  <div class="prov-step-head">
-                    <div class="prov-step-head-main">
-                      [[> ardeah:ResourceType subject="<{{step.value}}>" badgeClass="prov-step-type"]]
-                      <div class="h4 prov-step-title"><mp-label iri="{{step.value}}"></mp-label></div>
-                      [[> pipeline-step-desc]]
-                      <div class="prov-step-meta">
-                        [[> pipeline-step-time]]
-                        [[> pipeline-step-actors]]
-                      </div>
-                    </div>
-                    <i class="material-icons prov-step-toggle" aria-hidden="true"></i>
-                  </div>
-                </mp-collapsible-div-trigger>
-                <mp-collapsible-div-content>
-                  <div class="prov-step-content">
-                    <div class="prov-resources">
-                      [[> pipeline-resource-group predicate="crmdig:L10_had_input" label="Input"]]
-                      [[> pipeline-resource-group predicate="crmdig:L23_used_software_or_firmware" label="Software"]]
-                      [[> pipeline-resource-group predicate="crmdig:L11_had_output" label="Output"]]
-                      [[> pipeline-resource-group predicate="crmdig:L24_created_logfile" label="Logs"]]
-                      [[> pipeline-resource-group predicate="crmpe:PP61_used_service" label="Services"]]
-                    </div>
-                  </div>
-                </mp-collapsible-div-content>
-              </mp-collapsible-div>
+              {{#bind initiallyExpanded=@first}}
+                [[> pipeline-step-details]]
+              {{/bind}}
             </div>
           </semantic-context>
         {{/each}}
       </div>
     </template>
   </semantic-query>
+
+[[#*inline "pipeline-step-heading"]]
+  <div class="prov-step-head-main">
+    [[> ardeah:ResourceType subject="<{{step.value}}>" badgeClass="prov-step-type"]]
+    <div class="h4 prov-step-title"><mp-label iri="{{step.value}}"></mp-label></div>
+    [[> pipeline-step-desc]]
+    <div class="prov-step-meta">
+      [[> pipeline-step-time]]
+      [[> pipeline-step-actors]]
+    </div>
+  </div>
+[[/inline]]
 
 [[#*inline "pipeline-step-time"]]
   <semantic-query
@@ -97,10 +80,22 @@
   </semantic-query>
 [[/inline]]
 
-[[#*inline "pipeline-resource-group"]]
+[[#*inline "pipeline-step-details"]]
   <semantic-query
-    query='SELECT DISTINCT ?resource ?name ?desc ?url WHERE {
-      ?step [[predicate]] ?resource .
+    query='SELECT DISTINCT ?predicate ?section ?order ?resource ?name ?desc ?url WHERE {
+      VALUES (?predicate ?section ?order) {
+        (crmdig:L10_had_input "Input" 1)
+        (crmdig:L23_used_software_or_firmware "Software" 2)
+        (crmdig:L11_had_output "Output" 3)
+        (crmdig:L24_created_logfile "Logs" 4)
+        (crmpe:PP61_used_service "Services" 5)
+      }
+      {
+        ?step ?predicate ?resource .
+      } UNION {
+        ?resource crmdig:L10i_was_input_of ?step .
+        BIND(crmdig:L10_had_input AS ?predicate)
+      }
       OPTIONAL {
         ?resource crm:P1_is_identified_by ?appellation .
         ?appellation a crm:E33_E41_Linguistic_Appellation ;
@@ -116,23 +111,58 @@
           crm:P190_has_symbolic_content ?url .
         FILTER(REGEX(STR(?url), "^https?://", "i"))
       }
-    }'
-    template="{{> template}}"
+    } ORDER BY ?order ?resource'
+    template="{{> step-with-details}}"
+    no-result-template="{{> step-header-only}}"
   >
-    <template id="template">
-      <div class="prov-resource-group">
-        <div class="prov-overline">[[label]]</div>
-        {{#each bindings}}
-          <div class="prov-card prov-resource panel panel-default">
-            <div class="prov-resource-header">
-              [[> ardeah:ResourceType subject="<{{resource.value}}>"]]
-              {{#if url.value}}<a class="prov-resource-link" href="{{url.value}}" target="_blank" rel="noopener noreferrer" aria-label="Open {{name.value}} in a new tab" title="Open resource in a new tab">[[> ardeah:Arrow]]</a>{{/if}}
-            </div>
-            <div class="prov-resource-name">{{name.value}}</div>
-            {{#if desc.value}}[[> ardeah:markdown-formatting text="{{desc.value}}"]]{{/if}}
+    <template id="step-with-details">
+      <mp-collapsible-div expanded="{{initiallyExpanded}}" render-hidden="false">
+        <mp-collapsible-div-trigger
+          expanded-class="prov-step-trigger-expanded"
+          collapsed-class="prov-step-trigger-collapsed"
+        >
+          <div class="prov-step-head">
+            [[> pipeline-step-heading]]
+            <i class="material-icons prov-step-toggle" aria-hidden="true"></i>
           </div>
-        {{/each}}
+        </mp-collapsible-div-trigger>
+        <mp-collapsible-div-content>
+          <div class="prov-step-content">
+            <div class="prov-resources">
+              {{#each bindings}}
+                {{#bind details=../bindings previous=(lookup ../bindings (minus @index 1))}}
+                  {{#unless (eq predicate.value previous.predicate.value)}}
+                    <div class="prov-resource-group">
+                      <div class="prov-overline">{{section.value}}</div>
+                      {{#each details}}
+                        {{#if (eq predicate.value ../predicate.value)}}
+                          [[> pipeline-resource-card]]
+                        {{/if}}
+                      {{/each}}
+                    </div>
+                  {{/unless}}
+                {{/bind}}
+              {{/each}}
+            </div>
+          </div>
+        </mp-collapsible-div-content>
+      </mp-collapsible-div>
+    </template>
+    <template id="step-header-only">
+      <div class="prov-step-head">
+        [[> pipeline-step-heading]]
       </div>
     </template>
   </semantic-query>
+[[/inline]]
+
+[[#*inline "pipeline-resource-card"]]
+  <div class="prov-card prov-resource panel panel-default">
+    <div class="prov-resource-header">
+      [[> ardeah:ResourceType subject="<{{resource.value}}>"]]
+      {{#if url.value}}<a class="prov-resource-link" href="{{url.value}}" target="_blank" rel="noopener noreferrer" aria-label="Open {{name.value}} in a new tab" title="Open resource in a new tab">[[> ardeah:Arrow]]</a>{{/if}}
+    </div>
+    <div class="prov-resource-name">{{name.value}}</div>
+    {{#if desc.value}}[[> ardeah:markdown-formatting text="{{desc.value}}"]]{{/if}}
+  </div>
 [[/inline]]

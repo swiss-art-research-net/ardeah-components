@@ -4,10 +4,7 @@
         <h1 class="prov-page-title"><mp-label iri="[[this]]"></mp-label></h1>
       </div>
 
-      <div class="prov-section">
-        <div class="prov-overline">Description</div>
-        [[> pipeline-description]]
-      </div>
+      [[> pipeline-description]]
 
       [[> pipeline-participants]]
       [[> pipeline-documentation]]
@@ -75,32 +72,46 @@
 
 [[#*inline "pipeline-results-stats"]]
   <semantic-query
-    query='SELECT ?total ?avg ?min ?max ?types WHERE {
-      {
-        SELECT
-          (COUNT(DISTINCT ?result) AS ?total)
-          (FLOOR(AVG(?confidence)*100)/100 AS ?avg)
-          (FLOOR(MIN(?confidence)*100)/100 AS ?min)
-          (FLOOR(MAX(?confidence)*100)/100 AS ?max)
-          (COUNT(DISTINCT ?value) AS ?types)
-        WHERE {
-          ?result aaao:ZP42i_was_intentionally_initiated_by/crm:P9i_forms_part_of ?? ;
-            ?valueRel ?value .
-          ?valueRel rdfs:subPropertyOf* aaao:ZP2_ascribes_intentional_target .
-          OPTIONAL { ?result aaao:ZP122_has_ascribed_dimension/crm:P90_has_value ?confidence }
-        }
-      }
+    query='SELECT (COUNT(DISTINCT ?result) AS ?total) (COUNT(DISTINCT ?value) AS ?types) WHERE {
+      [[> pipeline-result-values]]
     }'
     template="{{> template}}"
   >
     <template id="template">
-      {{#each bindings}}
-        <div class="prov-meta-row"><span class="prov-meta-key color-secondary">Total</span><span class="prov-meta-value">{{total.value}}</span></div>
-        <div class="prov-meta-row"><span class="prov-meta-key color-secondary">Avg confidence</span><span class="prov-meta-value">{{avg.value}}</span></div>
-        <div class="prov-meta-row"><span class="prov-meta-key color-secondary">Max confidence</span><span class="prov-meta-value">{{max.value}}</span></div>
-        <div class="prov-meta-row"><span class="prov-meta-key color-secondary">Min confidence</span><span class="prov-meta-value">{{min.value}}</span></div>
-        <div class="prov-meta-row"><span class="prov-meta-key color-secondary">Values identified</span><span class="prov-meta-value">{{types.value}}</span></div>
-      {{/each}}
+      <div>
+        <div class="prov-meta-row"><span class="prov-meta-key color-secondary">Total</span><span class="prov-meta-value">{{bindings.0.total.value}}</span></div>
+        [[> pipeline-confidence-stats]]
+        <div class="prov-meta-row"><span class="prov-meta-key color-secondary">Values identified</span><span class="prov-meta-value">{{bindings.0.types.value}}</span></div>
+      </div>
+    </template>
+  </semantic-query>
+[[/inline]]
+
+[[#*inline "pipeline-result-values"]]
+  BIND(?? AS ?project)
+  ?result aaao:ZP42i_was_intentionally_initiated_by/crm:P9i_forms_part_of ?project ;
+    ?valueRel ?value .
+  ?valueRel rdfs:subPropertyOf* aaao:ZP2_ascribes_intentional_target .
+[[/inline]]
+
+[[#*inline "pipeline-confidence-stats"]]
+  <semantic-query
+    query='SELECT
+      (FLOOR(AVG(?confidence)*100)/100 AS ?avg)
+      (FLOOR(MIN(?confidence)*100)/100 AS ?min)
+      (FLOOR(MAX(?confidence)*100)/100 AS ?max)
+    WHERE {
+      [[> pipeline-result-values]]
+      ?result aaao:ZP122_has_ascribed_dimension/crm:P90_has_value ?confidence .
+    } GROUP BY ?project'
+    template="{{> template}}"
+  >
+    <template id="template">
+      <div>
+        <div class="prov-meta-row"><span class="prov-meta-key color-secondary">Avg confidence</span><span class="prov-meta-value">{{bindings.0.avg.value}}</span></div>
+        <div class="prov-meta-row"><span class="prov-meta-key color-secondary">Max confidence</span><span class="prov-meta-value">{{bindings.0.max.value}}</span></div>
+        <div class="prov-meta-row"><span class="prov-meta-key color-secondary">Min confidence</span><span class="prov-meta-value">{{bindings.0.min.value}}</span></div>
+      </div>
     </template>
   </semantic-query>
 [[/inline]]
@@ -113,11 +124,14 @@
     template="{{> template}}"
   >
     <template id="template">
-      {{#each bindings}}
-        <div class="prov-description-container">
-          [[> ardeah:markdown-formatting text="{{desc.value}}"]]
-        </div>
-      {{/each}}
+      <div class="prov-section">
+        <div class="prov-overline">Description</div>
+        {{#each bindings}}
+          <div class="prov-description-container">
+            [[> ardeah:markdown-formatting text="{{desc.value}}"]]
+          </div>
+        {{/each}}
+      </div>
     </template>
   </semantic-query>
 [[/inline]]

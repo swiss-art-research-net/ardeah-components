@@ -24,12 +24,14 @@
         ?step crm:P9i_forms_part_of [[> project-ref]] .
       }
     }
+    BIND([[> project-ref]] AS ?project)
     OPTIONAL {
-      SELECT (FLOOR(AVG(xsd:decimal(?confidence)) * 1000) / 10 AS ?overallAvg) WHERE {
+      SELECT ?project (FLOOR(AVG(xsd:decimal(?confidence)) * 1000) / 10 AS ?overallAvg) WHERE {
+        BIND([[> project-ref]] AS ?project)
         ?result aaao:ZP42i_was_intentionally_initiated_by ?step ;
           aaao:ZP122_has_ascribed_dimension/crm:P90_has_value ?confidence .
-        ?step crm:P9i_forms_part_of [[> project-ref]] .
-      }
+        ?step crm:P9i_forms_part_of ?project .
+      } GROUP BY ?project
     }
   }'
   template="{{> template}}"
