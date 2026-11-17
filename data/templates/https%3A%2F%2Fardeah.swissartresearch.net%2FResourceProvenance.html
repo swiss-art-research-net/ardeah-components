@@ -1,10 +1,11 @@
 <div class="prov-view prov-view--resource">
   <semantic-query
-    query='SELECT ?result ?type ?value ?conf ?project WHERE {
+    query='SELECT ?result ?type ?valueRel ?value ?conf ?project WHERE {
       [[> ardeah:queryPipelineResultsForResource subject="??"]]
       ?result a ?type ;
         ?valueRel ?value ;
         aaao:ZP42i_was_intentionally_initiated_by/crm:P9i_forms_part_of ?project .
+      ?type rdfs:subClassOf* aaao:ZE1_Institutional_Fact .
       ?valueRel rdfs:subPropertyOf* aaao:ZP2_ascribes_intentional_target .
       OPTIONAL { ?result aaao:ZP122_has_ascribed_dimension/crm:P90_has_value ?confRaw }
       BIND(FLOOR(xsd:decimal(?confRaw)*1000)/10 AS ?conf)
@@ -31,9 +32,7 @@
             <semantic-context bindings='{"result": "{{result.value}}"}'>
               [[> result-meta]]
             </semantic-context>
-            <div class="prov-card-inset">
-              [[> value-list]]
-            </div>
+            [[> value-list]]
           </div>
         {{/each}}
       </div>
@@ -120,14 +119,10 @@
 
 [[#*inline "value-list"]]
   <semantic-query
-    query='[[> ardeah:queryValueDistributionForProject project="<{{project.value}}>" currentValue="<{{value.value}}>"]]'
+    query='[[> ardeah:queryValueDistributionForProject project="<{{project.value}}>" assertionType="<{{type.value}}>" relationship="<{{valueRel.value}}>" currentValue="<{{value.value}}>"]]'
     template="{{> template}}"
   >
     <template id="template">
-      <div class="prov-inset-head">
-        <span class="prov-overline"><mp-label iri="{{bindings.0.valueRel.value}}"></mp-label></span>
-        <span class="prov-inset-note color-secondary">{{bindings.0.total.value}} results | {{bindings.0.nValues.value}} values</span>
-      </div>
       [[> ardeah:ValueDistribution]]
     </template>
   </semantic-query>

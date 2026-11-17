@@ -1,16 +1,24 @@
 <div class="prov-card panel panel-default">
   [[> ardeah:PipelineSummary projectIri="??"]]
   <semantic-query
-    query='[[> ardeah:queryValueDistributionForProject project="??"]]'
-    template="{{> values-template}}"
+    query='SELECT DISTINCT ?project ?assertionType ?valueRel WHERE {
+      [[> ardeah:queryAssignedValuesForProject project="??" assertionType="?assertionType" relationship="?valueRel"]]
+      BIND(?? AS ?project)
+    } ORDER BY ?assertionType ?valueRel'
+    template="{{> groups}}"
   >
-    <template id="values-template">
-      <div class="prov-card-inset">
-        <div class="prov-inset-head">
-          <span class="prov-overline"><mp-label iri="{{bindings.0.valueRel.value}}"></mp-label></span>
-          <span class="prov-inset-note color-secondary">{{bindings.0.nValues.value}} values</span>
-        </div>
-        [[> ardeah:ValueDistribution showAverage="true"]]
+    <template id="groups">
+      <div class="prov-value-groups">
+        {{#each bindings}}
+          <semantic-query
+            query='[[> ardeah:queryValueDistributionForProject project="<{{project.value}}>" assertionType="<{{assertionType.value}}>" relationship="<{{valueRel.value}}>"]]'
+            template="{{> values}}"
+          >
+            <template id="values">
+              [[> ardeah:ValueDistribution showAverage="true"]]
+            </template>
+          </semantic-query>
+        {{/each}}
       </div>
     </template>
   </semantic-query>

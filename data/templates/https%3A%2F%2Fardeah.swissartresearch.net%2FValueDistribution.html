@@ -1,17 +1,27 @@
-<div class="prov-value-distribution [[#if showAverage]]prov-value-distribution-with-average[[/if]]">
-  {{#each bindings}}
-    <semantic-link class="prov-value-row {{#ifCond isCurrent.value '==' 'true'}}prov-value-row-current{{/ifCond}}" iri="[[resolvePrefix 'ardeah:browseResults']]" urlqueryparam-pipeline="{{project.value}}" urlqueryparam-rel="{{valueRel.value}}" urlqueryparam-value="{{value.value}}">
-      <span class="prov-value-name"><mp-label iri="{{value.value}}"></mp-label></span>
-      <span class="prov-bar prov-bar-dark">
-        <span class="prov-bar-fill" style="width: {{w.value}}%"></span>
-      </span>
-      <span class="prov-value-count">{{count.value}}</span>
-      [[#if showAverage]]
-        <span class="prov-value-average color-secondary">{{avg.value}}%</span>
-      [[/if]]
-    </semantic-link>
-  {{/each}}
-  {{#ifCond bindings.0.hasMore.value '==' 'true'}}
-    <semantic-link class="prov-action prov-inset-note color-secondary" iri="[[resolvePrefix 'ardeah:browseResults']]" urlqueryparam-pipeline="{{bindings.0.project.value}}">{{bindings.0.more.value}} more values [[> ardeah:Arrow]]</semantic-link>
-  {{/ifCond}}
+<div>
+  <div class="prov-step-head">
+    <h3 class="h4 prov-step-title">
+      <mp-label iri="{{bindings.0.assertionType.value}}"></mp-label>
+      | <mp-label iri="{{bindings.0.valueRel.value}}"></mp-label>
+    </h3>
+    <span class="prov-inset-note color-secondary">
+      {{bindings.0.nValues.value}} value{{#ifCond bindings.0.nValues.value '>' 1}}s{{/ifCond}}
+    </span>
+  </div>
+  <div class="prov-card-inset prov-section">
+    <div class="prov-value-distribution [[#if showAverage]]prov-value-distribution-with-average[[/if]]">
+      {{#each bindings}}
+        <div class="prov-value-row {{#ifCond isCurrent.value '==' 'true'}}prov-value-row-current{{/ifCond}}">
+          <span class="prov-value-name"><mp-label iri="{{value.value}}"></mp-label></span>
+          <span class="prov-bar prov-bar-dark">
+            <span class="prov-bar-fill" style="width: {{w.value}}%"></span>
+          </span>
+          <span class="prov-value-count">{{count.value}}</span>
+          [[#if showAverage]]
+            {{#if avg.value}}<span class="prov-value-average color-secondary">{{avg.value}}%</span>{{/if}}
+          [[/if]]
+        </div>
+      {{/each}}
+    </div>
+  </div>
 </div>

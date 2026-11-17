@@ -262,8 +262,8 @@
 
 .prov-value-row {
   display: grid;
-  grid-template-columns: minmax(0, 240px) minmax(80px, 1fr) 76px;
-  gap: 12px;
+  grid-template-columns: minmax(0, 1fr) minmax(40px, 80px) minmax(4ch, max-content);
+  gap: var(--prov-row-padding);
   align-items: center;
   padding: var(--prov-row-padding);
   border-bottom: 1px solid var(--prov-border-color);
@@ -272,28 +272,14 @@
 .prov-value-distribution {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: 30px;
+  column-gap: var(--prov-card-gap);
 }
 
 .prov-value-distribution-with-average .prov-value-row {
-  grid-template-columns: minmax(0, 240px) minmax(80px, 1fr) 76px 66px;
+  grid-template-columns: minmax(0, 1fr) minmax(40px, 80px) minmax(4ch, max-content) minmax(5ch, max-content);
 }
 
 .prov-value-row-current {
-  background: var(--prov-selected-surface);
-}
-
-a.prov-value-row,
-a.prov-value-row:hover {
-  color: inherit;
-  text-decoration: none;
-}
-
-.prov-value-row:hover {
-  background: var(--prov-hover-surface);
-}
-
-.prov-value-row-current:hover {
   background: var(--prov-selected-surface);
 }
 
@@ -419,6 +405,10 @@ a.prov-value-row:hover {
 
 .prov-section {
   padding-top: var(--prov-section-gap);
+}
+
+.prov-section,
+.prov-value-groups > * + * {
   border-top: 1px solid var(--prov-border-color);
 }
 
