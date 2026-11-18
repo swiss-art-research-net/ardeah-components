@@ -1,4 +1,4 @@
-SELECT ?assertionType ?valueRel ?value ?count ?avg ?w ?nValues [[#if currentValue]]?isCurrent[[/if]] WHERE {
+SELECT ?assertionType ?valueRel ?value ?count ?avg ?w ?nValues [[#if currentAssertion]]?isCurrent[[/if]] WHERE {
   {
     SELECT (MAX(?valueCount) AS ?maxCount) (COUNT(*) AS ?nValues) WHERE {
       {
@@ -24,7 +24,7 @@ SELECT ?assertionType ?valueRel ?value ?count ?avg ?w ?nValues [[#if currentValu
   BIND([[assertionType]] AS ?assertionType)
   BIND([[relationship]] AS ?valueRel)
   BIND(ROUND(?count * 1000 / ?maxCount) / 10 AS ?w)
-  [[#if currentValue]]
-    BIND(?value = [[currentValue]] AS ?isCurrent)
+  [[#if currentAssertion]]
+    BIND(EXISTS { [[currentAssertion]] [[relationship]] ?value } AS ?isCurrent)
   [[/if]]
 } ORDER BY DESC(?count) ?value

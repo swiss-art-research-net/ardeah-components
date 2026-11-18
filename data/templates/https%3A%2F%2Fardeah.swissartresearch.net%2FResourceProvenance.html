@@ -1,104 +1,165 @@
 <div class="prov-view prov-view--resource">
   <semantic-query
-    query='SELECT ?result ?type ?valueRel ?value ?conf ?project WHERE {
-      [[> ardeah:queryPipelineResultsForResource subject="??"]]
-      ?result a ?type ;
-        ?valueRel ?value ;
-        aaao:ZP42i_was_intentionally_initiated_by/crm:P9i_forms_part_of ?project .
-      ?type rdfs:subClassOf* aaao:ZE1_Institutional_Fact .
-      ?valueRel rdfs:subPropertyOf* aaao:ZP2_ascribes_intentional_target .
-      OPTIONAL { ?result aaao:ZP122_has_ascribed_dimension/crm:P90_has_value ?confRaw }
-      BIND(FLOOR(xsd:decimal(?confRaw)*1000)/10 AS ?conf)
-    }'
+    query='SELECT DISTINCT ?result ?type ?step ?project ?heading WHERE {
+      [[> ardeah:queryResourceAssertions]]
+      OPTIONAL {
+        [[> ardeah:queryAssertionActivity]]
+        OPTIONAL { ?step crm:P9i_forms_part_of ?project }
+      }
+      BIND(COALESCE(?project, ?type) AS ?heading)
+    } ORDER BY ?result DESC(BOUND(?project)) DESC(BOUND(?step)) ?heading ?type'
     template="{{> results}}"
   >
     <template id="results">
       <div>
         {{#each bindings}}
-          <div class="prov-heading-row">
-            <h2 class="prov-section-title"><mp-label iri="{{project.value}}"></mp-label></h2>
-            <span class="prov-type-label color-secondary text-s"><mp-label iri="{{type.value}}"></mp-label></span>
-          </div>
-          <div class="prov-card panel panel-default">
-            <div class="prov-result-head">
-              <semantic-context bindings='{"result": "{{result.value}}"}'>
-                [[> result-description]]
-              </semantic-context>
-              <div class="prov-actions">
-                <semantic-link class="prov-action btn btn-primary" iri="[[resolvePrefix 'ardeah:browseResults']]" urlqueryparam-pipeline="{{project.value}}">Browse results [[> ardeah:Arrow]]</semantic-link>
-                <semantic-link class="prov-action btn btn-default" iri="{{project.value}}">Pipeline provenance [[> ardeah:Arrow]]</semantic-link>
+          {{#bind previous=(lookup ../bindings (minus @index 1))}}
+            {{#unless (eq result.value previous.result.value)}}
+              <div class="prov-heading-row">
+                <h2 class="prov-section-title"><mp-label iri="{{heading.value}}"></mp-label></h2>
+                {{#ifCond heading.value "!=" type.value}}
+                  <span class="prov-type-label color-secondary text-s"><mp-label iri="{{type.value}}"></mp-label></span>
+                {{/ifCond}}
               </div>
-            </div>
-            <semantic-context bindings='{"result": "{{result.value}}"}'>
-              [[> result-meta]]
-            </semantic-context>
-            [[> value-list]]
-          </div>
+              <div class="prov-card panel panel-default">
+                <semantic-context bindings='{"result": "{{result.value}}"}'>
+                  <div>
+                    [[> result-header]]
+                    [[> result-meta]]
+                    {{#if project.value}}
+                      [[> value-list]]
+                    {{/if}}
+                  </div>
+                </semantic-context>
+              </div>
+            {{/unless}}
+          {{/bind}}
         {{/each}}
       </div>
     </template>
   </semantic-query>
 </div>
 
-[[#*inline "result-description"]]
+[[#*inline "result-header"]]
   <semantic-query
-    query='SELECT ?desc WHERE {
-      ?result crm:P67i_is_referred_to_by/crm:P190_has_symbolic_content ?desc .
-    }'
+    query='SELECT DISTINCT ?desc ?headerProject WHERE {
+      { ?result crm:P67i_is_referred_to_by/crm:P190_has_symbolic_content ?desc }
+      UNION
+      { VALUES ?headerProject { {{#if project.value}}<{{project.value}}>{{/if}} } }
+    } ORDER BY DESC(BOUND(?headerProject))'
     template="{{> template}}"
   >
     <template id="template">
-      {{#each bindings}}
-        <div class="prov-description-container">
-          [[> ardeah:markdown-formatting text="{{desc.value}}"]]
-        </div>
-      {{/each}}
+      <div class="prov-result-head">
+        {{#each bindings}}
+          {{#if desc.value}}
+            <div class="prov-description-container">
+              [[> ardeah:markdown-formatting text="{{desc.value}}"]]
+            </div>
+          {{/if}}
+        {{/each}}
+        {{#if bindings.0.headerProject.value}}
+          <div class="prov-actions">
+            <semantic-link class="prov-action btn btn-primary" iri="[[resolvePrefix 'ardeah:browseResults']]" urlqueryparam-pipeline="{{bindings.0.headerProject.value}}">Browse results [[> ardeah:Arrow]]</semantic-link>
+            <semantic-link class="prov-action btn btn-default" iri="{{bindings.0.headerProject.value}}">Pipeline provenance [[> ardeah:Arrow]]</semantic-link>
+          </div>
+        {{/if}}
+      </div>
     </template>
   </semantic-query>
 [[/inline]]
 
 [[#*inline "result-meta"]]
   <semantic-query
-    query='SELECT ?valueRel ?value ?conf ?step ?project ?actorName ?timeSpan ?begin ?end (GROUP_CONCAT(DISTINCT ?inputName; separator=", ") AS ?inputs) WHERE {
-      ?result ?valueRel ?value ;
-        aaao:ZP42i_was_intentionally_initiated_by ?step .
-      ?valueRel rdfs:subPropertyOf* aaao:ZP2_ascribes_intentional_target .
-      ?step crm:P9i_forms_part_of ?project .
-      [[> ardeah:TimeSpan subject="?result"]]
-      OPTIONAL { ?result aaao:ZP122_has_ascribed_dimension/crm:P90_has_value ?confRaw }
-      OPTIONAL {
-        ?step crmdig:L10_had_input ?input .
-        ?input crm:P1_is_identified_by ?app .
-        ?app a crm:E33_E41_Linguistic_Appellation ; crm:P190_has_symbolic_content ?inputName .
+    query='SELECT ?subjectProperty ?assertedSubject ?targetProperty ?target ?relationship
+      ?conf ?step ?project ?actorName ?timeSpan ?begin ?end
+      (GROUP_CONCAT(DISTINCT ?inputName; separator=", ") AS ?inputs) WHERE {
+      {
+        ?result ?subjectProperty ?assertedSubject .
+        ?subjectProperty rdfs:subPropertyOf* aaao:ZP1_has_intentional_subject .
+        FILTER(?assertedSubject != ??)
       }
-      OPTIONAL { ?project crm:P01i_is_domain_of/crm:P02_has_range/crm:P1_is_identified_by/crm:P190_has_symbolic_content ?actorName }
-      BIND(FLOOR(xsd:decimal(?confRaw)*1000)/10 AS ?conf)
-    } GROUP BY ?valueRel ?value ?conf ?step ?project ?actorName ?timeSpan ?begin ?end'
+      UNION
+      {
+        ?result ?targetProperty ?target .
+        ?targetProperty rdfs:subPropertyOf* aaao:ZP2_ascribes_intentional_target .
+      }
+      UNION
+      {
+        ?result ?relationshipProperty ?relationship .
+        ?relationshipProperty rdfs:subPropertyOf* aaao:ZP3_ascribes_intentional_relation .
+      }
+      UNION
+      {
+        [[> ardeah:TimeSpan subject="?result"]]
+        OPTIONAL { ?result aaao:ZP122_has_ascribed_dimension/crm:P90_has_value ?confRaw }
+        OPTIONAL {
+          [[> ardeah:queryAssertionActivity]]
+          OPTIONAL {
+            ?step crmdig:L10_had_input ?input .
+            ?input crm:P1_is_identified_by ?app .
+            ?app a crm:E33_E41_Linguistic_Appellation ; crm:P190_has_symbolic_content ?inputName .
+          }
+          OPTIONAL {
+            ?step crm:P9i_forms_part_of ?project .
+            OPTIONAL { ?project crm:P01i_is_domain_of/crm:P02_has_range/crm:P1_is_identified_by/crm:P190_has_symbolic_content ?actorName }
+          }
+        }
+        BIND(FLOOR(xsd:decimal(?confRaw)*1000)/10 AS ?conf)
+        FILTER(BOUND(?conf) || BOUND(?step) || BOUND(?begin) || BOUND(?end))
+      }
+    } GROUP BY ?subjectProperty ?assertedSubject ?targetProperty ?target ?relationship
+      ?conf ?step ?project ?actorName ?timeSpan ?begin ?end
+      ORDER BY DESC(BOUND(?assertedSubject)) DESC(BOUND(?target)) DESC(BOUND(?relationship)) ?assertedSubject ?target ?relationship'
     template="{{> template}}"
   >
     <template id="template">
-      {{#each bindings}}
-        <div class="prov-meta">
-          <div class="prov-meta-row">
-            <span class="prov-meta-key color-secondary"><mp-label iri="{{valueRel.value}}"></mp-label></span>
-            <span class="prov-meta-value"><mp-label iri="{{value.value}}"></mp-label></span>
-          </div>
+      <div class="prov-meta">
+        {{#each bindings}}
+          {{#if assertedSubject.value}}
+            <div class="prov-meta-row">
+              <span class="prov-meta-key color-secondary"><mp-label iri="{{subjectProperty.value}}"></mp-label></span>
+              <span class="prov-meta-value"><semantic-link iri="{{assertedSubject.value}}"></semantic-link></span>
+            </div>
+          {{/if}}
+          {{#if target.value}}
+            <div class="prov-meta-row">
+              <span class="prov-meta-key color-secondary"><mp-label iri="{{targetProperty.value}}"></mp-label></span>
+              <span class="prov-meta-value"><mp-label iri="{{target.value}}"></mp-label></span>
+            </div>
+          {{/if}}
+          {{#if relationship.value}}
+            <div class="prov-meta-row">
+              <span class="prov-meta-key color-secondary">Relationship</span>
+              <span class="prov-meta-value"><mp-label iri="{{relationship.value}}"></mp-label></span>
+            </div>
+          {{/if}}
           {{#if conf.value}}
             <div class="prov-meta-row">
               <span class="prov-meta-key color-secondary">Confidence</span>
               <span class="prov-meta-value prov-meta-value-mono">{{conf.value}}%</span>
             </div>
           {{/if}}
-          <div class="prov-meta-row">
-            <span class="prov-meta-key color-secondary">Input</span>
-            <span class="prov-meta-value prov-meta-value-mono">{{inputs.value}}</span>
-          </div>
-          <div class="prov-meta-row">
-            <span class="prov-meta-key color-secondary">Pipeline</span>
-            <span class="prov-meta-value">
-              <semantic-link class="prov-action" iri="{{project.value}}"><mp-label iri="{{project.value}}"></mp-label> [[> ardeah:Arrow]]</semantic-link>
-            </span>
-          </div>
+          {{#if inputs.value}}
+            <div class="prov-meta-row">
+              <span class="prov-meta-key color-secondary">Input</span>
+              <span class="prov-meta-value prov-meta-value-mono">{{inputs.value}}</span>
+            </div>
+          {{/if}}
+          {{#if step.value}}
+            <div class="prov-meta-row">
+              <span class="prov-meta-key color-secondary">Producing activity</span>
+              <span class="prov-meta-value"><mp-label iri="{{step.value}}"></mp-label></span>
+            </div>
+          {{/if}}
+          {{#if project.value}}
+            <div class="prov-meta-row">
+              <span class="prov-meta-key color-secondary">Pipeline</span>
+              <span class="prov-meta-value">
+                <semantic-link class="prov-action" iri="{{project.value}}"><mp-label iri="{{project.value}}"></mp-label> [[> ardeah:Arrow]]</semantic-link>
+              </span>
+            </div>
+          {{/if}}
           {{#if actorName.value}}
             <div class="prov-meta-row">
               <span class="prov-meta-key color-secondary">Carried out by</span>
@@ -111,19 +172,38 @@
               <div class="prov-meta-value">[[> ardeah:TimeSpan]]</div>
             </div>
           {{/ifCond}}
-        </div>
-      {{/each}}
+        {{/each}}
+      </div>
     </template>
   </semantic-query>
 [[/inline]]
 
 [[#*inline "value-list"]]
   <semantic-query
-    query='[[> ardeah:queryValueDistributionForProject project="<{{project.value}}>" assertionType="<{{type.value}}>" relationship="<{{valueRel.value}}>" currentValue="<{{value.value}}>"]]'
+    query='SELECT DISTINCT ?assertion ?type ?project ?valueRel WHERE {
+      ?result a ?type ;
+        ?valueRel ?value .
+      ?type rdfs:subClassOf* aaao:ZE1_Institutional_Fact .
+      ?valueRel rdfs:subPropertyOf* aaao:ZP2_ascribes_intentional_target .
+      [[> ardeah:queryAssertionActivity]]
+      ?step crm:P9i_forms_part_of ?project .
+      BIND(?result AS ?assertion)
+    }'
     template="{{> template}}"
   >
     <template id="template">
-      [[> ardeah:ValueDistribution]]
+      <div>
+        {{#each bindings}}
+          <semantic-query
+            query='[[> ardeah:queryValueDistributionForProject project="<{{project.value}}>" assertionType="<{{type.value}}>" relationship="<{{valueRel.value}}>" currentAssertion="<{{assertion.value}}>"]]'
+            template="{{> distribution}}"
+          >
+            <template id="distribution">
+              [[> ardeah:ValueDistribution]]
+            </template>
+          </semantic-query>
+        {{/each}}
+      </div>
     </template>
   </semantic-query>
 [[/inline]]

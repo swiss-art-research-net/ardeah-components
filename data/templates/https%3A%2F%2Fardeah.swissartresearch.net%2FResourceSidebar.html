@@ -4,11 +4,11 @@
     <h1 class="prov-page-title"><mp-label iri="[[this]]"></mp-label></h1>
   </div>
   <semantic-query
-    query='SELECT ?type ?value ?conf ?band ?dim WHERE {
-      [[> ardeah:queryPipelineResultsForResource subject="??"]]
-      ?result a ?type ;
-        ?valueRel ?value .
+    query='SELECT DISTINCT ?result ?type ?value ?conf ?band ?dim WHERE {
+      [[> ardeah:queryResourceAssertions]]
+      ?result ?valueRel ?value .
       ?valueRel rdfs:subPropertyOf* aaao:ZP2_ascribes_intentional_target .
+      FILTER(?value != ??)
       OPTIONAL {
         ?result aaao:ZP122_has_ascribed_dimension ?dim .
         ?dim crm:P90_has_value ?confRaw .
@@ -38,7 +38,8 @@
 
   <semantic-query
     query='SELECT DISTINCT ?project WHERE {
-      [[> ardeah:queryPipelineResultsForResource subject="??"]]
+      [[> ardeah:queryResourceAssertions]]
+      [[> ardeah:queryAssertionActivity]]
       ?step crm:P9i_forms_part_of ?project .
     }'
     template="{{> template}}"
