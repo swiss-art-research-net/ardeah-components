@@ -1,9 +1,9 @@
 <div class="prov-view prov-view--resource">
   <semantic-query
     query='SELECT DISTINCT ?result ?type ?step ?project ?heading WHERE {
-      [[> ardeah:queryResourceAssertions]]
+      [[> provolone-viewer:queryResourceAssertions]]
       OPTIONAL {
-        [[> ardeah:queryAssertionActivity]]
+        [[> provolone-viewer:queryAssertionActivity]]
         OPTIONAL { ?step crm:P9i_forms_part_of ?project }
       }
       BIND(COALESCE(?project, ?type) AS ?heading)
@@ -54,14 +54,14 @@
         {{#each bindings}}
           {{#if desc.value}}
             <div class="prov-description-container">
-              [[> ardeah:markdown-formatting text="{{desc.value}}"]]
+              [[> provolone-viewer:markdown-formatting text="{{desc.value}}"]]
             </div>
           {{/if}}
         {{/each}}
         {{#if bindings.0.headerProject.value}}
           <div class="prov-actions">
-            <semantic-link class="prov-action btn btn-primary" iri="[[resolvePrefix 'ardeah:browseResults']]" urlqueryparam-pipeline="{{bindings.0.headerProject.value}}">Browse results [[> ardeah:Arrow]]</semantic-link>
-            <semantic-link class="prov-action btn btn-default" iri="{{bindings.0.headerProject.value}}">Pipeline provenance [[> ardeah:Arrow]]</semantic-link>
+            <semantic-link class="prov-action btn btn-primary" iri="[[resolvePrefix 'provolone-viewer:browseResults']]" urlqueryparam-pipeline="{{bindings.0.headerProject.value}}">Browse results [[> provolone-viewer:Arrow]]</semantic-link>
+            <semantic-link class="prov-action btn btn-default" iri="{{bindings.0.headerProject.value}}">Pipeline provenance [[> provolone-viewer:Arrow]]</semantic-link>
           </div>
         {{/if}}
       </div>
@@ -91,10 +91,10 @@
       }
       UNION
       {
-        [[> ardeah:TimeSpan subject="?result"]]
+        [[> provolone-viewer:TimeSpan subject="?result"]]
         OPTIONAL { ?result aaao:ZP122_has_ascribed_dimension/crm:P90_has_value ?confRaw }
         OPTIONAL {
-          [[> ardeah:queryAssertionActivity]]
+          [[> provolone-viewer:queryAssertionActivity]]
           OPTIONAL {
             ?step crmdig:L10_had_input ?input .
             ?input crm:P1_is_identified_by ?app .
@@ -156,7 +156,7 @@
             <div class="prov-meta-row">
               <span class="prov-meta-key color-secondary">Pipeline</span>
               <span class="prov-meta-value">
-                <semantic-link class="prov-action" iri="{{project.value}}"><mp-label iri="{{project.value}}"></mp-label> [[> ardeah:Arrow]]</semantic-link>
+                <semantic-link class="prov-action" iri="{{project.value}}"><mp-label iri="{{project.value}}"></mp-label> [[> provolone-viewer:Arrow]]</semantic-link>
               </span>
             </div>
           {{/if}}
@@ -169,7 +169,7 @@
           {{#ifCond begin.value "||" end.value}}
             <div class="prov-meta-row">
               <span class="prov-meta-key color-secondary">Time span</span>
-              <div class="prov-meta-value">[[> ardeah:TimeSpan]]</div>
+              <div class="prov-meta-value">[[> provolone-viewer:TimeSpan]]</div>
             </div>
           {{/ifCond}}
         {{/each}}
@@ -185,7 +185,7 @@
         ?valueRel ?value .
       ?type rdfs:subClassOf* aaao:ZE1_Institutional_Fact .
       ?valueRel rdfs:subPropertyOf* aaao:ZP2_ascribes_intentional_target .
-      [[> ardeah:queryAssertionActivity]]
+      [[> provolone-viewer:queryAssertionActivity]]
       ?step crm:P9i_forms_part_of ?project .
       BIND(?result AS ?assertion)
     }'
@@ -195,11 +195,11 @@
       <div>
         {{#each bindings}}
           <semantic-query
-            query='[[> ardeah:queryValueDistributionForProject project="<{{project.value}}>" assertionType="<{{type.value}}>" relationship="<{{valueRel.value}}>" currentAssertion="<{{assertion.value}}>"]]'
+            query='[[> provolone-viewer:queryValueDistributionForProject project="<{{project.value}}>" assertionType="<{{type.value}}>" relationship="<{{valueRel.value}}>" currentAssertion="<{{assertion.value}}>"]]'
             template="{{> distribution}}"
           >
             <template id="distribution">
-              [[> ardeah:ValueDistribution]]
+              [[> provolone-viewer:ValueDistribution]]
             </template>
           </semantic-query>
         {{/each}}

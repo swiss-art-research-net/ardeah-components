@@ -3,7 +3,7 @@ SELECT ?assertionType ?valueRel ?value ?count ?avg ?w ?nValues [[#if currentAsse
     SELECT (MAX(?valueCount) AS ?maxCount) (COUNT(*) AS ?nValues) WHERE {
       {
         SELECT ?value (COUNT(DISTINCT ?assertion) AS ?valueCount) WHERE {
-          [[> ardeah:queryAssignedValuesForProject]]
+          [[> provolone-viewer:queryAssignedValuesForProject]]
         } GROUP BY ?value
       }
     }
@@ -13,7 +13,7 @@ SELECT ?assertionType ?valueRel ?value ?count ?avg ?w ?nValues [[#if currentAsse
       (COUNT(DISTINCT ?assertion) AS ?count)
       (FLOOR(AVG(xsd:decimal(?confidence)) * 1000) / 10 AS ?avg)
     WHERE {
-      [[> ardeah:queryAssignedValuesForProject]]
+      [[> provolone-viewer:queryAssignedValuesForProject]]
       OPTIONAL {
         ?assertion aaao:ZP122_has_ascribed_dimension/crm:P90_has_value ?confidence .
       }

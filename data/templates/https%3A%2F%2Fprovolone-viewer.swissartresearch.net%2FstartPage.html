@@ -1,7 +1,7 @@
 <div class="prov-view prov-view--start prov-layout-main">
   <div class="prov-heading-row prov-start-head">
     <h1 class="prov-page-title">AI pipeline results</h1>
-    <semantic-link class="prov-action btn btn-primary" iri="[[resolvePrefix 'ardeah:browseResults']]">Browse all results [[> ardeah:Arrow]]</semantic-link>
+    <semantic-link class="prov-action btn btn-primary" iri="[[resolvePrefix 'provolone-viewer:browseResults']]">Browse all results [[> provolone-viewer:Arrow]]</semantic-link>
   </div>
 
   <h2 class="prov-section-title">Pipelines</h2>
@@ -9,20 +9,20 @@
 
   <div class="prov-heading-row prov-start-section-head">
     <h2 class="prov-section-title">Sample results</h2>
-    <semantic-link class="prov-action" iri="[[resolvePrefix 'ardeah:browseResults']]">Browse all results [[> ardeah:Arrow]]</semantic-link>
+    <semantic-link class="prov-action" iri="[[resolvePrefix 'provolone-viewer:browseResults']]">Browse all results [[> provolone-viewer:Arrow]]</semantic-link>
   </div>
   <semantic-query
     query='SELECT DISTINCT ?subject WHERE {
-      { [[> ardeah:queryPipelineResultsForResource subject="?subject"]] }
+      { [[> provolone-viewer:queryPipelineResultsForResource subject="?subject"]] }
       UNION
-      { [[> ardeah:queryPipelineMeasurementsForResource subject="?subject"]] }
+      { [[> provolone-viewer:queryPipelineMeasurementsForResource subject="?subject"]] }
     } LIMIT 4'
     template="{{> samples}}"
   >
     <template id="samples">
       <div class="prov-start-samples">
         {{#each bindings}}
-          {{> ardeah:ResultCard iri=subject.value}}
+          {{> provolone-viewer:ResultCard iri=subject.value}}
         {{/each}}
       </div>
     </template>
@@ -43,18 +43,18 @@
           <div class="prov-card panel panel-default prov-start-pipeline">
             <div class="prov-start-pipeline-head">
               <div class="prov-start-pipeline-main">
-                [[> ardeah:ResourceType subject="<{{project.value}}>"]]
+                [[> provolone-viewer:ResourceType subject="<{{project.value}}>"]]
                 <semantic-link class="h5 prov-card-title" iri="{{project.value}}"><mp-label iri="{{project.value}}"></mp-label></semantic-link>
                 {{#if desc.value}}
                   <p class="prov-start-pipeline-desc color-secondary">{{desc.value}}</p>
                 {{/if}}
               </div>
               <div class="prov-actions prov-start-pipeline-actions">
-                <semantic-link class="prov-action btn btn-default" iri="[[resolvePrefix 'ardeah:browseResults']]" urlqueryparam-pipeline="{{project.value}}">Browse results [[> ardeah:Arrow]]</semantic-link>
-                <semantic-link class="prov-action btn btn-primary" iri="{{project.value}}">Pipeline provenance [[> ardeah:Arrow]]</semantic-link>
+                <semantic-link class="prov-action btn btn-default" iri="[[resolvePrefix 'provolone-viewer:browseResults']]" urlqueryparam-pipeline="{{project.value}}">Browse results [[> provolone-viewer:Arrow]]</semantic-link>
+                <semantic-link class="prov-action btn btn-primary" iri="{{project.value}}">Pipeline provenance [[> provolone-viewer:Arrow]]</semantic-link>
               </div>
             </div>
-            {{> ardeah:PipelineSummary project=project.value}}
+            {{> provolone-viewer:PipelineSummary project=project.value}}
           </div>
         {{/each}}
       </div>

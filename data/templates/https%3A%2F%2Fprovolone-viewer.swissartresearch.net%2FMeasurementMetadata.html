@@ -1,9 +1,9 @@
 <semantic-query
   query='SELECT DISTINCT ?measurement ?measurementType ?value ?unit WHERE {
     {{#if browse}}
-      [[> ardeah:queryBrowseMeasurements subject="<{{iri}}>"]]
+      [[> provolone-viewer:queryBrowseMeasurements subject="<{{iri}}>"]]
     {{else}}
-      [[> ardeah:queryPipelineMeasurementsForResource subject="<{{iri}}>"]]
+      [[> provolone-viewer:queryPipelineMeasurementsForResource subject="<{{iri}}>"]]
     {{/if}}
     OPTIONAL { ?measurement crm:P2_has_type ?measurementType }
     OPTIONAL { ?measurement crm:P90_has_value ?value }

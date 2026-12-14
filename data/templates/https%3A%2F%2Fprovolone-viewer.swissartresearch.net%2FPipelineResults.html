@@ -1,8 +1,8 @@
 <div class="prov-card panel panel-default">
-  [[> ardeah:PipelineSummary projectIri="??"]]
+  [[> provolone-viewer:PipelineSummary projectIri="??"]]
   <semantic-query
     query='SELECT DISTINCT ?project ?assertionType ?valueRel WHERE {
-      [[> ardeah:queryAssignedValuesForProject project="??" assertionType="?assertionType" relationship="?valueRel"]]
+      [[> provolone-viewer:queryAssignedValuesForProject project="??" assertionType="?assertionType" relationship="?valueRel"]]
       BIND(?? AS ?project)
     } ORDER BY ?assertionType ?valueRel'
     template="{{> groups}}"
@@ -11,11 +11,11 @@
       <div class="prov-value-groups">
         {{#each bindings}}
           <semantic-query
-            query='[[> ardeah:queryValueDistributionForProject project="<{{project.value}}>" assertionType="<{{assertionType.value}}>" relationship="<{{valueRel.value}}>"]]'
+            query='[[> provolone-viewer:queryValueDistributionForProject project="<{{project.value}}>" assertionType="<{{assertionType.value}}>" relationship="<{{valueRel.value}}>"]]'
             template="{{> values}}"
           >
             <template id="values">
-              [[> ardeah:ValueDistribution showAverage="true"]]
+              [[> provolone-viewer:ValueDistribution showAverage="true"]]
             </template>
           </semantic-query>
         {{/each}}

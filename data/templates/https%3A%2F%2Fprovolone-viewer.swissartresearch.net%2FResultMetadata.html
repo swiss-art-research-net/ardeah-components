@@ -1,7 +1,7 @@
 <semantic-query
   query="SELECT DISTINCT ?result ?valueRel ?value ?conf ?band WHERE {
     {{#if browse}}
-      [[> ardeah:queryBrowseAssertions subject='<{{iri}}>']]
+      [[> provolone-viewer:queryBrowseAssertions subject='<{{iri}}>']]
       VALUES ?targetProperty { aaao:ZP2_ascribes_intentional_target aaao:ZP77_ascribes_place }
     {{else}}
       ?result ?targetRel <{{iri}}> .

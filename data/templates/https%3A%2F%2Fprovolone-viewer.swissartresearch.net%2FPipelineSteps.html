@@ -25,7 +25,7 @@
 
 [[#*inline "pipeline-step-heading"]]
   <div class="prov-step-head-main">
-    [[> ardeah:ResourceType subject="<{{step.value}}>" badgeClass="prov-step-type"]]
+    [[> provolone-viewer:ResourceType subject="<{{step.value}}>" badgeClass="prov-step-type"]]
     <div class="h4 prov-step-title"><mp-label iri="{{step.value}}"></mp-label></div>
     [[> pipeline-step-desc]]
     <div class="prov-step-meta">
@@ -38,14 +38,14 @@
 [[#*inline "pipeline-step-time"]]
   <semantic-query
     query='SELECT DISTINCT ?begin ?end WHERE {
-      [[> ardeah:TimeSpan subject="?step"]]
+      [[> provolone-viewer:TimeSpan subject="?step"]]
     }'
     template="{{> template}}"
   >
     <template id="template">
       <div class="prov-step-time">
         {{#each bindings}}
-          [[> ardeah:TimeSpan]]
+          [[> provolone-viewer:TimeSpan]]
         {{/each}}
       </div>
     </template>
@@ -61,7 +61,7 @@
   >
     <template id="template">
       {{#each bindings}}
-        [[> ardeah:markdown-formatting text="{{desc.value}}"]]
+        [[> provolone-viewer:markdown-formatting text="{{desc.value}}"]]
       {{/each}}
     </template>
   </semantic-query>
@@ -159,10 +159,10 @@
 [[#*inline "pipeline-resource-card"]]
   <div class="prov-card prov-resource panel panel-default">
     <div class="prov-resource-header">
-      [[> ardeah:ResourceType subject="<{{resource.value}}>"]]
-      {{#if url.value}}<a class="prov-resource-link" href="{{url.value}}" target="_blank" rel="noopener noreferrer" aria-label="Open {{name.value}} in a new tab" title="Open resource in a new tab">[[> ardeah:Arrow]]</a>{{/if}}
+      [[> provolone-viewer:ResourceType subject="<{{resource.value}}>"]]
+      {{#if url.value}}<a class="prov-resource-link" href="{{url.value}}" target="_blank" rel="noopener noreferrer" aria-label="Open {{name.value}} in a new tab" title="Open resource in a new tab">[[> provolone-viewer:Arrow]]</a>{{/if}}
     </div>
     <div class="prov-resource-name">{{name.value}}</div>
-    {{#if desc.value}}[[> ardeah:markdown-formatting text="{{desc.value}}"]]{{/if}}
+    {{#if desc.value}}[[> provolone-viewer:markdown-formatting text="{{desc.value}}"]]{{/if}}
   </div>
 [[/inline]]

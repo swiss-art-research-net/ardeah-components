@@ -1,6 +1,6 @@
     <div class="[[#if sidebarClass]][[sidebarClass]][[else]]prov-layout-sidebar[[/if]]">
       <div>
-        [[> ardeah:ResourceType]]
+        [[> provolone-viewer:ResourceType]]
         <h1 class="prov-page-title"><mp-label iri="[[this]]"></mp-label></h1>
       </div>
 
@@ -12,7 +12,7 @@
       <div class="prov-section">
         <div class="prov-overline">Results</div>
         [[> pipeline-results-stats]]
-        <semantic-link class="prov-action btn btn-primary btn-block" iri="[[resolvePrefix 'ardeah:browseResults']]" urlqueryparam-pipeline="[[this]]">Browse results [[> ardeah:Arrow]]</semantic-link>
+        <semantic-link class="prov-action btn btn-primary btn-block" iri="[[resolvePrefix 'provolone-viewer:browseResults']]" urlqueryparam-pipeline="[[this]]">Browse results [[> provolone-viewer:Arrow]]</semantic-link>
       </div>
     </div>
 
@@ -59,7 +59,7 @@
           {{#ifCond isWebUrl.value "==" "true"}}
             <a class="prov-action prov-navlink" href="{{url.value}}" target="_blank" rel="noopener noreferrer">
               <span>{{url.value}}</span>
-              [[> ardeah:Arrow]]
+              [[> provolone-viewer:Arrow]]
             </a>
           {{else}}
             <div class="prov-navlink"><span>{{url.value}}</span></div>
@@ -128,7 +128,7 @@
         <div class="prov-overline">Description</div>
         {{#each bindings}}
           <div class="prov-description-container">
-            [[> ardeah:markdown-formatting text="{{desc.value}}"]]
+            [[> provolone-viewer:markdown-formatting text="{{desc.value}}"]]
           </div>
         {{/each}}
       </div>

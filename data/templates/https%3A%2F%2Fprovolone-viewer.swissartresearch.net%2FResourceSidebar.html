@@ -1,11 +1,11 @@
 <div class="prov-layout-sidebar">
   <div>
-    [[> ardeah:ResourceType]]
+    [[> provolone-viewer:ResourceType]]
     <h1 class="prov-page-title"><mp-label iri="[[this]]"></mp-label></h1>
   </div>
   <semantic-query
     query='SELECT DISTINCT ?result ?type ?value ?conf ?band ?dim WHERE {
-      [[> ardeah:queryResourceAssertions]]
+      [[> provolone-viewer:queryResourceAssertions]]
       ?result ?valueRel ?value .
       ?valueRel rdfs:subPropertyOf* aaao:ZP2_ascribes_intentional_target .
       FILTER(?value != ??)
@@ -38,8 +38,8 @@
 
   <semantic-query
     query='SELECT DISTINCT ?project WHERE {
-      [[> ardeah:queryResourceAssertions]]
-      [[> ardeah:queryAssertionActivity]]
+      [[> provolone-viewer:queryResourceAssertions]]
+      [[> provolone-viewer:queryAssertionActivity]]
       ?step crm:P9i_forms_part_of ?project .
     }'
     template="{{> template}}"
@@ -50,11 +50,11 @@
         {{#each bindings}}
           <semantic-link class="prov-action prov-navlink" iri="{{project.value}}">
             <span><mp-label iri="{{project.value}}"></mp-label></span>
-            [[> ardeah:Arrow]]
+            [[> provolone-viewer:Arrow]]
           </semantic-link>
-          <semantic-link class="prov-action prov-navlink" iri="[[resolvePrefix 'ardeah:browseResults']]" urlqueryparam-pipeline="{{project.value}}">
+          <semantic-link class="prov-action prov-navlink" iri="[[resolvePrefix 'provolone-viewer:browseResults']]" urlqueryparam-pipeline="{{project.value}}">
             <span>Browse results</span>
-            [[> ardeah:Arrow]]
+            [[> provolone-viewer:Arrow]]
           </semantic-link>
         {{/each}}
       </div>

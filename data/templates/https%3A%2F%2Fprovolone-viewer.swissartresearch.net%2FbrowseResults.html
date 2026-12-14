@@ -1,10 +1,10 @@
 <semantic-search
     id="ardeah-browse-results"
-    categories='[[> ardeah:searchCategories]]'
-    search-profile='[[> ardeah:searchProfile]]'
-    relations='[[> ardeah:searchRelations]]'
+    categories='[[> provolone-viewer:searchCategories]]'
+    search-profile='[[> provolone-viewer:searchProfile]]'
+    relations='[[> provolone-viewer:searchRelations]]'
     limit="1000"
-    preset-facets='[[> ardeah:presetFacets]]'
+    preset-facets='[[> provolone-viewer:presetFacets]]'
   >
     <div class="prov-view prov-view--browse prov-layout">
       <div class="prov-layout-sidebar">
@@ -26,7 +26,7 @@
               {{#each bindings}}
                 <semantic-link iri="{{pipeline.value}}" class="prov-action prov-navlink">
                   <mp-label iri="{{pipeline.value}}"></mp-label>
-                  [[> ardeah:Arrow]]
+                  [[> provolone-viewer:Arrow]]
                 </semantic-link>
               {{/each}}
             </template>
@@ -43,9 +43,9 @@
         <semantic-search-query-constant
           domain="<http://www.cidoc-crm.org/cidoc-crm/E1_CRM_Entity>"
           query='SELECT DISTINCT ?subject WHERE {
-            { [[> ardeah:queryBrowseAssertions subject="?subject"]] }
+            { [[> provolone-viewer:queryBrowseAssertions subject="?subject"]] }
             UNION
-            { [[> ardeah:queryBrowseMeasurements subject="?subject"]] }
+            { [[> provolone-viewer:queryBrowseMeasurements subject="?subject"]] }
           } LIMIT 1000'
         ></semantic-search-query-constant>
 
@@ -77,7 +77,7 @@
               number-of-displayed-rows="12"
             >
               <template id="card">
-                {{> ardeah:ResultCard iri=subject.value browse=true}}
+                {{> provolone-viewer:ResultCard iri=subject.value browse=true}}
               </template>
             </semantic-table>
           </semantic-search-result>
