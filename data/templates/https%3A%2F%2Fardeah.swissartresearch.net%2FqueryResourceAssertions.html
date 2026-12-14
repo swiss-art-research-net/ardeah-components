@@ -1,5 +1,12 @@
-?result ?resourcePredicate ?? ;
-  a ?type .
+?result a ?type .
 ?type rdfs:subClassOf* aaao:ZE1_Institutional_Fact .
-VALUES ?resourceRole { aaao:ZP1_has_intentional_subject aaao:ZP2_ascribes_intentional_target }
-?resourcePredicate rdfs:subPropertyOf* ?resourceRole .
+{
+  ?result ?resourcePredicate ?? .
+  VALUES ?resourceRole { aaao:ZP1_has_intentional_subject aaao:ZP2_ascribes_intentional_target }
+  ?resourcePredicate rdfs:subPropertyOf* ?resourceRole .
+}
+[[#if includeCreationPlace]]
+  UNION {
+    ?result aaao:ZP120_has_event_location_subject/crm:P94_has_created ?? .
+  }
+[[/if]]
