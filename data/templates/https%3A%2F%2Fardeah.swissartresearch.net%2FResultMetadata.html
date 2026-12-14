@@ -1,11 +1,17 @@
 <semantic-query
-  query="SELECT ?valueRel ?value ?conf ?band WHERE {
-    ?r ?targetRel <{{iri}}> .
-    ?targetRel rdfs:subPropertyOf* aaao:ZP1_has_intentional_subject .
-    ?r ?valueRel ?value .
-    ?valueRel rdfs:subPropertyOf* aaao:ZP2_ascribes_intentional_target .
+  query="SELECT DISTINCT ?result ?valueRel ?value ?conf ?band WHERE {
+    {{#if browse}}
+      [[> ardeah:queryBrowseAssertions subject='<{{iri}}>']]
+      VALUES ?targetProperty { aaao:ZP2_ascribes_intentional_target aaao:ZP77_ascribes_place }
+    {{else}}
+      ?result ?targetRel <{{iri}}> .
+      ?targetRel rdfs:subPropertyOf* aaao:ZP1_has_intentional_subject .
+      BIND(aaao:ZP2_ascribes_intentional_target AS ?targetProperty)
+    {{/if}}
+    ?result ?valueRel ?value .
+    ?valueRel rdfs:subPropertyOf* ?targetProperty .
     OPTIONAL {
-      ?r aaao:ZP122_has_ascribed_dimension/crm:P90_has_value ?confRaw .
+      ?result aaao:ZP122_has_ascribed_dimension/crm:P90_has_value ?confRaw .
     }
     BIND(FLOOR(xsd:decimal(?confRaw)*1000)/10 AS ?conf)
     BIND(IF(?conf >= 90, 'high', IF(?conf >= 50, 'mid', 'low')) AS ?band)

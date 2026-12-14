@@ -1,6 +1,10 @@
 <semantic-query
   query='SELECT DISTINCT ?measurement ?measurementType ?value ?unit WHERE {
-    [[> ardeah:queryPipelineMeasurementsForResource subject="<{{iri}}>"]]
+    {{#if browse}}
+      [[> ardeah:queryBrowseMeasurements subject="<{{iri}}>"]]
+    {{else}}
+      [[> ardeah:queryPipelineMeasurementsForResource subject="<{{iri}}>"]]
+    {{/if}}
     OPTIONAL { ?measurement crm:P2_has_type ?measurementType }
     OPTIONAL { ?measurement crm:P90_has_value ?value }
     OPTIONAL { ?measurement crm:P91_has_unit ?unit }

@@ -29,9 +29,10 @@
     {
       "kind": "resource",
       "queryPattern": "{
-        ?result ?targetRel ?subject .
-        ?targetRel rdfs:subPropertyOf* aaao:ZP1_has_intentional_subject .
-        ?result aaao:ZP42i_was_intentionally_initiated_by/crm:P9i_forms_part_of ?__value__ .
+        { [[> ardeah:queryBrowseAssertions subject='?subject' withActivity=true]] }
+        UNION
+        { [[> ardeah:queryBrowseMeasurements subject='?subject' withActivity=true]] }
+        ?step crm:P9i_forms_part_of+ ?__value__ .
         ?__value__ a crmpe:PE35_Project .
       }"
     }

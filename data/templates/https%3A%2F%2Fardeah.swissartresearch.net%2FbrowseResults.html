@@ -43,7 +43,9 @@
         <semantic-search-query-constant
           domain="<http://www.cidoc-crm.org/cidoc-crm/E1_CRM_Entity>"
           query='SELECT DISTINCT ?subject WHERE {
-            [[> ardeah:queryPipelineResultsForResource subject="?subject"]]
+            { [[> ardeah:queryBrowseAssertions subject="?subject"]] }
+            UNION
+            { [[> ardeah:queryBrowseMeasurements subject="?subject"]] }
           } LIMIT 1000'
         ></semantic-search-query-constant>
 
@@ -75,7 +77,7 @@
               number-of-displayed-rows="12"
             >
               <template id="card">
-                {{> ardeah:ResultCard iri=subject.value}}
+                {{> ardeah:ResultCard iri=subject.value browse=true}}
               </template>
             </semantic-table>
           </semantic-search-result>

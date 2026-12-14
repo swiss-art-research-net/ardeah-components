@@ -1,0 +1,10 @@
+?result a/rdfs:subClassOf* aaao:ZE1_Institutional_Fact .
+{
+  ?result ?subjectProperty [[subject]] .
+  ?subjectProperty rdfs:subPropertyOf* aaao:ZP1_has_intentional_subject .
+} UNION {
+  ?result aaao:ZP120_has_event_location_subject/crm:P94_has_created [[subject]] .
+}
+[[#if withActivity]]
+  [[> ardeah:queryAssertionActivity]]
+[[/if]]
