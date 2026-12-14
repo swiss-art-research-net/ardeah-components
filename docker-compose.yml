@@ -1,0 +1,39 @@
+services:
+  researchspace:
+    image: researchspace/platform-ci:2026-08-25_4fca9477077ccd3836a24f6d1d87410eaf379049
+    environment:
+      PLATFORM_OPTS: >-
+        -Dconfig.environment.sparqlEndpoint=http://blazegraph:8080/blazegraph/sparql
+    ports:
+      - "${PORT_RESEARCHSPACE:-9090}:8080"
+    volumes:
+      - .:/apps/ardeah:ro
+      - researchspace-data:/runtime-data
+      - ./runtime-data/config/global.prop:/runtime-data/config/global.prop:ro
+      - ./runtime-data/config/page-layout/header.hbs:/runtime-data/config/page-layout/header.hbs:ro
+    depends_on:
+      - blazegraph
+    logging:
+      driver: json-file
+      options:
+        max-size: "200k"
+        max-file: "10"
+
+  blazegraph:
+    image: researchspace/blazegraph:2.2.0-20160908
+    restart: unless-stopped
+    environment:
+      JAVA_OPTS: -Xmx2g
+    ports:
+      - "${PORT_BLAZEGRAPH:-9091}:8080"
+    volumes:
+      - blazegraph-data:/blazegraph-data
+    logging:
+      driver: json-file
+      options:
+        max-size: "200k"
+        max-file: "10"
+
+volumes:
+  researchspace-data:
+  blazegraph-data:
