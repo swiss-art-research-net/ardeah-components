@@ -33,6 +33,7 @@
   </div>
 </div>
 [[else]]
+[[#if (ask "ASK { {SELECT * WHERE {?? ?p ?o}LIMIT 1}UNION {SELECT * WHERE {?s ?? ?o}LIMIT 1}UNION {SELECT * WHERE {?s ?p ??}LIMIT 1}UNION{ {SELECT * WHERE {?a ?p ?o. FILTER(??=<Template:http://www.w3.org/2000/01/rdf-schema#Resource> )} LIMIT 1} } }")]]
 <div class="page__section-container">
   <div>
     [[> Platform:DefaultResourceHeader]]
@@ -50,5 +51,12 @@
     </bs-tab>
   </bs-tabs>
 </div>
+[[else]]
+<div class="page__body">
+  <p>
+    It seems that no entity with IRI <code>"[[this]]"</code> in any subject, predicate or object position is known in the knowledge graph. Also no static application page with this identifier can be found.
+  </p>
+</div>
+[[/if]]
 [[/if]]
 [[/ardeah:ResourceAssertionContext]]
