@@ -10,6 +10,7 @@ services:
       - .:/apps/ardeah:ro
       - researchspace-data:/runtime-data
       - ./runtime-data/config/global.prop:/runtime-data/config/global.prop:ro
+      - ./runtime-data/config/ui.prop:/runtime-data/config/ui.prop:ro
       - ./runtime-data/config/page-layout/header.hbs:/runtime-data/config/page-layout/header.hbs:ro
     depends_on:
       - blazegraph
