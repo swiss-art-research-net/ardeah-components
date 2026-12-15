@@ -1,0 +1,44 @@
+# PROVOLONE Viewer
+
+The PROVOLONE Viewer is a [ResearchSpace](https://researchspace.org/) app that displays PROVOLONE provenance metadata. You can run it as a standalone Docker installation or add it to an existing ResearchSpace instance.
+
+Developed as part of the [ARDEAH project](https://www.sari.uzh.ch/en/ardeah.html).
+
+## Run with Docker
+
+With Docker and Docker Compose installed, run this command from a checkout of this repository.
+
+```sh
+docker compose up -d
+```
+
+This starts ResearchSpace and Blazegraph. Once ResearchSpace has started, open [localhost:9090](http://localhost:9090). For the default login, see the [ResearchSpace sign-in instructions](https://github.com/researchspace/researchspace-docker-desktop#start-researchspace).
+
+ResearchSpace uses port `9090` and Blazegraph uses port `9091`. If either port is in use, copy `.env.example` to `.env`, change `PORT_RESEARCHSPACE` or `PORT_BLAZEGRAPH`, then run `docker compose up -d`.
+
+Use `docker compose down` to stop the services. Your data is stored in Docker volumes and is available the next time you start them.
+
+## Add to an existing ResearchSpace instance
+
+1. Add this checkout to your ResearchSpace apps directory as `provolone-viewer`. In Docker, mount it at `/apps/provolone-viewer` inside the container.
+2. If you already use another ResearchSpace app and want its Start and resource pages to take precedence, add `provolone-viewer` to that app’s `plugin.dependencies` in `plugin.properties`. If the PROVOLONE Viewer’s templates continue to override your app’s pages, see the [ResearchSpace storage documentation](https://documentation.researchspace.org/resource/Help:Storage) for how to change the storage order.
+3. Restart ResearchSpace so it loads the new app. Then open `/resource/provolone-viewer:Start` on your instance.
+
+If your installation overrides `html-head.hbs`, add a stylesheet link to `/assets/provolone-viewer.css` in that file to load the PROVOLONE Viewer styles.
+
+### Reuse parts of the app
+
+You can use the PROVOLONE Viewer’s built-in pages or include only the parts you need in your own ResearchSpace templates.
+
+For example, include `[[> provolone-viewer:startPage]]` on a landing page, `[[> provolone-viewer:ResourceProvenance]]` on a resource page, or `[[> provolone-viewer:PipelineView]]` on a pipeline page. To use just the steps or results on a pipeline page, include `[[> provolone-viewer:PipelineSteps]]` or `[[> provolone-viewer:PipelineResults]]`. If you want a sidebar in your own layout, include `[[> provolone-viewer:ResourceSidebar]]` on a resource page or `[[> provolone-viewer:PipelineSidebar]]` on a pipeline page.
+
+## Load and explore your data
+
+The PROVOLONE Viewer requires the [AAAo ontology](https://www.sari.uzh.ch/en/ordea/aaao.html) to be loaded in ResearchSpace.
+
+1. In ResearchSpace, open **System Settings → Data Import & Download**.
+2. Upload [AAAo 2.2](https://github.com/swiss-art-research-net/aaao/blob/main/Serialization/AAAo_v2.2.rdf).
+3. Use the same page to upload your PROVOLONE RDF. If your file contains named graphs you want to preserve, select **Keep source named graphs**. [ResearchSpace Help — Working with Data](https://documentation.researchspace.org/resource/Help:WorkingWithData)
+4. Return to the Start page. Select a pipeline to inspect its steps and results, or choose **Browse all results** to filter the results by pipeline and open individual resource pages.
+
+For help modelling your data, see the [PROVOLONE recipes](https://docs.swissartresearch.net/ordea-report/4_provolone_recipes/) and the [PROVOLONE models on Pletka](https://pletka.io/projects/PRO#tab=models). To generate and validate PROVOLONE RDF for your own pipeline with an AI agent, use the [PROVOLONE Provenance Skill](https://github.com/swiss-art-research-net/provolone-provenance-skill).
