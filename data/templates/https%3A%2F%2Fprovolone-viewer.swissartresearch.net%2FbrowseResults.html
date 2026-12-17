@@ -35,17 +35,22 @@
 
         <div class="prov-section prov-facets">
           <div class="prov-overline">Filters</div>
-          <semantic-search-facet open-by-default="true" hide-toggle-button="true"></semantic-search-facet>
+          <semantic-search-facet open-by-default="true" hide-toggle-button="true"
+            default-value-queries='{"resource":"SELECT ?value (COUNT(DISTINCT ?object) AS ?count) WHERE { FILTER(?__facetRelationPattern__) } GROUP BY ?value ORDER BY ?value"}'
+          ></semantic-search-facet>
         </div>
       </div>
 
       <div class="prov-layout-main">
         <semantic-search-query-constant
           domain="<http://www.cidoc-crm.org/cidoc-crm/E1_CRM_Entity>"
-          query='SELECT DISTINCT ?subject WHERE {
-            { [[> provolone-viewer:queryBrowseAssertions subject="?subject"]] }
+          query='SELECT DISTINCT ?result WHERE {
+            { [[> provolone-viewer:queryBrowseAssertions subject="?object"]] }
             UNION
-            { [[> provolone-viewer:queryBrowseMeasurements subject="?subject"]] }
+            {
+              [[> provolone-viewer:queryBrowseMeasurements subject="?object"]]
+              BIND(?measurement AS ?result)
+            }
           } LIMIT 1000'
         ></semantic-search-query-constant>
 
@@ -53,7 +58,7 @@
           <div>
           <div class="prov-results-header">
             <semantic-search-result>
-              <mp-sparql-result-counts id="ardeah-results-count" query="SELECT DISTINCT ?subject { }" template="{{> count}}">
+              <mp-sparql-result-counts id="ardeah-results-count" query="SELECT DISTINCT ?object { }" template="{{> count}}">
                 <template id="count">
                   <div class="prov-results-count">
                     <span class="h3 prov-summary-value">{{numberOfResults}}</span>
@@ -70,14 +75,14 @@
             <semantic-table
               id="ardeah-results-table"
               options='{"showFilter": true}'
-              query="SELECT DISTINCT ?subject WHERE {
-                OPTIONAL { ?subject rdfs:label ?sortLabel . }
+              query="SELECT DISTINCT ?object WHERE {
+                OPTIONAL { ?object rdfs:label ?sortLabel . }
               } ORDER BY ?sortLabel"
               tuple-template="{{> card}}"
               number-of-displayed-rows="12"
             >
               <template id="card">
-                {{> provolone-viewer:ResultCard iri=subject.value browse=true}}
+                {{> provolone-viewer:ResultCard iri=object.value browse=true}}
               </template>
             </semantic-table>
           </semantic-search-result>

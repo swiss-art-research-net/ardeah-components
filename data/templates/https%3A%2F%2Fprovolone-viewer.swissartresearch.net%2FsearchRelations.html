@@ -4,9 +4,7 @@
     {
       "kind": "resource",
       "queryPattern": "{
-        ?result ?targetRel ?subject .
-        ?targetRel rdfs:subPropertyOf* aaao:ZP1_has_intentional_subject .
-        ?result aaao:ZP12_ascribes_classification ?__value__ .
+        ?subject aaao:ZP12_ascribes_classification ?__value__ .
       }"
     }
   ],
@@ -15,9 +13,7 @@
     {
       "kind": "numeric-range",
       "queryPattern": "{
-        ?result ?targetRel ?subject .
-        ?targetRel rdfs:subPropertyOf* aaao:ZP1_has_intentional_subject .
-        ?result aaao:ZP122_has_ascribed_dimension/crm:P90_has_value ?rawConf .
+        ?subject aaao:ZP122_has_ascribed_dimension/crm:P90_has_value ?rawConf .
         BIND(xsd:decimal(?rawConf) * 100 AS ?value)
         FILTER(?value >= ?__numericRangeBeginValue__)
         FILTER(?value <= ?__numericRangeEndValue__)
@@ -29,9 +25,7 @@
     {
       "kind": "resource",
       "queryPattern": "{
-        { [[> provolone-viewer:queryBrowseAssertions subject='?subject' withActivity=true]] }
-        UNION
-        { [[> provolone-viewer:queryBrowseMeasurements subject='?subject' withActivity=true]] }
+        ?subject (aaao:ZP42i_was_intentionally_initiated_by|^crmdig:L11_had_output|crmsci:O10i_dimension_was_assigned_by) ?step .
         ?step crm:P9i_forms_part_of+ ?__value__ .
         ?__value__ a crmpe:PE35_Project .
       }"
