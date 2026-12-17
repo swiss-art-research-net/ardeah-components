@@ -9,11 +9,7 @@
       [[> pipeline-participants]]
       [[> pipeline-documentation]]
 
-      <div class="prov-section">
-        <div class="prov-overline">Results</div>
-        [[> pipeline-results-stats]]
-        <semantic-link class="prov-action btn btn-primary btn-block" iri="[[resolvePrefix 'provolone-viewer:browseResults']]" urlqueryparam-pipeline="[[this]]">Browse results [[> provolone-viewer:Arrow]]</semantic-link>
-      </div>
+      <semantic-link class="prov-action btn btn-primary prov-pipeline-browse-button" iri="[[resolvePrefix 'provolone-viewer:browseResults']]" urlqueryparam-pipeline="[[this]]">Browse results [[> provolone-viewer:Arrow]]</semantic-link>
     </div>
 
 [[#*inline "pipeline-participants"]]
@@ -65,52 +61,6 @@
             <div class="prov-navlink"><span>{{url.value}}</span></div>
           {{/ifCond}}
         {{/each}}
-      </div>
-    </template>
-  </semantic-query>
-[[/inline]]
-
-[[#*inline "pipeline-results-stats"]]
-  <semantic-query
-    query='SELECT (COUNT(DISTINCT ?result) AS ?total) (COUNT(DISTINCT ?value) AS ?types) WHERE {
-      [[> pipeline-result-values]]
-    }'
-    template="{{> template}}"
-  >
-    <template id="template">
-      <div>
-        <div class="prov-meta-row"><span class="prov-meta-key color-secondary">Total</span><span class="prov-meta-value">{{bindings.0.total.value}}</span></div>
-        [[> pipeline-confidence-stats]]
-        <div class="prov-meta-row"><span class="prov-meta-key color-secondary">Values identified</span><span class="prov-meta-value">{{bindings.0.types.value}}</span></div>
-      </div>
-    </template>
-  </semantic-query>
-[[/inline]]
-
-[[#*inline "pipeline-result-values"]]
-  BIND(?? AS ?project)
-  ?result aaao:ZP42i_was_intentionally_initiated_by/crm:P9i_forms_part_of ?project ;
-    ?valueRel ?value .
-  ?valueRel rdfs:subPropertyOf* aaao:ZP2_ascribes_intentional_target .
-[[/inline]]
-
-[[#*inline "pipeline-confidence-stats"]]
-  <semantic-query
-    query='SELECT
-      (FLOOR(AVG(?confidence)*100)/100 AS ?avg)
-      (FLOOR(MIN(?confidence)*100)/100 AS ?min)
-      (FLOOR(MAX(?confidence)*100)/100 AS ?max)
-    WHERE {
-      [[> pipeline-result-values]]
-      ?result aaao:ZP122_has_ascribed_dimension/crm:P90_has_value ?confidence .
-    } GROUP BY ?project'
-    template="{{> template}}"
-  >
-    <template id="template">
-      <div>
-        <div class="prov-meta-row"><span class="prov-meta-key color-secondary">Avg confidence</span><span class="prov-meta-value">{{bindings.0.avg.value}}</span></div>
-        <div class="prov-meta-row"><span class="prov-meta-key color-secondary">Max confidence</span><span class="prov-meta-value">{{bindings.0.max.value}}</span></div>
-        <div class="prov-meta-row"><span class="prov-meta-key color-secondary">Min confidence</span><span class="prov-meta-value">{{bindings.0.min.value}}</span></div>
       </div>
     </template>
   </semantic-query>
