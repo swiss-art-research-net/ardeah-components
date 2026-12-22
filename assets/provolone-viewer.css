@@ -266,7 +266,8 @@
 
 .prov-value-row {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(40px, 80px) minmax(4ch, max-content);
+  grid-column: span 3;
+  grid-template-columns: subgrid;
   gap: var(--prov-row-padding);
   align-items: center;
   padding: var(--prov-row-padding);
@@ -274,17 +275,14 @@
 }
 
 .prov-value-distribution {
+  --prov-value-row-columns: minmax(0, 1fr) minmax(40px, 80px) max-content;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(2, var(--prov-value-row-columns));
   column-gap: var(--prov-card-gap);
 }
 
 .prov-step-head.prov-value-distribution-heading {
   align-items: center;
-}
-
-.prov-value-distribution-with-average .prov-value-row {
-  grid-template-columns: minmax(0, 1fr) minmax(40px, 80px) minmax(4ch, max-content) minmax(5ch, max-content);
 }
 
 .prov-value-row-current {
@@ -298,13 +296,9 @@
   white-space: nowrap;
 }
 
-.prov-value-count,
-.prov-value-average {
+.prov-value-count {
   text-align: right;
   font-variant-numeric: tabular-nums;
-}
-
-.prov-value-count {
   font-weight: var(--prov-strong-weight);
 }
 
@@ -745,12 +739,6 @@
   }
 }
 
-@container (width < 1100px) {
-  .prov-value-distribution-with-average {
-    grid-template-columns: 1fr;
-  }
-}
-
 @container (width < 1000px) {
   .prov-results-card {
     flex-basis: calc((100% - var(--prov-card-gap)) / 2);
@@ -759,7 +747,7 @@
 
 @container (width < 800px) {
   .prov-value-distribution {
-    grid-template-columns: 1fr;
+    grid-template-columns: var(--prov-value-row-columns);
   }
 }
 
@@ -775,12 +763,12 @@
 }
 
 @container (width < 440px) {
-  .prov-value-distribution-with-average .prov-value-row {
-    grid-template-columns: minmax(0, 1fr) max-content max-content;
+  .prov-value-distribution {
+    grid-template-columns: minmax(0, 1fr) max-content;
   }
 
   .prov-value-row {
-    grid-template-columns: minmax(0, 1fr) max-content;
+    grid-column: span 2;
   }
 
   .prov-value-row .prov-bar {
