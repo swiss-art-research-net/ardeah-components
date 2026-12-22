@@ -1,29 +1,13 @@
-SELECT ?assertionType ?valueRel ?value ?count ?avg ?w ?nValues [[#if currentAssertion]]?isCurrent[[/if]] WHERE {
+SELECT ?assertionType ?valueRel ?value ?count [[#if currentAssertion]]?isCurrent[[/if]] WHERE {
   {
-    SELECT (MAX(?valueCount) AS ?maxCount) (COUNT(*) AS ?nValues) WHERE {
-      {
-        SELECT ?value (COUNT(DISTINCT ?assertion) AS ?valueCount) WHERE {
-          [[> provolone-viewer:queryAssignedValuesForProject]]
-        } GROUP BY ?value
-      }
-    }
-  }
-  {
-    SELECT ?value
-      (COUNT(DISTINCT ?assertion) AS ?count)
-      (FLOOR(AVG(xsd:decimal(?confidence)) * 1000) / 10 AS ?avg)
-    WHERE {
+    SELECT ?value (COUNT(DISTINCT ?assertion) AS ?count) WHERE {
       [[> provolone-viewer:queryAssignedValuesForProject]]
-      OPTIONAL {
-        ?assertion aaao:ZP122_has_ascribed_dimension/crm:P90_has_value ?confidence .
-      }
     } GROUP BY ?value
     ORDER BY DESC(?count) ?value
     LIMIT 10
   }
   BIND([[assertionType]] AS ?assertionType)
   BIND([[relationship]] AS ?valueRel)
-  BIND(ROUND(?count * 1000 / ?maxCount) / 10 AS ?w)
   [[#if currentAssertion]]
     BIND(EXISTS { [[currentAssertion]] [[relationship]] ?value } AS ?isCurrent)
   [[/if]]

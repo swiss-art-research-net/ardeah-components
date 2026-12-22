@@ -279,6 +279,10 @@
   column-gap: var(--prov-card-gap);
 }
 
+.prov-step-head.prov-value-distribution-heading {
+  align-items: center;
+}
+
 .prov-value-distribution-with-average .prov-value-row {
   grid-template-columns: minmax(0, 1fr) minmax(40px, 80px) minmax(4ch, max-content) minmax(5ch, max-content);
 }

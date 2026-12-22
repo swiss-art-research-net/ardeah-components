@@ -1,25 +1,20 @@
 <div>
-  <div class="prov-step-head">
+  <div class="prov-step-head prov-value-distribution-heading">
     <h3 class="h4 prov-step-title">
       <mp-label iri="{{bindings.0.assertionType.value}}"></mp-label>
       | <mp-label iri="{{bindings.0.valueRel.value}}"></mp-label>
     </h3>
-    <span class="prov-inset-note color-secondary">
-      {{bindings.0.nValues.value}} value{{#ifCond bindings.0.nValues.value '>' 1}}s{{/ifCond}}
-    </span>
+    <span class="prov-inset-note color-secondary">Most frequent values</span>
   </div>
   <div class="prov-card-inset prov-section">
-    <div class="prov-value-distribution [[#if showAverage]]prov-value-distribution-with-average[[/if]]">
+    <div class="prov-value-distribution">
       {{#each bindings}}
         <div class="prov-value-row {{#ifCond isCurrent.value '==' 'true'}}prov-value-row-current{{/ifCond}}">
           <span class="prov-value-name"><mp-label iri="{{value.value}}"></mp-label></span>
           <span class="prov-bar prov-bar-dark">
-            <span class="prov-bar-fill" style="width: {{w.value}}%"></span>
+            <span class="prov-bar-fill" style="width: calc(100% * {{count.value}} / {{../bindings.0.count.value}})"></span>
           </span>
           <span class="prov-value-count">{{count.value}}</span>
-          [[#if showAverage]]
-            {{#if avg.value}}<span class="prov-value-average color-secondary">{{avg.value}}%</span>{{/if}}
-          [[/if]]
         </div>
       {{/each}}
     </div>
