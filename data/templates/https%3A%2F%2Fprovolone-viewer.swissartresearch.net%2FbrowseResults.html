@@ -57,17 +57,6 @@
         <semantic-search-result-holder>
           <div>
           <div class="prov-results-header">
-            <semantic-search-result>
-              <mp-sparql-result-counts id="ardeah-results-count" query="SELECT DISTINCT ?object { }" template="{{> count}}">
-                <template id="count">
-                  <div class="prov-results-count">
-                    <span class="h3 prov-summary-value">{{numberOfResults}}</span>
-                    <span class="prov-results-count-label color-secondary">results</span>
-                  </div>
-                </template>
-              </mp-sparql-result-counts>
-            </semantic-search-result>
-
             <semantic-search-facet-breadcrumbs></semantic-search-facet-breadcrumbs>
           </div>
 
@@ -75,9 +64,7 @@
             <semantic-table
               id="ardeah-results-table"
               options='{"showFilter": true}'
-              query="SELECT DISTINCT ?object WHERE {
-                OPTIONAL { ?object rdfs:label ?sortLabel . }
-              } ORDER BY ?sortLabel"
+              query="SELECT DISTINCT ?object WHERE { }"
               tuple-template="{{> card}}"
               number-of-displayed-rows="12"
             >
