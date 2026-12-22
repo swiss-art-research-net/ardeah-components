@@ -1,25 +1,4 @@
 <div class="prov-card panel panel-default">
   [[> provolone-viewer:PipelineSummary projectIri="??"]]
-  <semantic-query
-    query='SELECT DISTINCT ?project ?assertionType ?valueRel WHERE {
-      [[> provolone-viewer:queryAssignedValuesForProject project="??" assertionType="?assertionType" relationship="?valueRel"]]
-      BIND(?? AS ?project)
-    } ORDER BY ?assertionType ?valueRel'
-    template="{{> groups}}"
-  >
-    <template id="groups">
-      <div class="prov-value-groups">
-        {{#each bindings}}
-          <semantic-query
-            query='[[> provolone-viewer:queryValueDistributionForProject project="<{{project.value}}>" assertionType="<{{assertionType.value}}>" relationship="<{{valueRel.value}}>"]]'
-            template="{{> values}}"
-          >
-            <template id="values">
-              [[> provolone-viewer:ValueDistribution]]
-            </template>
-          </semantic-query>
-        {{/each}}
-      </div>
-    </template>
-  </semantic-query>
+  [[> provolone-viewer:PipelineValueDistribution projectIri="??"]]
 </div>

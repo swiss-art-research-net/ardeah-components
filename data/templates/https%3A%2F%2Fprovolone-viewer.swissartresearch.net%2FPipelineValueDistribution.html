@@ -1,0 +1,19 @@
+<semantic-query
+  query='SELECT ?assertionType ?valueRel ?value (COUNT(DISTINCT ?assertion) AS ?count) WHERE {
+    [[> provolone-viewer:queryAssignedValuesForProject project=projectIri assertionType="?assertionType" relationship="?valueRel"]]
+  } GROUP BY ?assertionType ?valueRel ?value
+  ORDER BY ?assertionType ?valueRel DESC(?count) ?value'
+  template="{{> groups}}"
+>
+  <template id="groups">
+    <div class="prov-value-groups">
+      {{#each bindings}}
+        {{#bind previous=(lookup ../bindings (minus @index 1)) chartBindings=../bindings chartStart=@index}}
+          {{#unless (and (eq assertionType.value previous.assertionType.value) (eq valueRel.value previous.valueRel.value))}}
+            [[> provolone-viewer:ValueDistribution]]
+          {{/unless}}
+        {{/bind}}
+      {{/each}}
+    </div>
+  </template>
+</semantic-query>

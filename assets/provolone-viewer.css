@@ -321,7 +321,10 @@
 }
 
 .prov-confidence-distribution {
-  border-bottom: 1px solid var(--prov-border-color);
+  flex: 0 0 calc(100% + 2 * var(--prov-section-padding));
+  margin: var(--prov-section-padding) calc(-1 * var(--prov-section-padding)) calc(-1 * var(--prov-section-padding));
+  border-top: 1px solid var(--prov-border-color);
+  background: var(--prov-surface);
 }
 
 .prov-confidence-distribution-bar {

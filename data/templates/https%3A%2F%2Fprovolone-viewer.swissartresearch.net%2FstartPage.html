@@ -54,7 +54,7 @@
                 <semantic-link class="prov-action btn btn-primary" iri="{{project.value}}">Pipeline provenance [[> provolone-viewer:Arrow]]</semantic-link>
               </div>
             </div>
-            {{> provolone-viewer:PipelineSummary project=project.value}}
+            [[> provolone-viewer:PipelineSummary projectIri="<{{project.value}}>"]]
           </div>
         {{/each}}
       </div>

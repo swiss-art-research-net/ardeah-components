@@ -1,22 +1,28 @@
-<div>
-  <div class="prov-step-head prov-value-distribution-heading">
-    <h3 class="h4 prov-step-title">
-      <mp-label iri="{{bindings.0.assertionType.value}}"></mp-label>
-      | <mp-label iri="{{bindings.0.valueRel.value}}"></mp-label>
-    </h3>
-    <span class="prov-inset-note color-secondary">Most frequent values</span>
-  </div>
-  <div class="prov-card-inset prov-section">
-    <div class="prov-value-distribution">
-      {{#each bindings}}
-        <div class="prov-value-row {{#ifCond isCurrent.value '==' 'true'}}prov-value-row-current{{/ifCond}}">
-          <span class="prov-value-name"><mp-label iri="{{value.value}}"></mp-label></span>
-          <span class="prov-bar prov-bar-dark">
-            <span class="prov-bar-fill" style="width: calc(100% * {{count.value}} / {{../bindings.0.count.value}})"></span>
-          </span>
-          <span class="prov-value-count">{{count.value}}</span>
-        </div>
-      {{/each}}
+{{#with (lookup chartBindings chartStart) as |first|}}
+  <div>
+    <div class="prov-step-head prov-value-distribution-heading">
+      <h3 class="h4 prov-step-title">
+        <mp-label iri="{{first.assertionType.value}}"></mp-label>
+        | <mp-label iri="{{first.valueRel.value}}"></mp-label>
+      </h3>
+      <span class="prov-inset-note color-secondary">Most frequent values</span>
+    </div>
+    <div class="prov-card-inset prov-section">
+      <div class="prov-value-distribution">
+        {{#each (split "0 1 2 3 4 5 6 7 8 9") as |offset|}}
+          {{#with (lookup ../../chartBindings (plus ../../chartStart offset)) as |row|}}
+            {{#if (and (eq row.assertionType.value first.assertionType.value) (eq row.valueRel.value first.valueRel.value))}}
+              <div class="prov-value-row {{#ifCond row.isCurrent.value '==' 'true'}}prov-value-row-current{{/ifCond}}">
+                <span class="prov-value-name"><mp-label iri="{{row.value.value}}"></mp-label></span>
+                <span class="prov-bar prov-bar-dark">
+                  <span class="prov-bar-fill" style="width: calc(100% * {{row.count.value}} / {{first.count.value}})"></span>
+                </span>
+                <span class="prov-value-count">{{row.count.value}}</span>
+              </div>
+            {{/if}}
+          {{/with}}
+        {{/each}}
+      </div>
     </div>
   </div>
-</div>
+{{/with}}

@@ -199,7 +199,9 @@
             template="{{> distribution}}"
           >
             <template id="distribution">
-              [[> provolone-viewer:ValueDistribution]]
+              {{#bind chartBindings=bindings chartStart=0}}
+                [[> provolone-viewer:ValueDistribution]]
+              {{/bind}}
             </template>
           </semantic-query>
         {{/each}}

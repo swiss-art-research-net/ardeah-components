@@ -1,0 +1,34 @@
+<semantic-query
+  query='SELECT ?total ?measurementCount WHERE {
+    {
+      SELECT (COUNT(DISTINCT ?assertion) AS ?total) WHERE {
+        ?step crm:P9i_forms_part_of [[projectIri]] .
+        ?assertion a ?assertionType ;
+          aaao:ZP42i_was_intentionally_initiated_by ?step .
+        ?assertionType rdfs:subClassOf* aaao:ZE1_Institutional_Fact .
+      }
+    }
+    {
+      SELECT (COUNT(DISTINCT ?measurement) AS ?measurementCount) WHERE {
+        ?step crm:P9i_forms_part_of [[projectIri]] .
+        ?measurement a crm:E54_Dimension ;
+          crm:P43i_is_dimension_of ?measuredResource ;
+          crmsci:O10i_dimension_was_assigned_by ?step .
+      }
+    }
+  }'
+  template="{{> totals}}"
+>
+  <template id="totals">
+    <div class="prov-results-summary-item">
+      <span class="h4 prov-summary-value">{{bindings.0.total.value}}</span>
+      <span class="prov-results-summary-label color-secondary">assertions</span>
+    </div>
+    {{#ifCond bindings.0.measurementCount.value ">" 0}}
+      <div class="prov-results-summary-item">
+        <span class="h4 prov-summary-value">{{bindings.0.measurementCount.value}}</span>
+        <span class="prov-results-summary-label color-secondary">measurements</span>
+      </div>
+    {{/ifCond}}
+  </template>
+</semantic-query>

@@ -1,0 +1,60 @@
+<semantic-query
+  query='SELECT ?overallAvg ?band ?count ?percentage WHERE {
+    {
+      SELECT
+        (FLOOR(AVG(?score) * 1000) / 10 AS ?overallAvg)
+        (COUNT(DISTINCT ?result) AS ?total)
+        (COUNT(DISTINCT ?highResult) AS ?highCount)
+        (COUNT(DISTINCT ?midResult) AS ?midCount)
+        (COUNT(DISTINCT ?lowResult) AS ?lowCount)
+      WHERE {
+        ?result aaao:ZP42i_was_intentionally_initiated_by ?step ;
+          aaao:ZP122_has_ascribed_dimension/crm:P90_has_value ?confidence .
+        ?step crm:P9i_forms_part_of [[projectIri]] .
+        BIND(xsd:decimal(?confidence) AS ?score)
+        BIND(IF(?score >= 0.9, ?result, ?outsideBand) AS ?highResult)
+        BIND(IF(?score >= 0.5 && ?score < 0.9, ?result, ?outsideBand) AS ?midResult)
+        BIND(IF(?score < 0.5, ?result, ?outsideBand) AS ?lowResult)
+      }
+    }
+    VALUES (?band ?order) { ("high" 1) ("mid" 2) ("low" 3) }
+    BIND(IF(?order = 1, ?highCount, IF(?order = 2, ?midCount, ?lowCount)) AS ?count)
+    FILTER(?count > 0)
+    BIND(ROUND(?count * 1000 / ?total) / 10 AS ?percentage)
+  } ORDER BY ?order'
+  template="{{> confidence}}"
+>
+  <template id="confidence">
+    {{#if bindings.0.overallAvg.value}}
+      <div class="prov-results-summary-item">
+        <span class="h4 prov-summary-value">{{bindings.0.overallAvg.value}}%</span>
+        <span class="prov-results-summary-label color-secondary">avg confidence</span>
+      </div>
+    {{/if}}
+    <div class="prov-confidence-distribution">
+      <div class="prov-overline">Confidence</div>
+      <div class="prov-confidence-distribution-bar">
+        {{#each bindings}}
+          <span
+            class="prov-confidence-segment prov-band-{{band.value}}"
+            style="width: {{percentage.value}}%"
+          ></span>
+        {{/each}}
+      </div>
+      <div class="prov-confidence-legend">
+        {{#each bindings}}
+          <div class="prov-confidence-legend-item prov-band-{{band.value}}">
+            <span class="prov-confidence-swatch"></span>
+            <span>
+              {{#ifCond band.value '==' 'high'}}&ge; 90%:{{/ifCond}}
+              {{#ifCond band.value '==' 'mid'}}50&ndash;90%:{{/ifCond}}
+              {{#ifCond band.value '==' 'low'}}&lt; 50%:{{/ifCond}}
+            </span>
+            <span class="prov-confidence-band-count">{{count.value}}</span>
+            <span class="prov-confidence-band-percentage color-secondary">| {{percentage.value}}%</span>
+          </div>
+        {{/each}}
+      </div>
+    </div>
+  </template>
+</semantic-query>
