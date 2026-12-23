@@ -36,7 +36,7 @@
         <div class="prov-section prov-facets">
           <div class="prov-overline">Filters</div>
           <semantic-search-facet open-by-default="true" hide-toggle-button="true"
-            default-value-queries='{"resource":"SELECT ?value (COUNT(DISTINCT ?object) AS ?count) WHERE { FILTER(?__facetRelationPattern__) } GROUP BY ?value ORDER BY ?value"}'
+            default-value-queries='[[> provolone-viewer:facetValueQueries]]'
           ></semantic-search-facet>
         </div>
       </div>
