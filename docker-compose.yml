@@ -7,7 +7,7 @@ services:
     ports:
       - "${PORT_RESEARCHSPACE:-9090}:8080"
     volumes:
-      - .:/apps/provolone-viewer
+      - ./app:/apps/provolone-viewer
       - researchspace-data:/runtime-data
       - ./runtime-data/config/global.prop:/runtime-data/config/global.prop:ro
       - ./runtime-data/config/ui.prop:/runtime-data/config/ui.prop:ro

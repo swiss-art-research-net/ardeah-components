@@ -20,7 +20,7 @@ Use `docker compose down` to stop the services. Your data is stored in Docker vo
 
 ## Add to an existing ResearchSpace instance
 
-1. Add this checkout to your ResearchSpace apps directory as `provolone-viewer`. In Docker, mount it at `/apps/provolone-viewer` inside the container.
+1. Add this checkout’s `app/` directory to your ResearchSpace apps directory as `provolone-viewer`. In Docker, mount `app/` at `/apps/provolone-viewer` inside the container.
 2. If you already use another ResearchSpace app and want its Start and resource pages to take precedence, add `provolone-viewer` to that app’s `plugin.dependencies` in `plugin.properties`. If the PROVOLONE Viewer’s templates continue to override your app’s pages, see the [ResearchSpace storage documentation](https://documentation.researchspace.org/resource/Help:Storage) for how to change the storage order.
 3. Restart ResearchSpace so it loads the new app. Then open `/resource/provolone-viewer:Start` on your instance.
 
