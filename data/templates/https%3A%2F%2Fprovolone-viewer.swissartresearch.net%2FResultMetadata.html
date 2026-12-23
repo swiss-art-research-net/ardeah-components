@@ -4,7 +4,7 @@
       [[> provolone-viewer:queryBrowseAssertions subject='<{{iri}}>']]
       VALUES ?targetProperty { aaao:ZP2_ascribes_intentional_target aaao:ZP77_ascribes_place }
     {{else}}
-      ?result ?targetRel <{{iri}}> .
+      [[> provolone-viewer:ProvenancePattern pattern="?result ?targetRel <{{iri}}> ."]]
       ?targetRel rdfs:subPropertyOf* aaao:ZP1_has_intentional_subject .
       BIND(aaao:ZP2_ascribes_intentional_target AS ?targetProperty)
     {{/if}}

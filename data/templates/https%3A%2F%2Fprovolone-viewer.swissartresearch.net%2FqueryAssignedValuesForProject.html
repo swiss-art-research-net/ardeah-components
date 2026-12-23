@@ -1,5 +1,6 @@
 ?assertion a [[assertionType]] ;
-  aaao:ZP42i_was_intentionally_initiated_by/crm:P9i_forms_part_of [[project]] ;
   [[relationship]] ?value .
+[[> provolone-viewer:ProvenancePattern pattern="?assertion aaao:ZP42i_was_intentionally_initiated_by ?assignmentStep ."]]
+?assignmentStep crm:P9i_forms_part_of [[project]] .
 [[assertionType]] rdfs:subClassOf* aaao:ZE1_Institutional_Fact .
 [[relationship]] rdfs:subPropertyOf* aaao:ZP2_ascribes_intentional_target .

@@ -3,17 +3,15 @@
     {
       SELECT (COUNT(DISTINCT ?assertion) AS ?total) WHERE {
         ?step crm:P9i_forms_part_of [[projectIri]] .
-        ?assertion a ?assertionType ;
-          aaao:ZP42i_was_intentionally_initiated_by ?step .
+        [[> provolone-viewer:ProvenancePattern pattern="?assertion a ?assertionType ; aaao:ZP42i_was_intentionally_initiated_by ?step ."]]
         ?assertionType rdfs:subClassOf* aaao:ZE1_Institutional_Fact .
       }
     }
     {
       SELECT (COUNT(DISTINCT ?measurement) AS ?measurementCount) WHERE {
         ?step crm:P9i_forms_part_of [[projectIri]] .
-        ?measurement a crm:E54_Dimension ;
-          crm:P43i_is_dimension_of ?measuredResource ;
-          crmsci:O10i_dimension_was_assigned_by ?step .
+        [[> provolone-viewer:ProvenancePattern pattern="?measurement a crm:E54_Dimension ; crmsci:O10i_dimension_was_assigned_by ?step ."]]
+        ?measurement crm:P43i_is_dimension_of ?measuredResource .
       }
     }
   }'

@@ -8,9 +8,16 @@
         (COUNT(DISTINCT ?midResult) AS ?midCount)
         (COUNT(DISTINCT ?lowResult) AS ?lowCount)
       WHERE {
-        ?result aaao:ZP42i_was_intentionally_initiated_by ?step ;
-          aaao:ZP122_has_ascribed_dimension/crm:P90_has_value ?confidence .
-        ?step crm:P9i_forms_part_of [[projectIri]] .
+        [[#if (block "provolone-viewer:ProvenanceGraphs")]]
+          {
+            SELECT DISTINCT ?result ?step WHERE {
+              [[> assertion-steps]]
+            }
+          }
+        [[else]]
+          [[> assertion-steps]]
+        [[/if]]
+        ?result aaao:ZP122_has_ascribed_dimension/crm:P90_has_value ?confidence .
         BIND(xsd:decimal(?confidence) AS ?score)
         BIND(IF(?score >= 0.9, ?result, ?outsideBand) AS ?highResult)
         BIND(IF(?score >= 0.5 && ?score < 0.9, ?result, ?outsideBand) AS ?midResult)
@@ -58,3 +65,8 @@
     </div>
   </template>
 </semantic-query>
+
+[[#*inline "assertion-steps"]]
+  [[> provolone-viewer:ProvenancePattern pattern="?result aaao:ZP42i_was_intentionally_initiated_by ?step ."]]
+  ?step crm:P9i_forms_part_of [[projectIri]] .
+[[/inline]]
