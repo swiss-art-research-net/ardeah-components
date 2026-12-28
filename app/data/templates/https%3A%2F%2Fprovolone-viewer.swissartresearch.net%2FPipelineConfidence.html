@@ -2,26 +2,31 @@
   query='SELECT ?overallAvg ?band ?count ?percentage WHERE {
     {
       SELECT
-        (FLOOR(AVG(?score) * 1000) / 10 AS ?overallAvg)
-        (COUNT(DISTINCT ?result) AS ?total)
-        (COUNT(DISTINCT ?highResult) AS ?highCount)
-        (COUNT(DISTINCT ?midResult) AS ?midCount)
-        (COUNT(DISTINCT ?lowResult) AS ?lowCount)
+        (FLOOR(SUM(?bandSum) / SUM(?bandScores) * 1000) / 10 AS ?overallAvg)
+        (SUM(?bandCount) AS ?total)
+        (SUM(IF(?scoreBand = "high", ?bandCount, 0)) AS ?highCount)
+        (SUM(IF(?scoreBand = "mid", ?bandCount, 0)) AS ?midCount)
+        (SUM(IF(?scoreBand = "low", ?bandCount, 0)) AS ?lowCount)
       WHERE {
-        [[#if (block "provolone-viewer:ProvenanceGraphs")]]
-          {
-            SELECT DISTINCT ?result ?step WHERE {
-              [[> assertion-steps]]
-            }
-          }
-        [[else]]
-          [[> assertion-steps]]
-        [[/if]]
-        ?result aaao:ZP122_has_ascribed_dimension/crm:P90_has_value ?confidence .
-        BIND(xsd:decimal(?confidence) AS ?score)
-        BIND(IF(?score >= 0.9, ?result, ?outsideBand) AS ?highResult)
-        BIND(IF(?score >= 0.5 && ?score < 0.9, ?result, ?outsideBand) AS ?midResult)
-        BIND(IF(?score < 0.5, ?result, ?outsideBand) AS ?lowResult)
+        {
+          SELECT ?scoreBand
+            (COUNT(DISTINCT ?result) AS ?bandCount)
+            (COUNT(?score) AS ?bandScores)
+            (SUM(?score) AS ?bandSum)
+          WHERE {
+            [[#if (block "provolone-viewer:ProvenanceGraphs")]]
+              {
+                SELECT DISTINCT ?result ?step ?confidence WHERE {
+                  [[> assertion-scores]]
+                }
+              }
+            [[else]]
+              [[> assertion-scores]]
+            [[/if]]
+            BIND(xsd:decimal(?confidence) AS ?score)
+            BIND(IF(?score >= 0.9, "high", IF(?score >= 0.5, "mid", "low")) AS ?scoreBand)
+          } GROUP BY ?scoreBand
+        }
       }
     }
     VALUES (?band ?order) { ("high" 1) ("mid" 2) ("low" 3) }
@@ -66,7 +71,7 @@
   </template>
 </semantic-query>
 
-[[#*inline "assertion-steps"]]
-  [[> provolone-viewer:ProvenancePattern pattern="?result aaao:ZP42i_was_intentionally_initiated_by ?step ."]]
+[[#*inline "assertion-scores"]]
+  [[> provolone-viewer:ProvenancePattern pattern="?result aaao:ZP42i_was_intentionally_initiated_by ?step ; aaao:ZP122_has_ascribed_dimension/crm:P90_has_value ?confidence ."]]
   ?step crm:P9i_forms_part_of [[projectIri]] .
 [[/inline]]
