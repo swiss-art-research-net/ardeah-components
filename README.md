@@ -65,8 +65,16 @@ The PROVOLONE Viewer requires the [AAAo ontology](https://www.sari.uzh.ch/en/ord
 
 5. Return to the Start page. Select a pipeline to inspect its steps and results, or choose **Browse all results** to filter the results by pipeline and open individual resource pages.
 
+### Modelling PROVOLONE data
+
 For help modelling your data, see the [PROVOLONE recipes](https://docs.swissartresearch.net/ordea-report/4_provolone_recipes/) and the [PROVOLONE models on Pletka](https://pletka.io/projects/PRO#tab=models). To generate and validate PROVOLONE RDF for your own pipeline with an AI agent, use the [PROVOLONE Provenance Skill](https://github.com/swiss-art-research-net/provolone-provenance-skill).
 
 ## Acknowledgements
 
 Developed by [SARI](https://www.sari.uzh.ch/) (University of Zurich) with partners in the [ARDEAH](https://www.sari.uzh.ch/en/ardeah.html) project. Funded by [swissuniversities](https://www.swissuniversities.ch/).
+
+## License
+
+PROVOLONE Viewer is licensed under the GNU Affero General Public License, version 3 or later. See [LICENSE](LICENSE).
+
+This repository includes material adapted from [ResearchSpace](https://github.com/researchspace/researchspace) for the PROVOLONE Viewer in December 2026.
