@@ -1,6 +1,6 @@
 # PROVOLONE Viewer
 
-The PROVOLONE Viewer is a [ResearchSpace](https://researchspace.org/) app that displays PROVOLONE provenance metadata. You can run it as a standalone Docker installation or add it to an existing ResearchSpace instance.
+The PROVOLONE Viewer is a [ResearchSpace](https://researchspace.org/) app that displays [PROVOLONE provenance metadata](https://www.sari.uzh.ch/en/ardeah.html). You can run it as a standalone Docker installation or add it to an existing ResearchSpace instance.
 
 ## Run with Docker
 
